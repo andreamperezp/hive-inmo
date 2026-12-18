@@ -10,7 +10,8 @@ export default {
     port: process.env.DB_PORT,
     migrationStorage: "sequelize",
     seederStorage: "sequelize",
-    dialect: 'postgres'
+    dialect: 'postgres',
+    dialectOptions: process.env.DB_SSL === 'true' ? { ssl: { require: true, rejectUnauthorized: false } } : {}
   },
   test: {
     logging: false, // Log SQL request
@@ -21,7 +22,8 @@ export default {
     port: process.env.DB_PORT,
     migrationStorage: "sequelize",
     seederStorage: "sequelize",
-    dialect: 'postgres'
+    dialect: 'postgres',
+    dialectOptions: process.env.DB_SSL === 'true' ? { ssl: { require: true, rejectUnauthorized: false } } : {}
   },
   production: {
     logging: false, // Log SQL request
@@ -32,6 +34,7 @@ export default {
     port: process.env.DB_PORT,
     migrationStorage: "sequelize",
     seederStorage: "sequelize",
-    dialect: 'postgres'
+    dialect: 'postgres',
+    dialectOptions: process.env.DB_SSL === 'true' ? { ssl: { require: true, rejectUnauthorized: false } } : {}
   }
 };
