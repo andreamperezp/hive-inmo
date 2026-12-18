@@ -103,7 +103,7 @@
   font-size: 28px;
   font-weight: 600;
   color: $black;
-  font-family: Epilogue;
+  font-family: var(--font-jakarta), sans-serif;
   font-weight: 700;
   font-style: Bold;
   font-size: 37px;
@@ -111,7 +111,7 @@
   letter-spacing: 0%;
   text-transform: uppercase;
   @media (max-width: 1224px) {
-    font-family: Epilogue;
+    font-family: var(--font-jakarta), sans-serif;
     font-weight: 700;
     font-style: Bold;
     font-size: 18px;
@@ -173,7 +173,7 @@
 
 .infoTitle {
   margin: 0 0 16px;
-  font-family: Roboto;
+  font-family: var(--font-inter), sans-serif;
   font-weight: 700;
   font-style: Bold;
   font-size: 18px;
@@ -194,7 +194,7 @@
 }
 
 .fieldLabel {
-  font-family: Roboto;
+  font-family: var(--font-inter), sans-serif;
   font-weight: 600;
   font-style: SemiBold;
   font-size: 16px;
@@ -204,7 +204,7 @@
 }
 
 .fieldValue {
-  font-family: Roboto;
+  font-family: var(--font-inter), sans-serif;
   font-weight: 400;
   font-style: Regular;
   font-size: 16px;
@@ -257,7 +257,7 @@
   flex: 1;
 
   p {
-    font-family: Roboto;
+    font-family: var(--font-inter), sans-serif;
     font-size: 16px;
     font-weight: 400;
     color: $dark-blue;
@@ -268,7 +268,7 @@
   }
 
   h6 {
-    font-family: Roboto;
+    font-family: var(--font-inter), sans-serif;
     font-size: 12px;
     font-weight: 400;
     color: #66666666;

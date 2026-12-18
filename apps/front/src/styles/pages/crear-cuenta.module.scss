@@ -12,12 +12,7 @@
   padding-inline: 20px;
   padding-top: 60px;
   padding-bottom: 60px;
-  background: radial-gradient(
-      46.61% 50% at 50% 50%,
-      rgba(255, 255, 255, 0.2625) 0%,
-      rgba(255, 255, 255, 0) 100%
-    ),
-    #101f2a;
+  background: $hive-carbon;
 }
 .logo {
   padding-bottom: 40px;
@@ -26,7 +21,7 @@
   align-items: center;
   h1 {
     color: #fff;
-    font-family: Epilogue;
+    font-family: var(--font-jakarta), sans-serif;
     font-weight: 700;
     font-style: Bold;
     font-size: 54px;

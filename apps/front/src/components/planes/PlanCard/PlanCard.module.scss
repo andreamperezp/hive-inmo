@@ -37,7 +37,7 @@
 }
 
 .price {
-  font-family: Montserrat;
+  font-family: var(--font-jakarta), sans-serif;
   font-weight: 700;
   font-size: 33.45px;
   line-height: 1;
@@ -79,7 +79,7 @@
 }
 .beforePrice {
   color: $blue-900;
-  font-family: Roboto;
+  font-family: var(--font-inter), sans-serif;
   font-weight: 400;
   font-style: Regular;
   font-size: 20px;

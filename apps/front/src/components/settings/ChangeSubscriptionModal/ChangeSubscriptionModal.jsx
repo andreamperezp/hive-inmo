@@ -20,7 +20,7 @@ const ChangeSubscriptionModal = ({
       iconStyle={{ color: "#616161" }}
       showCloseButton
       titleStyle={{
-        fontFamily: "Roboto",
+        fontFamily: "var(--font-inter), sans-serif",
         fontWeight: 700,
         fontSize: 37,
         lineHeight: "120%",

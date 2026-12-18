@@ -10,8 +10,8 @@
   margin: 0 auto;
   background: radial-gradient(
     46.61% 50% at 70% 50%,
-    rgba(2, 136, 194, 0.175) 0%,
-    rgba(2, 136, 194, 0) 100%
+    rgba(245, 166, 35, 0.175) 0%,
+    rgba(245, 166, 35, 0) 100%
   );
   @media (max-width: 900px) {
     min-height: calc(100dvh - 205px);
@@ -19,8 +19,8 @@
     min-height: auto;
     background: radial-gradient(
       46.61% 50% at 50% 50%,
-      rgba(2, 136, 194, 0.175) 0%,
-      rgba(2, 136, 194, 0) 100%
+      rgba(245, 166, 35, 0.175) 0%,
+      rgba(245, 166, 35, 0) 100%
     );
   }
 }
@@ -107,7 +107,7 @@
 }
 
 .subtitle {
-  font-family: Roboto;
+  font-family: var(--font-inter), sans-serif;
   font-weight: 400;
   font-style: Regular;
   font-size: 16px;

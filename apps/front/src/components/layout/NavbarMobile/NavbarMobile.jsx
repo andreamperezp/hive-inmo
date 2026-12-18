@@ -1,7 +1,7 @@
 "use client";
 import styles from "./NavbarMobile.module.scss";
 import Image from "next/image";
-import LogoIcon from "@/public/images/apia-logo.png";
+const LogoIcon = "/images/brand/hive-horiz.svg";
 import HamburgerMenu from "../HamburgerMenu/HamburgerMenu";
 import { ProfileModal, NotificationBell, BadgePlan } from "@/components";
 import { useRouter, usePathname } from "next/navigation";
@@ -152,9 +152,9 @@ const NavbarMobile = ({ isSuperAdmin }) => {
             >
               <Image
                 src={LogoIcon}
-                alt="Logo"
-                width={129}
-                height={50}
+                alt="hive"
+                width={132}
+                height={48}
                 priority
                 fetchPriority="high"
               />

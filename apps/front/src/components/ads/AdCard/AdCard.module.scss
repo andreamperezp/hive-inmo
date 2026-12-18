@@ -45,7 +45,7 @@
 }
 
 .label {
-  font-family: "Roboto", sans-serif;
+  font-family: var(--font-inter), sans-serif;
   font-weight: 400;
   font-size: 16px;
   color: #1a1a1a;
@@ -55,7 +55,7 @@
 }
 
 .value {
-  font-family: "Roboto", sans-serif;
+  font-family: var(--font-inter), sans-serif;
   font-weight: 600;
   font-size: 16px;
   color: #1a1a1a;
@@ -68,7 +68,7 @@
 }
 
 .detailButton {
-  font-family: "Roboto", sans-serif;
+  font-family: var(--font-inter), sans-serif;
   font-weight: 700;
   font-size: 14px;
   color: #111;

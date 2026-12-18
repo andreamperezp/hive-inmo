@@ -65,7 +65,7 @@ export default function RecoverPasswordForm() {
   return (
     <div className={styles.formContainer}>
       <form onSubmit={handleSubmit} className={styles.form} noValidate>
-        <h1 className={styles.title}>RECUPERAR CONTRASEÑA</h1>
+        <h1 className={styles.title}>Recuperar contraseña</h1>
         <p className={styles.subtitle}>Te enviaremos un link para que puedas cambiar tu contraseña</p>
 
 

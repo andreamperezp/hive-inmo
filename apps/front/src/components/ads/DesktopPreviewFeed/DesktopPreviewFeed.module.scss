@@ -109,7 +109,7 @@
 }
 
 .placeholderNumber {
-  font-family: Epilogue;
+  font-family: var(--font-jakarta), sans-serif;
   font-weight: 700;
   font-style: Bold;
   font-size: 13.95px;
@@ -161,7 +161,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: Epilogue;
+  font-family: var(--font-jakarta), sans-serif;
   font-weight: 700;
   font-style: Bold;
   font-size: 13.95px;
@@ -236,7 +236,7 @@
 }
 
 .positionFourLabel {
-  font-family: Epilogue;
+  font-family: var(--font-jakarta), sans-serif;
   font-weight: 700;
   font-style: Bold;
   font-size: 13.95px;

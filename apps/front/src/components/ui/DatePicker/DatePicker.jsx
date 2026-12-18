@@ -535,7 +535,7 @@ const DatePicker = ({
         onFocus={handleInputFocus}
         onClick={handleInputClick}
         onKeyDown={handleInputKeyDown}
-        icon={<CalendarIcon color="#101F2A" />}
+        icon={<CalendarIcon color="#22262A" />}
         iconPosition="left"
         disabled={disabled}
         error={rangeError}

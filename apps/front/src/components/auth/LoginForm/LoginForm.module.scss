@@ -15,11 +15,7 @@
   display: flex;
   align-items: center;
   justify-content: flex-start;
-  background: linear-gradient(
-    180deg,
-    $white-50 0%,
-    rgba(2, 136, 194, 0.12) 100%
-  );
+  background: $hive-crema;
 
   @media (max-width: 1024px) {
     display: none;
@@ -49,19 +45,25 @@
   }
 }
 
+// Bandas escalonadas (recurso gráfico del manual)
 .accentLine {
-  width: 140px;
-  height: 12px;
-  background-color: $blue-500;
+  width: 160px;
+  height: 30px;
   margin-bottom: 32px;
+  background:
+    linear-gradient($hive-ambar, $hive-ambar) 0 0 / 60% 6px no-repeat,
+    linear-gradient($hive-ambar, $hive-ambar) 0 8px / 85% 6px no-repeat,
+    linear-gradient($hive-carbon, $hive-carbon) 0 16px / 100% 6px no-repeat,
+    linear-gradient($hive-carbon, $hive-carbon) 0 24px / 75% 6px no-repeat;
+  & { border-radius: 3px; }
 }
 
 .subtitle {
   font-family: $font-epilogue;
-  font-size: 30px;
-  font-weight: 500;
-  line-height: 1.4;
-  color: $blue-500;
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: $hive-oro;
   margin: 0;
 
   @media (max-width: 1200px) {

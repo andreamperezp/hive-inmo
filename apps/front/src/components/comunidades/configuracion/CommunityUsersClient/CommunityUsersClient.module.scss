@@ -12,7 +12,7 @@
 }
 
 .title {
-  font-family: Epilogue;
+  font-family: var(--font-jakarta), sans-serif;
   font-weight: 700;
   font-style: Bold;
   font-size: 37px;
@@ -285,7 +285,7 @@
   width: 15px;
   height: 15px;
   flex-shrink: 0;
-  color: #0288c2;
+  color: #22262A;
 }
 
 .email {

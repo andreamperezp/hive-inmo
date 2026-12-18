@@ -9,7 +9,7 @@ import { loginAction, loginActionGoogle } from "@/actions";
 import { useAuth } from "@/components/layout/AuthProvider";
 import { useGoogleAuth } from "@/hooks";
 import { saveGoogleData } from "@/utils/googleDataStorage";
-import logoRoundedUrl from "@/assets/logo-rounded.svg?url";
+const logoRoundedUrl = "/images/brand/hive-horiz.svg";
 
 const LoginForm = () => {
   const [email, setEmail] = useState("");
@@ -169,29 +169,29 @@ const LoginForm = () => {
           <div className={styles.logoTop}>
             <Image
               src={logoRoundedUrl}
-              alt="Comunidad APIA"
-              width={180}
-              height={60}
+              alt="hive"
+              width={176}
+              height={64}
               priority
               fetchPriority="high"
             />
           </div>
 
           <h1 className={styles.title}>
-            Accedé a la
+            La red donde
             <br />
-            comunidad industrial
+            el sector inmobiliario
             <br />
-            más grande del país.
+            trabaja en serio.
           </h1>
 
           <div className={styles.accentLine} />
 
           <p className={styles.subtitle}>
-            Una plataforma digital que conecta
+            Agentes, desarrolladores e inversores
             <br />
-            parques industriales, empresas
-            <br />y proveedores de la Argentina.
+            en un espacio confiable, curado
+            <br />y sin fricción.
           </p>
         </div>
       </div>
@@ -203,10 +203,10 @@ const LoginForm = () => {
           <div className={styles.mobileLogo}>
             <div className={styles.logoOval}>
               <Image
-                src={"/images/apia-logo.png"}
-                alt="Logo APIA"
-                width={200}
-                height={70}
+                src={"/images/brand/hive-horiz-negativo.svg"}
+                alt="hive"
+                width={176}
+                height={64}
               />
             </div>
           </div>
@@ -214,15 +214,13 @@ const LoginForm = () => {
           {/* Mobile Title */}
           <div className={styles.mobileTitle}>
             <h3>
-              CONOCÉ UNA
-              <span className={styles.highlight}> COMUNIDAD ÚNICA</span>,<br />
-              CONECTÁ CON REPRESENTANTES
-              <br />Y POTENCIÁ TU EMPRESA
+              La red donde el sector inmobiliario
+              <span className={styles.highlight}> trabaja en serio</span>.
             </h3>
           </div>
 
           <div className={styles.formWrapper}>
-            <h2 className={styles.formTitle}>INICIAR SESIÓN</h2>
+            <h2 className={styles.formTitle}>Iniciar sesión</h2>
 
             <form onSubmit={handleSubmit} className={styles.form} noValidate>
               <Input
@@ -281,7 +279,7 @@ const LoginForm = () => {
                 <Button
                   style={{ maxWidth: "340px", width: "100%" }}
                   type="submit"
-                  variant="default"
+                  variant="accent"
                   disabled={isProcessing}
                 >
                   {isProcessing ? (
@@ -299,7 +297,7 @@ const LoginForm = () => {
                   variant="secondary"
                   rounded="medium"
                 >
-                  Crear Cuenta
+                  Crear cuenta
                 </Button>
               </div>
             </form>

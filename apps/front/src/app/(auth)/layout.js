@@ -1,7 +1,7 @@
 import { FooterAuth } from "@/components";
 import styles from "@/styles/pages/crear-cuenta.module.scss";
 import Image from "next/image";
-import LogoIcon from "@/public/images/apia-logo.png";
+const LogoIcon = "/images/brand/hive-horiz-negativo.svg";
 
 export default function CrearCuentaLayout({ children }) {
   return (
@@ -10,9 +10,9 @@ export default function CrearCuentaLayout({ children }) {
         <div className={styles.logo}>
           <Image
             src={LogoIcon}
-            alt="Logo"
-            width={260}
-            height={100}
+            alt="hive"
+            width={220}
+            height={80}
             priority
             fetchPriority="high"
           />

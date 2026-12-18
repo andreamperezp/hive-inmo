@@ -52,7 +52,7 @@
 }
 
 .userName {
-  font-family: "Roboto", sans-serif;
+  font-family: var(--font-inter), sans-serif;
   font-size: 26px;
   font-weight: 600;
   color: #111;
@@ -82,7 +82,7 @@
 }
 
 .postContent {
-  font-family: "Roboto", sans-serif;
+  font-family: var(--font-inter), sans-serif;
   font-size: 16px;
   line-height: 1.5;
   color: #333;
@@ -157,7 +157,7 @@
 }
 
 .originalAuthorName {
-  font-family: "Roboto", sans-serif;
+  font-family: var(--font-inter), sans-serif;
   font-size: 16px;
   font-weight: 600;
   color: #1a73e8;
@@ -166,7 +166,7 @@
 }
 
 .originalAuthorIndustry {
-  font-family: "Roboto", sans-serif;
+  font-family: var(--font-inter), sans-serif;
   font-size: 14px;
   color: #666;
   margin: 0;
@@ -174,7 +174,7 @@
 }
 
 .originalPostText {
-  font-family: "Roboto", sans-serif;
+  font-family: var(--font-inter), sans-serif;
   font-size: 15px;
   line-height: 1.5;
   color: #444;
@@ -205,7 +205,7 @@
     padding: 4px 8px;
     border-radius: 4px;
     font-size: 12px;
-    font-family: "Roboto", sans-serif;
+    font-family: var(--font-inter), sans-serif;
   }
 }
 
@@ -215,7 +215,7 @@
 }
 
 .postId {
-  font-family: "Roboto", sans-serif;
+  font-family: var(--font-inter), sans-serif;
   font-size: 14px;
   color: #666;
   font-weight: 500;
@@ -240,7 +240,7 @@
 
 .approveBtn {
   color: #111;
-  font-family: "Roboto", sans-serif;
+  font-family: var(--font-inter), sans-serif;
   font-weight: 400;
   font-size: 16px;
   line-height: 120%;
@@ -254,7 +254,7 @@
 
 .blockBtn {
   color: #111;
-  font-family: "Roboto", sans-serif;
+  font-family: var(--font-inter), sans-serif;
   font-weight: 400;
   font-size: 16px;
   line-height: 120%;
@@ -320,7 +320,7 @@
     padding: 8px 16px;
     border-radius: 14px;
     border: 1px solid #ffc8c8 !important;
-    font-family: "Roboto", sans-serif;
+    font-family: var(--font-inter), sans-serif;
     font-weight: 400;
     font-size: 16px;
     line-height: 120%;

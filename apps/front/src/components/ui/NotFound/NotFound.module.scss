@@ -45,7 +45,7 @@
   }
 }
 .error {
-  font-family: Epilogue;
+  font-family: var(--font-jakarta), sans-serif;
   font-weight: 700;
   font-style: Bold;
   font-size: 24px;
@@ -56,7 +56,7 @@
   vertical-align: middle;
   text-transform: uppercase;
   @media (min-width: 768px) {
-    font-family: Epilogue;
+    font-family: var(--font-jakarta), sans-serif;
     font-weight: 700;
     font-style: Bold;
     font-size: 45px;
@@ -111,7 +111,7 @@
   margin: 0;
   text-transform: uppercase;
   @media (min-width: 768px) {
-    font-family: Epilogue;
+    font-family: var(--font-jakarta), sans-serif;
     font-weight: 700;
     font-style: Bold;
     font-size: 54px;

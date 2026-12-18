@@ -5,7 +5,7 @@
   flex-direction: column;
   align-items: center;
   gap: 28px;
-  background: radial-gradient(46.61% 50% at 50% 50%, rgba(2, 136, 194, 0.175) 0%, rgba(2, 136, 194, 0) 100%);
+  background: radial-gradient(46.61% 50% at 50% 50%, rgba(245, 166, 35, 0.175) 0%, rgba(245, 166, 35, 0) 100%);
   @media (max-width: 900px) {
     gap: 82px;
   }
@@ -64,7 +64,7 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: radial-gradient(46.61% 50% at 50% 50%, rgba(2, 136, 194, 0.175) 0%, rgba(2, 136, 194, 0) 100%);
+  background: radial-gradient(46.61% 50% at 50% 50%, rgba(245, 166, 35, 0.175) 0%, rgba(245, 166, 35, 0) 100%);
   mask: linear-gradient(90deg, transparent 0%, black 40%, black 60%, transparent 100%);
   -webkit-mask: linear-gradient(90deg, transparent 0%, black 40%, black 60%, transparent 100%);
 }

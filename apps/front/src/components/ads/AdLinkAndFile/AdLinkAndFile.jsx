@@ -57,7 +57,7 @@ export default function AdLinkAndFile({
               htmlFor="image-upload-input"
               className={styles.imageUploadArea}
             >
-              <ImageUpload className={styles.imageUploadIcon} color="#101f2a" />
+              <ImageUpload className={styles.imageUploadIcon} color="#22262A" />
               <p className={styles.imageUploadNote}>
                 Subir archivo png, jpg, jpeg, gif.
               </p>

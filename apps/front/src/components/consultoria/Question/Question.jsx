@@ -47,7 +47,7 @@ export default function Question() {
                 <ul className={styles.list}>
                   {section.items.map((label, index) => (
                     <li key={label} className={styles.item}>
-                      <button type="button" className={styles.itemButton} style={{ borderBottom: index === section.items.length - 1 ? "none" : "1px solid #0288C2" }}>
+                      <button type="button" className={styles.itemButton} style={{ borderBottom: index === section.items.length - 1 ? "none" : "1px solid #22262A" }}>
                         {label}
                       </button>
                     </li>
