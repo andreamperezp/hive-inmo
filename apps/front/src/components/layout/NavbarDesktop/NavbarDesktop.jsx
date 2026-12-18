@@ -1,7 +1,7 @@
 "use client";
 import styles from "./NavbarDesktop.module.scss";
 import Image from "next/image";
-import LogoIcon from "@/public/images/apia-logo.png";
+const LogoIcon = "/images/brand/hive-horiz.svg";
 import { MENU_ITEMS, MENU_ITEMS_ADMIN } from "@/constants/menuItems";
 import { BadgePlan, Button, ProfileModal } from "@/components";
 import ConsultIcon from "@/assets/bulb.svg";
@@ -242,9 +242,9 @@ const NavbarDesktop = ({ isSuperAdmin }) => {
           >
             <Image
               src={LogoIcon}
-              alt="Logo"
-              width={129}
-              height={50}
+              alt="hive"
+              width={132}
+              height={48}
               priority
               fetchPriority="high"
             />

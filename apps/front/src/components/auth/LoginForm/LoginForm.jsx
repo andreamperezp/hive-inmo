@@ -9,7 +9,7 @@ import { loginAction, loginActionGoogle } from "@/actions";
 import { useAuth } from "@/components/layout/AuthProvider";
 import { useGoogleAuth } from "@/hooks";
 import { saveGoogleData } from "@/utils/googleDataStorage";
-import logoRoundedUrl from "@/assets/logo-rounded.svg?url";
+const logoRoundedUrl = "/images/brand/hive-horiz.svg";
 
 const LoginForm = () => {
   const [email, setEmail] = useState("");
@@ -55,7 +55,7 @@ const LoginForm = () => {
     if (!email) {
       newErrors.email = "El correo electrónico es requerido";
     } else if (!/\S+@\S+\.\S+/.test(email)) {
-      newErrors.email = "Ingresa un correo electrónico válido";
+      newErrors.email = "Ingresá un correo electrónico válido";
     }
 
     if (!password) {
@@ -88,17 +88,17 @@ const LoginForm = () => {
     } catch (error) {
       console.error("Error in login:", error);
       // Handle specific error cases
-      let errorMessage = "Credenciales inválidas";
+      let errorMessage = "El correo o la contraseña no son correctos.";
 
       if (error.message === "Account is inactive") {
         errorMessage =
-          "Tu cuenta no está verificada. Por favor, revisá tu email y verificá tu cuenta antes de continuar.";
+          "Tu cuenta no está verificada. Revisá tu correo y verificala antes de continuar.";
       }
       if (error.message === "Account is blocked") {
-        errorMessage = "Su cuenta ha sido bloqueada por un administrador";
+        errorMessage = "Tu cuenta fue bloqueada por un administrador";
       }
       if (error.message === "Account has been deleted") {
-        errorMessage = "Tu cuenta ha sido eliminada por un administrador";
+        errorMessage = "Tu cuenta fue eliminada por un administrador";
       }
       // Set a general error message
       setErrors((prev) => ({
@@ -155,7 +155,7 @@ const LoginForm = () => {
     console.error("Google Auth Error:", error);
     setErrors((prev) => ({
       ...prev,
-      general: "Error al cargar Google Sign-In",
+      general: "No pudimos cargar el acceso con Google. Probá de nuevo en un rato.",
     }));
   };
 
@@ -169,29 +169,29 @@ const LoginForm = () => {
           <div className={styles.logoTop}>
             <Image
               src={logoRoundedUrl}
-              alt="Comunidad APIA"
-              width={180}
-              height={60}
+              alt="hive"
+              width={176}
+              height={64}
               priority
               fetchPriority="high"
             />
           </div>
 
           <h1 className={styles.title}>
-            Accedé a la
+            La red donde
             <br />
-            comunidad industrial
+            el sector inmobiliario
             <br />
-            más grande del país.
+            trabaja en serio.
           </h1>
 
           <div className={styles.accentLine} />
 
           <p className={styles.subtitle}>
-            Una plataforma digital que conecta
+            Agentes, desarrolladores e inversores
             <br />
-            parques industriales, empresas
-            <br />y proveedores de la Argentina.
+            en un espacio confiable, curado
+            <br />y sin fricción.
           </p>
         </div>
       </div>
@@ -203,10 +203,10 @@ const LoginForm = () => {
           <div className={styles.mobileLogo}>
             <div className={styles.logoOval}>
               <Image
-                src={"/images/apia-logo.png"}
-                alt="Logo APIA"
-                width={200}
-                height={70}
+                src={"/images/brand/hive-horiz-negativo.svg"}
+                alt="hive"
+                width={176}
+                height={64}
               />
             </div>
           </div>
@@ -214,15 +214,13 @@ const LoginForm = () => {
           {/* Mobile Title */}
           <div className={styles.mobileTitle}>
             <h3>
-              CONOCÉ UNA
-              <span className={styles.highlight}> COMUNIDAD ÚNICA</span>,<br />
-              CONECTÁ CON REPRESENTANTES
-              <br />Y POTENCIÁ TU EMPRESA
+              La red donde el sector inmobiliario
+              <span className={styles.highlight}> trabaja en serio</span>.
             </h3>
           </div>
 
           <div className={styles.formWrapper}>
-            <h2 className={styles.formTitle}>INICIAR SESIÓN</h2>
+            <h2 className={styles.formTitle}>Iniciar sesión</h2>
 
             <form onSubmit={handleSubmit} className={styles.form} noValidate>
               <Input
@@ -247,7 +245,7 @@ const LoginForm = () => {
                 id="password"
                 label="Contraseña"
                 type="password"
-                placeholder="Ingrese su contraseña"
+                placeholder="Ingresá tu contraseña"
                 value={password}
                 onChange={(e) => {
                   setPassword(e.target.value);
@@ -279,30 +277,31 @@ const LoginForm = () => {
 
               <div className={styles.buttonGroup}>
                 <Button
-                  style={{ maxWidth: "340px", width: "100%" }}
+                  style={{ width: "100%" }}
                   type="submit"
-                  variant="default"
+                  variant="accent"
                   disabled={isProcessing}
                 >
                   {isProcessing ? (
                     <>
-                      Ingresando <Spinner color="white" size="small" />
+                      Ingresando <Spinner color="primary" size="small" />
                     </>
                   ) : (
                     "Ingresar"
                   )}
                 </Button>
                 <Button
-                  style={{ maxWidth: "340px", width: "100%" }}
+                  style={{ width: "100%" }}
                   onClick={() => router.push("/crear-cuenta/persona")}
                   type="button"
-                  variant="secondary"
+                  variant="outline-light"
                   rounded="medium"
                 >
-                  Crear Cuenta
+                  Crear cuenta
                 </Button>
               </div>
             </form>
+            <div className={styles.divider}><span>o</span></div>
             <div className={styles.buttonGroup}>
               <div id="google-signin-button" className={styles.googleButton} />
             </div>

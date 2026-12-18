@@ -92,7 +92,7 @@ export default function NewPasswordForm() {
   return (
     <div className={styles.formContainer}>
       <form onSubmit={handleSubmit} className={styles.form} noValidate>
-        <h1 className={styles.title}>RECUPERAR CONTRASEÑA</h1>
+        <h1 className={styles.title}>Recuperar contraseña</h1>
         <p className={styles.subtitle}>Elegí una nueva contraseña para tu cuenta</p>
 
         <div className={styles.formField}>

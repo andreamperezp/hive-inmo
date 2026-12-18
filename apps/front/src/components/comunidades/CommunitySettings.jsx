@@ -33,7 +33,7 @@ export default function CommunitySettings({
             <span
               style={
                 {
-                  fontFamily: 'Roboto',
+                  fontFamily: "var(--font-inter), sans-serif",
                   fontWeight: '400',
                   fontStyle: 'Regular',
                   fontSize: '16px',

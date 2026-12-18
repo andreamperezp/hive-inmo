@@ -1,0 +1,37 @@
+# Hive (ex APIA Social) — contexto del proyecto
+
+Red social B2B para el sector inmobiliario. Se está refactorizando el código heredado de APIA Social
+(red para parques industriales) hacia la marca **Hive**. Todo el trabajo y la comunicación son en español.
+
+## Ramas
+- `main`: código original entregado (no tocar).
+- `staging`: refactor Hive. Todo cambio va aquí.
+
+## Estructura
+- `apps/front` — web de usuarios (Next.js 15, SCSS modules). Se corre con `npm run dev` → http://localhost:3000
+- `apps/dashboard` — panel super admin (Vite + React)
+- `services/api`, `services/ads`, `services/chat-notifications`, `services/backup` — backends Express + Sequelize + PostgreSQL
+- `services/ia` — vacío
+
+## Identidad Hive (Manual v2.2) — ya aplicada en el front
+- Tokens en `apps/front/src/styles/_variables.scss`:
+  Crema `#FAF7F2` (fondos) · Carbón `#22262A` (texto, botón primario) · Ámbar `#F5A623` (CTA, texto siempre Carbón encima)
+  · Oro `#C47B10` (acentos, subtítulos) · Acero `#6E747A` (solo metadatos).
+- Los nombres viejos (`$blue-*`, `$white-*`, `$dark-blue`, `$font-roboto`…) son **alias** que apuntan a los tokens Hive.
+  Al tocar un componente, migrar a `$hive-*`.
+- Prohibido: texto ámbar sobre blanco, azules/verdes/marrones ajenos, hexágonos o abejas literales.
+- Tipografías (app/layout.js): Plus Jakarta Sans (títulos, `$font-titulos`), Inter (texto/UI, `$font-texto`), JetBrains Mono (datos, `$font-datos`).
+- Radio de tarjetas/botones/inputs: 14px. Easing: `$ease-hive`.
+- Logos en `apps/front/public/images/brand/` (horizontal, isotipo, versiones negativas para fondo oscuro, PNG para PDFs).
+- Botones: `variant="accent"` (ámbar, CTA principal), `default` (carbón), `outline-light` (secundario sobre fondo carbón).
+- Tono de voz: directo y sin humo, sobrio, entre pares. Voseo ("Ingresá"). Títulos en minúscula, nada de MAYÚSCULAS gritadas.
+
+## Hecho
+- Login, crear cuenta y recuperar contraseña con la marca Hive (capturas en `docs/rediseno/`).
+
+## Pendiente
+- Revisar páginas internas (feed, perfil, comunidades, mensajes, planes) con la nueva marca.
+- Tipos de cuenta siguen siendo Persona / Empresa / Parque Industrial → definir los inmobiliarios.
+- Textos del modelo anterior (industrial) en otras pantallas.
+- Dashboard admin sin rediseñar.
+- Backend de prueba (base de datos y hosting) sin publicar.

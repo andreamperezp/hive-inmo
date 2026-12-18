@@ -103,7 +103,7 @@ export default async function CommunityDetailPage({ params }) {
                   className={styles.containerNotifications}
                 >
                   <div>Gestiona tus notificaciones</div>
-                  <NotificationIcon color="#0288C2" width={24} height={24} />
+                  <NotificationIcon color="#22262A" width={24} height={24} />
                 </Link>
               )}
               {isOwner && (

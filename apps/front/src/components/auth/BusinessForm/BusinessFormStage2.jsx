@@ -75,7 +75,7 @@ export default function BusinessFormStage2({
         />
         {errors?.sectoresInteres && (
           <span
-            style={{ color: "#dc2626", fontSize: 12, fontFamily: "Roboto" }}
+            style={{ color: "#dc2626", fontSize: 12, fontFamily: "var(--font-inter), sans-serif" }}
           >
             {errors.sectoresInteres}
           </span>

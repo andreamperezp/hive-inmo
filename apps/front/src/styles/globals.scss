@@ -66,3 +66,20 @@ th {
 .container-padding {
   margin-top: 25px !important;
 }
+
+/* ── Hive: jerarquía tipográfica base (Manual v2.2) ── */
+body {
+  color: $hive-carbon;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+h1, h2, h3 {
+  font-family: $font-titulos;
+  letter-spacing: -0.02em;
+}
+
+::selection {
+  background: $hive-ambar;
+  color: $hive-carbon;
+}

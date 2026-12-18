@@ -28,7 +28,7 @@
     .rdp-button_next {
       width: 30px !important;
       height: 30px !important;
-      color: #101f2a !important;
+      color: #22262A !important;
       border-radius: 50% !important;
       box-shadow: 0px 1px 4px 0px rgba(0, 0, 0, 0.1) !important;
       border: none !important;
@@ -48,7 +48,7 @@
       }
 
       svg {
-        fill: #101f2a !important;
+        fill: #22262A !important;
         width: 14px !important;
         height: 14px !important;
       }
@@ -82,7 +82,7 @@
         color: $white-50 !important;
         background-color: $blue-500 !important;
         border: none !important;
-        font-family: Roboto;
+        font-family: var(--font-inter), sans-serif;
         font-weight: 700;
         font-style: Bold;
         font-size: 13px;

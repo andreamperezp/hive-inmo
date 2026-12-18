@@ -188,7 +188,7 @@ export const CreateCommunity = ({ onClose, isOpen = true }) => {
       size="large"
       closeOnOverlayClick={true}
       showCloseButton={true}
-      titleStyle={{ color: "#1A1A1A", fontSize: "22px", fontWeight: "700", fontFamily: "Epilogue" }}
+      titleStyle={{ color: "#1A1A1A", fontSize: "22px", fontWeight: "700", fontFamily: "var(--font-jakarta), sans-serif" }}
     >
       <form onSubmit={handleSubmit} className={styles.form}>
         <div className={styles.formGroup}>
@@ -273,7 +273,7 @@ export const CreateCommunity = ({ onClose, isOpen = true }) => {
                       tooltipClassName={styles.customTooltip}
                       noBackground={true}
                     >
-                      <WarningIcon className={styles.helpIcon} color="#0288C2" width={18} height={16}/>
+                      <WarningIcon className={styles.helpIcon} color="#22262A" width={18} height={16}/>
                     </Tooltip>
                   </>
                 )}

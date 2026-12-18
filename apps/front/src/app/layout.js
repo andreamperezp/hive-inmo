@@ -1,36 +1,40 @@
-import { Epilogue, Montserrat, Roboto } from "next/font/google";
+import { Inter, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import "@/styles/globals.scss";
 import { ToastProvider } from "@/contexts/ToastContext";
 import { AdFormProvider, CommunityMembershipProvider } from "@/contexts";
 import { AuthProvider } from "@/components";
 
-const epilogue = Epilogue({
-  variable: "--font-epilogue",
+// Tipografías Hive (Manual de Identidad v2.2)
+const jakarta = Plus_Jakarta_Sans({
+  variable: "--font-jakarta",
   subsets: ["latin"],
+  weight: ["600", "700"],
   display: "swap"
 });
 
-const roboto = Roboto({
-  variable: "--font-roboto",
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
   display: "swap"
 });
 
-const montserrat = Montserrat({
-  variable: "--font-montserrat",
+const mono = JetBrains_Mono({
+  variable: "--font-mono",
   subsets: ["latin"],
+  weight: ["500"],
   display: "swap"
 });
 
 export const metadata = {
-  title: "APIA",
-  description: "Social media para emprendedores y parques industriales",
+  title: "hive",
+  description: "La red donde el sector inmobiliario trabaja en serio.",
 };
 
 export default function RootLayout({ children }) {
   return (
     <html lang="es-AR" data-scroll-behavior="smooth">
-      <body className={`${epilogue.variable} ${roboto.variable} ${montserrat.variable}`}>
+      <body className={`${jakarta.variable} ${inter.variable} ${mono.variable}`}>
         <AuthProvider>
           <ToastProvider>
             <CommunityMembershipProvider>

@@ -94,7 +94,7 @@
 }
 
 .planName {
-  font-family: Roboto;
+  font-family: var(--font-inter), sans-serif;
   font-weight: 700;
   font-style: Bold;
   font-size: 24px;
@@ -108,7 +108,7 @@
   }
 }
 .title {
-  font-family: Epilogue !important;
+  font-family: var(--font-jakarta), sans-serif !important;
   font-weight: 700 !important;
   font-style: Bold !important;
   font-size: 37px !important;
@@ -162,7 +162,7 @@
 }
 
 .priceHeader {
-  font-family: Roboto;
+  font-family: var(--font-inter), sans-serif;
   font-weight: 700;
   font-style: Bold;
   font-size: 24px;
@@ -180,7 +180,7 @@
 }
 
 .label {
-  font-family: Roboto;
+  font-family: var(--font-inter), sans-serif;
   font-weight: 400;
   font-style: Regular;
   font-size: 20px;
@@ -198,7 +198,7 @@
 }
 
 .value {
-  font-family: Roboto;
+  font-family: var(--font-inter), sans-serif;
   font-weight: 700;
   font-style: Bold;
   font-size: 20px;
@@ -264,7 +264,7 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  font-family: Roboto;
+  font-family: var(--font-inter), sans-serif;
   font-weight: 400;
   font-size: 16px;
   line-height: 120%;
@@ -274,7 +274,7 @@
 .currentPage,
 .totalPages,
 .pageSeparator {
-  font-family: Roboto;
+  font-family: var(--font-inter), sans-serif;
   font-weight: 600;
   font-style: SemiBold;
   font-size: 12px;
@@ -296,7 +296,7 @@
 }
 
 .historyTitle {
-  font-family: Roboto;
+  font-family: var(--font-inter), sans-serif;
   font-weight: 700;
   font-style: Bold;
   font-size: 24px;
@@ -343,7 +343,7 @@
 
 .historyDate,
 .historyAmount {
-  font-family: Roboto;
+  font-family: var(--font-inter), sans-serif;
   font-weight: 700;
   font-style: Bold;
   font-size: 24px;
@@ -362,7 +362,7 @@
 
 .membershipPeriod,
 .paymentMethod {
-  font-family: Roboto;
+  font-family: var(--font-inter), sans-serif;
   font-weight: 400;
   font-style: Regular;
   font-size: 20px;

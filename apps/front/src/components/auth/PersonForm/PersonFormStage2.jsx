@@ -76,7 +76,7 @@ export default function PersonFormStage2({ formData, onInputChange, errors }) {
         />
         {errors?.[FORM_FIELDS.SECTORES_INDUSTRIALES] && (
           <span
-            style={{ color: "#dc2626", fontSize: 12, fontFamily: "Roboto" }}
+            style={{ color: "#dc2626", fontSize: 12, fontFamily: "var(--font-inter), sans-serif" }}
           >
             {errors[FORM_FIELDS.SECTORES_INDUSTRIALES]}
           </span>

@@ -14,7 +14,7 @@ const styles = StyleSheet.create({
     fontFamily: "Helvetica",
   },
   logoHeader: {
-    backgroundColor: "#101F2A",
+    backgroundColor: "#22262A",
     padding: 20,
     marginBottom: 30,
     display: "flex",
