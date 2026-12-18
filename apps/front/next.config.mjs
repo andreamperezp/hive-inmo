@@ -1,5 +1,19 @@
+// Proxy opcional hacia un backend remoto (ej. entorno de prueba apiatest).
+// Si API_PROXY_TARGET está definido, el navegador llama a /api/v1 en el mismo
+// origen (localhost) y Next.js reenvía al backend. Así se evitan CORS y las
+// cookies SameSite=Strict quedan en localhost.
+const API_PROXY_TARGET = process.env.API_PROXY_TARGET?.replace(/\/$/, "");
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  async rewrites() {
+    if (!API_PROXY_TARGET) return [];
+    return [
+      { source: "/api/v1/:path*", destination: `${API_PROXY_TARGET}/api/v1/:path*` },
+      { source: "/api/chat-notification/:path*", destination: `${API_PROXY_TARGET}/api/chat-notification/:path*` },
+    ];
+  },
+
   sassOptions: {
     additionalData: `@use "src/styles/_variables.scss" as *;`
   },
@@ -16,6 +30,9 @@ const nextConfig = {
         hostname: 'apia-plataform.s3.sa-east-1.amazonaws.com',
         pathname: '/**',
       },
+      // Entorno de prueba: archivos en Cloudflare R2 e imágenes demo de Unsplash
+      { protocol: 'https', hostname: '**.r2.dev', pathname: '/**' },
+      { protocol: 'https', hostname: 'images.unsplash.com', pathname: '/**' },
     ],
   },
   webpack(config) {

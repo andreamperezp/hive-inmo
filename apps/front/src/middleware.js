@@ -66,7 +66,10 @@ export async function middleware(req) {
     return NextResponse.next();
   }
 
-  const apiBase = process.env.NEXT_PUBLIC_API_URL;
+  // En el servidor se llama directo al backend (API_PROXY_TARGET) para no pasar por el propio proxy
+  const apiBase = process.env.API_PROXY_TARGET
+    ? `${process.env.API_PROXY_TARGET.replace(/\/$/, "")}/api/v1`
+    : process.env.NEXT_PUBLIC_API_URL;
   const verifyUrl = `${apiBase}/auth/verify`;
   const profileUrl = `${apiBase}/profile/me`;
   const logoutUrl = `${apiBase}/auth/logout`;
