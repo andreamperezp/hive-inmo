@@ -1,7 +1,7 @@
 "use client";
 import styles from "./NavbarDesktop.module.scss";
 import Image from "next/image";
-const LogoIcon = "/images/brand/hive-horiz.svg";
+const LogoIcon = "/images/brand/hive-horiz-negativo.svg";
 import { MENU_ITEMS, MENU_ITEMS_ADMIN } from "@/constants/menuItems";
 import { BadgePlan, Button, ProfileModal } from "@/components";
 import ConsultIcon from "@/assets/bulb.svg";

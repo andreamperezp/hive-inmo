@@ -22,6 +22,7 @@
     "seed:admin": "node scripts/seed-admin.js",
     "seed:plans": "node scripts/seed-plans.js",
     "seed:usersmp": "node scripts/seed-mp-users.js",
+    "seed:hive-user": "node scripts/seed-hive-user.js",
     "// DATABASE": "Scripts para resetear completamente la base de datos",
     "db:fresh": "npm run migrate && npm run seeders",
     "db:reset": "npm run migrate:rollback:all && npm run migrate && npm run seeders",

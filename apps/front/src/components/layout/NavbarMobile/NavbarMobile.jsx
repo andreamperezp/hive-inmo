@@ -1,7 +1,7 @@
 "use client";
 import styles from "./NavbarMobile.module.scss";
 import Image from "next/image";
-const LogoIcon = "/images/brand/hive-horiz.svg";
+const LogoIcon = "/images/brand/hive-horiz-negativo.svg";
 import HamburgerMenu from "../HamburgerMenu/HamburgerMenu";
 import { ProfileModal, NotificationBell, BadgePlan } from "@/components";
 import { useRouter, usePathname } from "next/navigation";

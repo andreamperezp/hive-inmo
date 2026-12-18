@@ -42,6 +42,6 @@ Thumbs.db
 .github/*
 
 # Archivos de lock opcionales (si no quieres trackearlos)
-/package-lock.json
+# /package-lock.json (se versiona para instalaciones reproducibles)
 /yarn.lock
 /pnpm-lock.yaml
