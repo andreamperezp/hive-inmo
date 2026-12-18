@@ -245,7 +245,7 @@ const LoginForm = () => {
                 id="password"
                 label="Contraseña"
                 type="password"
-                placeholder="Ingrese su contraseña"
+                placeholder="Ingresá tu contraseña"
                 value={password}
                 onChange={(e) => {
                   setPassword(e.target.value);
@@ -277,30 +277,31 @@ const LoginForm = () => {
 
               <div className={styles.buttonGroup}>
                 <Button
-                  style={{ maxWidth: "340px", width: "100%" }}
+                  style={{ width: "100%" }}
                   type="submit"
                   variant="accent"
                   disabled={isProcessing}
                 >
                   {isProcessing ? (
                     <>
-                      Ingresando <Spinner color="white" size="small" />
+                      Ingresando <Spinner color="primary" size="small" />
                     </>
                   ) : (
                     "Ingresar"
                   )}
                 </Button>
                 <Button
-                  style={{ maxWidth: "340px", width: "100%" }}
+                  style={{ width: "100%" }}
                   onClick={() => router.push("/crear-cuenta/persona")}
                   type="button"
-                  variant="secondary"
+                  variant="outline-light"
                   rounded="medium"
                 >
                   Crear cuenta
                 </Button>
               </div>
             </form>
+            <div className={styles.divider}><span>o</span></div>
             <div className={styles.buttonGroup}>
               <div id="google-signin-button" className={styles.googleButton} />
             </div>

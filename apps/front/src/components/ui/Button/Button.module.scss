@@ -67,6 +67,23 @@
   color: $hive-carbon;
 }
 
+// Secundario sobre fondo Carbón: borde y texto Crema
+.button--outline-light {
+  background-color: transparent;
+  color: $hive-crema;
+  border: 1.5px solid rgba(250, 247, 242, 0.35);
+}
+
+.button--outline-light:hover:not(:disabled) {
+  background-color: rgba(250, 247, 242, 0.08);
+  border-color: $hive-crema;
+}
+
+.button--outline-light:active:not(:disabled) {
+  background-color: rgba(250, 247, 242, 0.14);
+  border-color: $hive-crema;
+}
+
 .button__icon {
   display: inline-flex;
   align-items: center;

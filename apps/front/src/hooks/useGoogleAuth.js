@@ -36,8 +36,11 @@ export const useGoogleAuth = (onSuccess, onError, buttonId) => {
         window.google.accounts.id.renderButton(buttonElement, {
           theme: 'outline',
           size: 'large',
-          text: 'signin_with',
-          width: 340
+          text: 'continue_with',
+          shape: 'rectangular',
+          logo_alignment: 'center',
+          locale: 'es',
+          width: 400
         });
       }
       setIsReady(true);
