@@ -1,0 +1,114 @@
+.card {
+  background: $white-50;
+  border-radius: 14px;
+  padding: 30px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: box-shadow 0.2s ease;
+  position: relative;
+  max-width: 100%;
+  border: 1px solid $white-200;
+  height: fit-content;
+  &:hover {
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+  }
+}
+
+.dropdown {
+  :global(.header) {
+    background: transparent !important;
+    padding: 0 !important;
+    width: 100%;
+    text-align: left;
+    display: flex !important;
+    align-items: flex-start;
+    gap: 0;
+    justify-content: space-between;
+  }
+  :global(.contentOpen) {
+    padding: 0 !important;
+  }
+}
+
+.cardHeader {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.nameField {
+  display: flex;
+  flex-direction: row;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.id {
+  font-family: "Epilogue", sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  color: $black;
+}
+
+.field {
+  display: flex;
+  flex-direction: row;
+  margin-bottom: 12px;
+  gap: 8px;
+  flex-wrap: wrap;
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.label {
+  font-family: "Roboto", sans-serif;
+  font-weight: 400;
+  font-size: 14px;
+  color: $black;
+}
+
+.value {
+  font-family: "Roboto", sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  color: $black;
+}
+
+.cardFooter {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+  justify-content: space-around;
+  padding-top: 12px;
+}
+
+.actionNeutral,
+.actionDanger {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #e6e6e6;
+  cursor: pointer;
+}
+
+.svgIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.svgIcon :global(svg) {
+  width: 18px;
+  height: 18px;
+}
+
+.actionIconBlocked {
+      background: $red-cta;
+    color: $white-50;
+
+}

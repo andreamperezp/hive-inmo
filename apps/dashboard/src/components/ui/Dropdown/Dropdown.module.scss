@@ -1,0 +1,49 @@
+.dropdown {
+  display: block;
+}
+
+.header {
+  appearance: none;
+  background: transparent;
+  border: none;
+  width: 100%;
+  padding: 14px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  border-bottom: 1px solid $white-800;
+}
+
+.headerNoBorder {
+  border-bottom: none !important;
+  align-items: flex-start;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.title {
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 150%;
+  font-style: semibold;
+  color: $title-dark;
+}
+
+.chevron {
+  transition: transform 0.2s ease;
+}
+
+.chevronOpen {
+  transform: rotate(180deg);
+  transition: transform 0.2s ease;
+}
+
+.content {
+  display: none;
+}
+
+.contentOpen {
+  display: block;
+  padding: 12px 0 8px 0;
+}

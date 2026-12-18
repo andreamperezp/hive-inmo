@@ -1,0 +1,226 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.title {
+  font-family: $font-epilogue;
+  color: #000;
+  margin: 0;
+  text-transform: uppercase;
+  font-family: Epilogue;
+  font-weight: 700;
+  font-style: Bold;
+  font-size: 37px;
+  line-height: 120%;
+  letter-spacing: 0%;
+  text-transform: uppercase;
+}
+
+.subtitle {
+  margin: 0;
+  font-family: $font-roboto;
+  font-family: Roboto;
+  font-weight: 400;
+  font-style: Regular;
+  font-size: 18px;
+  line-height: 120%;
+  letter-spacing: 0%;
+  vertical-align: middle;
+  color: #1a1a1a;
+}
+
+.userInfo {
+  padding: 16px;
+  background: $white-50;
+  border-radius: 12px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px 24px;
+}
+
+.infoRow {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.label {
+  font-family: $font-roboto;
+  font-weight: 500;
+  font-size: 14px;
+  color: $gray-light;
+}
+
+.value {
+  font-family: $font-roboto;
+  font-weight: 700;
+  font-size: 16px;
+  color: $title-dark;
+}
+
+.tabsHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.tabsLabel {
+  font-family: $font-roboto;
+  font-weight: 700;
+  color: #000;
+  font-family: Roboto;
+  font-weight: 600;
+  font-style: SemiBold;
+  font-size: 22px;
+  line-height: 120%;
+  letter-spacing: 0%;
+}
+
+.tabs {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 327px;
+  height: 47px;
+  padding: 10px 20px;
+  border-radius: 10px;
+  background: $white-100;
+  gap: 12px;
+}
+
+.tabButton {
+  height: 27px;
+  width: 110px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8.51px;
+  border: none;
+  background: #c8c8c8;
+  color: $white-50;
+  border-radius: 87.9px;
+  padding: 4px 10.55px;
+  font-family: $font-roboto;
+  font-weight: 700;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: Roboto;
+  font-weight: 600;
+  font-style: SemiBold;
+  font-size: 15.82px;
+  line-height: 120%;
+  letter-spacing: 0%;
+  text-align: center;
+  text-wrap: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  &:hover {
+    filter: brightness(0.95);
+  }
+}
+
+.tabButtonActiveFree {
+  background: $blue-500;
+  color: $white-50;
+}
+
+.tabButtonActiveSocio {
+  background: $blue-600;
+  color: $white-50;
+}
+
+.tabButtonActivePartner {
+  background: $blue-700;
+  color: $white-50;
+}
+
+.cards {
+  display: flex;
+  justify-content: center;
+  padding: 4px;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  padding-top: 12px;
+}
+
+.currentPlanNote {
+  font-family: $font-roboto;
+  font-weight: 500;
+  font-size: 14px;
+  color: $gray-600;
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+}
+
+@media (max-width: 768px) {
+  .form {
+    gap: 16px;
+  }
+
+  .header {
+    gap: 6px;
+  }
+
+  .title {
+    font-size: 26px;
+    line-height: 120%;
+  }
+
+  .subtitle {
+    font-size: 16px;
+    line-height: 130%;
+  }
+
+  .userInfo {
+    padding: 12px;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .tabsHeader {
+    gap: 8px;
+  }
+
+  .tabsLabel {
+    font-size: 18px;
+  }
+
+  .tabs {
+    width: 100%;
+    height: auto;
+    padding: 8px 12px;
+    gap: 10px;
+  }
+
+  .tabButton {
+    flex: 1;
+    width: auto;
+    height: 36px;
+    padding: 8px 10px;
+    font-size: 14px;
+  }
+
+  .cards {
+    padding: 0;
+  }
+
+  .actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+}

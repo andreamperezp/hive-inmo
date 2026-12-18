@@ -1,0 +1,97 @@
+/* Welcome and Verification Template - Estilos específicos */
+
+.verified {
+  background: #fff3cd !important;
+  color: #856404 !important;
+  border: 1px solid #ffeaa7 !important;
+}
+
+/* Imagenes */
+.images {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px;
+  margin: 20px;
+}
+.images img {
+  width: 100%;
+  border-radius: 6px;
+}
+.images-large {
+  margin: 20px 0 0 0;
+  grid-column: span 2;
+}
+.images-large img {
+  width: 100%;
+  border-radius: 6px;
+  display: block;
+}
+.confirm-text {
+  font-weight: 400;
+  font-style: Regular;
+  font-size: 14px;
+  line-height: 120%;
+  letter-spacing: 0%;
+  text-align: center;
+  margin: 12px 0;
+  color: #101F2A;
+}
+/* Introducción */
+.intro-welcome {
+  text-align: center;
+  font-size: 13px;
+  color: #101f2a;
+  line-height: 1.35;
+  margin-bottom: 20px;
+  font-family: 'Epilogue', sans-serif;
+  font-weight: 700;
+  font-style: Bold;
+  font-size: 32px;
+  line-height: 120%;
+  letter-spacing: 0%;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.strong-welcome {
+  color: #0288c2;
+  display: block;
+  margin-top: -6px;
+  font-size: 14px;
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.35;
+  margin-bottom: 20px;
+  font-family: 'Epilogue', sans-serif;
+  font-weight: 700;
+  font-style: Bold;
+  font-size: 32px;
+  line-height: 120%;
+  letter-spacing: 0%;
+  text-align: center;
+  text-transform: uppercase;
+}
+.contact {
+  background: #fff;
+  margin: 20px;
+  padding: 15px;
+  border-radius: 8px;
+  border: 1px solid #e0e0e0;
+  font-size: 14px;
+}
+.contact strong {
+  display: block;
+  margin-bottom: 5px;
+  color: #002d62;
+}
+
+.margin-button {
+  margin: 50px 0;
+}
+
+.title-welcome {
+  text-align: center;
+}
+.divider-welcome {
+  margin: 2px 70px;
+}

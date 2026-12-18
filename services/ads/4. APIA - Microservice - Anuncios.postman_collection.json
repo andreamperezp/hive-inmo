@@ -1,0 +1,721 @@
+{
+	"info": {
+		"_postman_id": "6d0b6d26-3688-4802-ba7c-2291c6170313",
+		"name": "4. APIA - Microservice - Anuncios",
+		"description": "Sistema simplificado de anuncios APIA - Slot-based system con gestión de precios por super admin",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "46483562",
+		"_collection_link": "https://sistemas-6917646.postman.co/workspace/Sistemas's-Workspace~c6c55c4e-8a7c-4740-8dd8-6c144568d0d5/collection/46483562-6d0b6d26-3688-4802-ba7c-2291c6170313?action=share&source=collection_link&creator=46483562"
+	},
+	"item": [
+		{
+			"name": "👤 Usuarios - Gestión de Anuncios",
+			"item": [
+				{
+					"name": "Crear Anuncio",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"clientId\": \"550e8400-e29b-41d4-a716-446655440002\",\n  \"title\": \"Mi Anuncio Empresarial\",\n  \"clickUrl\": \"https://miempresa.com\",\n  \"position\": 2,\n  \"contractDays\": 15,\n  \"dailyMinutes\": 80,\n  \"startDate\": \"2025-12-06\",\n  \"assetFile\": \"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAAD...\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/user/ads",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"user",
+								"ads"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Listar Mis Anuncios",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/user/ads?page=1&limit=10&clientId={{clientId}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"user",
+								"ads"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "limit",
+									"value": "10"
+								},
+								{
+									"key": "clientId",
+									"value": "{{clientId}}"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Obtener Anuncio por ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/user/ads/{{adId}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"user",
+								"ads",
+								"{{adId}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Actualizar Anuncio",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"title\": \"Título Actualizado\",\n  \"clickUrl\": \"https://nuevaurl.com\",\n  \"assetFile\": \"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAAD...\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/user/ads/{{adId}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"user",
+								"ads",
+								"{{adId}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Cancelar Anuncio (Genera Créditos)",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/user/ads/{{adId}}?clientId={{clientId}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"user",
+								"ads",
+								"{{adId}}"
+							],
+							"query": [
+								{
+									"key": "clientId",
+									"value": "{{clientId}}"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Ver Mis Créditos",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/user/ads/credits?clientId={{clientId}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"user",
+								"ads",
+								"credits"
+							],
+							"query": [
+								{
+									"key": "clientId",
+									"value": "{{clientId}}"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Estadísticas del Anuncio",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/user/ads/{{adId}}/stats",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"user",
+								"ads",
+								"{{adId}}",
+								"stats"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Verificar Disponibilidad",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/user/ads/availability?position={{id}}&dailyMinutes=80&startDate=2025-11-13&endDate=2025-12-01",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"user",
+								"ads",
+								"availability"
+							],
+							"query": [
+								{
+									"key": "position",
+									"value": "{{id}}"
+								},
+								{
+									"key": "dailyMinutes",
+									"value": "80"
+								},
+								{
+									"key": "startDate",
+									"value": "2025-11-13"
+								},
+								{
+									"key": "endDate",
+									"value": "2025-12-01"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "🎬 Reproducción y Programación",
+			"item": [
+				{
+					"name": "Anuncio Actual - Posición Específica",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/ads/minute-position/1/now",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"ads",
+								"minute-position",
+								"1",
+								"now"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Anuncios Todas las Posiciones",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/ads/all-positions/now",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"ads",
+								"all-positions",
+								"now"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Estado del Sistema",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/ads/minute-playback/status",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"ads",
+								"minute-playback",
+								"status"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Programación por Anuncio",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/ads/minute-schedule?adId={{adId}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"ads",
+								"minute-schedule"
+							],
+							"query": [
+								{
+									"key": "adId",
+									"value": "{{adId}}"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "💰 Precios y Calculadora",
+			"item": [
+				{
+					"name": "Calcular Precio",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"positions\": [1, 2, 3],\n  \"dailyMinutes\": 80,\n  \"contractDays\": 15\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/pricing/calculate",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"pricing",
+								"calculate"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Precios de Posiciones",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/pricing/positions",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"pricing",
+								"positions"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Admin - Ver Posiciones",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/pricing/admin/{{adminId}}/positions",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"pricing",
+								"admin",
+								"{{adminId}}",
+								"positions"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Admin - Actualizar Precio",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"basePrice\": 12.50\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/pricing/admin/{{adminId}}/positions/{{id}}/price",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"pricing",
+								"admin",
+								"{{adminId}}",
+								"positions",
+								"{{id}}",
+								"price"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "🛡️ Super Admin - Gestión Administrativa",
+			"item": [
+				{
+					"name": "Listar Todos los Anuncios",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/admin/{{adminId}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"admin",
+								"{{adminId}}"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "1",
+									"disabled": true
+								},
+								{
+									"key": "limit",
+									"value": "15",
+									"disabled": true
+								},
+								{
+									"key": "status",
+									"value": "pending",
+									"description": "pending - active - cancelled - inactive",
+									"disabled": true
+								},
+								{
+									"key": "paymentStatus",
+									"value": "paid",
+									"description": "pending - paid - cancelled",
+									"disabled": true
+								},
+								{
+									"key": "date",
+									"value": "2025-01-28",
+									"disabled": true
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Actualizar Estado de Pago",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"paymentStatus\": \"paid\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/admin/{{adminId}}/ads/{{adId}}/payment",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"admin",
+								"{{adminId}}",
+								"ads",
+								"{{adId}}",
+								"payment"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Cancelar Anuncio (Admin)",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/admin/{{adminId}}/ads/{{adId}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"admin",
+								"{{adminId}}",
+								"ads",
+								"{{adId}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Dashboard de Estadísticas",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/admin/{{adminId}}/dashboard",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"admin",
+								"{{adminId}}",
+								"dashboard"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Reseteo de Anuncios",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"date\": \"2025-12-11\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/admin/{{adminId}}/slots/reset-daily",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"admin",
+								"{{adminId}}",
+								"slots",
+								"reset-daily"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "📊 Sistema",
+			"item": [
+				{
+					"name": "Health Check",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/health",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"health"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Logs (Admin)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/v1/logs?adminId={{adminId}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"logs"
+							],
+							"query": [
+								{
+									"key": "adminId",
+									"value": "{{adminId}}"
+								},
+								{
+									"key": "type",
+									"value": "error",
+									"disabled": true
+								},
+								{
+									"key": "limit",
+									"value": "50",
+									"disabled": true
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:3001"
+		},
+		{
+			"key": "clientId",
+			"value": "550e8400-e29b-41d4-a716-446655440001"
+		},
+		{
+			"key": "adminId",
+			"value": "550e8400-e29b-41d4-a716-446655440000"
+		},
+		{
+			"key": "adId",
+			"value": "ad-uuid-here"
+		},
+		{
+			"key": "id",
+			"value": "1"
+		},
+		{
+			"value": "https://ads.testapia.grupodelsud.com"
+		},
+		{
+			"value": "http://localhost:3003"
+		}
+	]
+}

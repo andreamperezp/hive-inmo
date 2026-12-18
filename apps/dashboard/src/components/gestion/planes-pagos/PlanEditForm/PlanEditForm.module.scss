@@ -1,0 +1,235 @@
+.container {
+  border: 1px solid #e6e6e6;
+  border-radius: 8px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+
+  @media (max-width: 768px) {
+    padding: 16px;
+    gap: 20px;
+  }
+
+  @media (max-width: 480px) {
+    padding: 12px;
+    gap: 16px;
+  }
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  @media (max-width: 480px) {
+    gap: 6px;
+  }
+}
+
+.label {
+  font-family: Epilogue;
+  font-weight: 700;
+  font-style: Bold;
+  font-size: 15px;
+  line-height: 100%;
+  letter-spacing: 0%;
+  vertical-align: middle;
+  margin: 0;
+  color: #013951;
+
+  @media (max-width: 480px) {
+    font-size: 14px;
+  }
+}
+
+.inputGroup {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  position: relative;
+}
+
+.input {
+  flex: 1;
+  background: #e6e6e6;
+  height: 58px;
+  font-family: $font-epilogue;
+  font-weight: 400;
+  font-style: Regular;
+  font-size: 14px;
+  line-height: 100%;
+  letter-spacing: 0%;
+  vertical-align: middle;
+  color: #013951;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+
+  @media (max-width: 768px) {
+    height: 52px;
+    font-size: 14px;
+  }
+
+  @media (max-width: 480px) {
+    height: 48px;
+    font-size: 13px;
+  }
+}
+
+.iconButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background: $white-50;
+  border: 1px solid $white-400;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+
+  &:hover {
+    background: $white-200;
+    border-color: $white-600;
+  }
+
+  &:active {
+    transform: scale(0.97);
+  }
+
+  svg {
+    width: 16px;
+    height: 16px;
+    display: block;
+  }
+}
+
+.benefitsList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.benefitItem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dragButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  background: transparent;
+  border: none;
+  cursor: grab;
+  flex-shrink: 0;
+  color: $white-600;
+
+  &:active {
+    cursor: grabbing;
+  }
+
+  svg {
+    width: 16px;
+    height: 16px;
+    display: block;
+  }
+}
+
+.benefitInput {
+  flex: 1;
+}
+
+.addButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  background: $blue-500;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+  color: $white-50;
+
+  &:hover {
+    background: $blue-600;
+  }
+
+  &:active {
+    transform: scale(0.97);
+  }
+
+  svg {
+    width: 16px;
+    height: 16px;
+    display: block;
+  }
+}
+
+.removeButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  background: transparent;
+  border: 1px solid $red-400;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+  color: $red-500;
+
+  &:hover {
+    background: $red-50;
+    border-color: $red-500;
+  }
+
+  &:active {
+    transform: scale(0.97);
+  }
+
+  svg {
+    width: 16px;
+    height: 16px;
+    display: block;
+  }
+}
+
+.actions {
+  margin-top: 8px;
+  display: flex;
+  justify-content: flex-end;
+  max-width: 320px;
+  align-self: flex-end;
+
+  @media (max-width: 768px) {
+    justify-content: center;
+    width: 100%;
+    max-width: 100%;
+    margin-top: 4px;
+  }
+
+  @media (max-width: 480px) {
+    margin-top: 0;
+  }
+}
+
+.error {
+  margin: 0;
+  color: $red-500;
+  font-size: 12px;
+  line-height: 1.4;
+
+  @media (max-width: 480px) {
+    font-size: 11px;
+  }
+}

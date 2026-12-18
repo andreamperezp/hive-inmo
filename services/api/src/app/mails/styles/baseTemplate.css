@@ -1,0 +1,374 @@
+/* Base Template CSS - Estilos comunes para todos los emails */
+
+/* Reset y configuración base */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  font-family: "Roboto",  "Epilogue", sans-serif;
+  background: linear-gradient(180deg, #f3fbff 0%, #ffffff 40%);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 24px 12px 48px;
+  color: #163141;
+}
+
+/* Contenedor principal */
+.wrap {
+  width: 500px;
+  max-width: 600px;
+  margin: 0 auto;
+  background: radial-gradient(
+    circle at center,
+    rgba(2, 136, 194, 0.175) 0%,
+    rgba(2, 136, 194, 0) 70%
+  );
+  box-shadow: 0 10px 28px rgba(3, 45, 76, 0.12);
+}
+
+/* Logo */
+.logo {
+  max-width: 200px;
+  width: 100%;
+  margin: 10px auto 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logo img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Frame y card */
+.frame {
+  margin: 20px;
+  padding: 10px;
+}
+
+.card {
+  border-radius: 40px;
+  padding: 24px 32px;
+  background: #FFFFFF;
+  border: 1px solid rgba(2, 136, 194, 0.15);
+}
+
+.bg-blue {
+  background: #E6F3F9;
+  width: 547;
+  padding: 35px 32px 15px 32px;
+  border-radius: 40px;
+}
+
+/* Título */
+.title {
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 100%;
+}
+.title-blue {
+  font-weight: 700;
+  font-size: 25px;
+  line-height: 100%;
+  text-align: center;
+  color: #013951;
+}
+
+.contact-item {
+  display: block;
+  margin-bottom: 5px;
+  color: #101F2A;
+  font-weight: 600;
+  font-style: SemiBold;
+  font-size: 16px;
+  line-height: 120%;
+  letter-spacing: 0%;
+  text-decoration: none;
+}
+
+/* Divider */
+.divider {
+  border: none;
+  border-top: 1px solid #0288c2;
+  margin: 4px 0 12px 0px;
+}
+.border-dark {
+  margin: 4px 12px;
+}
+/* Introducción */
+.intro {
+  text-align: center;
+  font-size: 15px;
+  color: #101f2a;
+  line-height: 1.35;
+  margin-bottom: 20px;
+}
+
+.intro strong {
+  color: #0288c2;
+  font-size: 14px;
+}
+
+/* Banner de usuario/comunidad */
+.user-banner,
+.community-banner {
+  background-color: #f0f8ff;
+  border: 1px solid #cce5ff;
+  border-radius: 8px;
+  overflow: hidden;
+  margin: 20px 0;
+}
+
+.community-banner {
+  border: 1px solid #E6E6E6;
+}
+.user-banner-header,
+.community-banner-header {
+  position: relative;
+  width: 100%;
+  height: 110px;
+  background: linear-gradient(135deg, #dbeeff 0%, #b3d9ff 100%);
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #013951;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.user-banner-avatar {
+  position: relative;
+  display: inline-block;
+  vertical-align: middle;
+  margin-right: 16px;
+  flex-shrink: 0;
+}
+
+.avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: 3px solid white;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  background: radial-gradient(
+    46.61% 50% at 50% 50%,
+    rgba(2, 136, 194, 0.175) 0%,
+    rgba(2, 136, 194, 0) 100%
+  );
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #013951;
+  font-weight: bold;
+  font-size: 24px;
+}
+
+.user-banner-content,
+.community-banner-content {
+  padding: 24px 20px 20px 20px;
+  background: white;
+  display: block;
+  border-radius: 16px;
+}
+
+.community-banner-content {
+  padding: 20px 40px;
+}
+
+.community-banner-content table {
+  width: 100%;
+}
+
+.community-banner-content .user-banner-avatar {
+  width: 80px;
+  padding-right: 16px;
+}
+
+.community-info {
+  vertical-align: middle;
+}
+
+.user-banner-content .name,
+.community-banner-content .community-name {
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.name,
+.community-name {
+  color: #000;
+  font-weight: 600;
+  font-style: SemiBold;
+  font-size: 16px;
+  leading-trim: NONE;
+  line-height: 120%;
+  letter-spacing: 0%;
+}
+
+.community-name {
+  margin-bottom: 0;
+}
+
+.role,
+.inviter-info,
+.admin-info {
+  font-size: 14px;
+  color: #111;
+  line-height: 1.4;
+}
+
+.verified {
+  display: inline-block;
+  background: #E6F3F9;
+  color: #0288C2;
+  padding: 3px 8px;
+  border-radius: 4px;
+  border: 1px solid rgba(2, 136, 194, 0.2);
+  font-weight: 500;
+  font-size: 11px;
+  line-height: 1.2;
+}
+
+/* Acciones */
+.actions {
+  width: 100%;
+  margin-top: 20px;
+  border-collapse: separate;
+  border-spacing: 0 10px;
+}
+
+.actions tr td {
+  padding: 0;
+}
+
+.btn {
+  width: 100%;
+  padding: 12px 14px;
+  text-align: center;
+  font-weight: 700;
+  border-radius: 14px;
+  text-decoration: none;
+  box-shadow: 0 6px 14px rgba(3, 45, 76, 0.08);
+  font-size: 18px;
+  line-height: 120%;
+  letter-spacing: 0%;
+}
+
+.btn-accept {
+  background: #0288C2;
+  width: 100%;
+  display: block;
+  color: #ffffff !important;
+  font-weight: 400;
+  font-style: Regular;
+  text-align: center;
+}
+
+.btn-reject {
+  display: inline-block;
+  margin: 15px 0 0 0;
+  background: #e6e6e6;
+  color: #0288c2 !important;
+  border: 1px solid rgba(11, 32, 40, 0.04);
+}
+
+/* Nota final */
+.note {
+  text-align: center;
+  font-size: 15px;
+  color: #101f2a;
+  margin-top: 20px;
+  line-height: 1.4;
+}
+
+/* Footer */
+.apia-footer {
+  background: #101F2A;
+  padding: 40px;
+  text-align: center;
+}
+
+.footer-content {
+  color: #ffffff;
+  font-size: 24px;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+.footer-subtitle {
+  color: #cccccc;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.sub-footer {
+  padding: 25px;
+  background: #0C161D;
+}
+
+/* Social Icons - Estilos compartidos */
+.social {
+  text-align: center;
+  padding: 10px;
+}
+
+.social img {
+  width: 55px !important;
+  height: 55px !important;
+  margin: 0 10px;
+  border-radius: 50%;
+}
+
+.redes {
+  margin: 10px 10px 10px 14px;
+  text-align: left;
+  color: #0288C2;
+  font-family: 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+  font-weight: 600;
+  font-size: 22.97px;
+  line-height: 120%;
+  text-transform: uppercase;
+}
+
+.social-title {
+  margin: 10px 10px 10px 14px;
+  text-align: left;
+  color: #0288C2;
+  font-family: 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+  font-weight: 600;
+  font-size: 22.97px;
+  line-height: 120%;
+  text-transform: uppercase;
+}
+
+.titleRequest {
+  color: #013951;
+  font-weight: 700;
+  font-size: 28px;
+  line-height: 100%;
+  text-align: center;
+}
+
+.info-box {
+  margin: 20px 40px;
+  text-align: center;
+}
+.alert-text {
+  text-align: center;
+}

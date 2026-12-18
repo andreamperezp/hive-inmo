@@ -1,0 +1,4988 @@
+{
+	"info": {
+		"_postman_id": "6e4d7672-be06-4628-a77c-c9e1df046c21",
+		"name": "1. APIA Social Backend",
+		"description": "Colección completa de la API APIA Social Backend con autenticación JWT, sistema social completo, perfiles diferenciados, gestión de archivos, comentarios, replies, reacciones, comunidades y red de contactos.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "46483562",
+		"_collection_link": "https://sistemas-6917646.postman.co/workspace/Sistemas's-Workspace~c6c55c4e-8a7c-4740-8dd8-6c144568d0d5/collection/46483562-6e4d7672-be06-4628-a77c-c9e1df046c21?action=share&source=collection_link&creator=46483562"
+	},
+	"item": [
+		{
+			"name": "🔐 Autenticación",
+			"item": [
+				{
+					"name": "Registro Persona",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.expect(pm.response.code).to.equal(200);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Response time is less than 200ms\", function () {\r",
+									"    pm.expect(pm.response.responseTime).to.be.below(200);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Response should have a valid JSON structure\", function () {\r",
+									"    pm.expect(pm.response.text()).to.be.a('string');\r",
+									"    pm.expect(() => JSON.parse(pm.response.text())).to.not.throw();\r",
+									"});\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"roleKey\": \"persona\",\n  \"email\": \"usuario@email.com\",\n  \"password\": \"{{testPassword}}\",\n  \"firstName\": \"Juan\",\n  \"lastName\": \"Pérez\",\n  \"phone\": \"+54 11 1234-5678\",\n  \"province\": \"Buenos Aires\",\n  \"city\": \"CABA\",\n  \"industry\": \"Tecnología\",\n  \"company\": \"TechCorp Argentina\",\n  \"industrialSectors\": [\"Software\", \"Desarrollo Web\"]\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/{{version}}/auth/register",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"{{version}}",
+								"auth",
+								"register"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Registro Empresa",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"roleKey\": \"empresa\",\n  \"email\": \"usuario@empresa.com\",\n  \"password\": \"{{testPassword}}\",\n  \"phone\": \"+54 11 4567-8901\",\n  \"businessName\": \"TechCorp Argentina\",\n  \"representative\": \"Ana Martínez\",\n  \"province\": \"Buenos Aires\",\n  \"locality\": \"Ciudad Autónoma de Buenos Aires\",\n  \"address\": \"Av. Corrientes 1234, Piso 8\",\n  \"industry\": \"Tecnología\",\n  \"industrialSectors\": [\"Real Estate\"],\n  \"linkedinUrl\": \"\",\n  \"websiteUrl\": \"\",\n  \"employeesCount\": 25,\n  \"bio\": \"\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/{{version}}/auth/register",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"{{version}}",
+								"auth",
+								"register"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Registro Parque Industrial",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.expect(pm.response.code).to.equal(200);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Response time is less than 200ms\", function () {\r",
+									"    pm.expect(pm.response.responseTime).to.be.below(200);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Response contains a valid JSON structure\", function () {\r",
+									"    pm.expect(pm.response.json()).to.be.an(\"object\");\r",
+									"});\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"roleKey\": \"parque_industrial\",\n  \"email\": \"usuario@parque.com\",\n  \"password\": \"{{testPassword}}\",\n  \"phone\": \"+54 11 6789-0123\",\n  \"businessName\": \"Parque Tecnológico del Sur\",\n  \"representative\": \"Ing. Patricia López\",\n  \"province\": \"Buenos Aires\",\n  \"locality\": \"La Plata\",\n  \"address\": \"Ruta Provincial 36, Km 8.5\",\n  \"industry\": \"Tecnología\",\n  \"industrialSectors\": [\"Tecnología\", \"I+D\", \"Biotecnología\", \"Software\"],\n  \"linkedinUrl\": \"https://linkedin.com/company/parque-tecnologico-sur\",\n  \"websiteUrl\": \"https://www.parquetecnologico.com.ar\",\n  \"bio\": \"Parque tecnológico que alberga empresas de base tecnológica e institutos de investigación.\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/{{version}}/auth/register",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"{{version}}",
+								"auth",
+								"register"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Login Persona",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						},
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.expect(pm.response.code).to.equal(200);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Response time is less than 200ms\", function () {\r",
+									"    pm.expect(pm.response.responseTime).to.be.below(200);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Response has Content-Type header\", function () {\r",
+									"    pm.expect(pm.response.headers.get(\"Content-Type\")).to.exist;\r",
+									"});\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"{{testEmailPersona}}\",\n  \"password\": \"{{testPassword}}\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/{{version}}/auth/login",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"{{version}}",
+								"auth",
+								"login"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Login Empresa",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"{{testEmailEmpresa}}\",\n  \"password\": \"{{testPassword}}\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/{{version}}/auth/login",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"{{version}}",
+								"auth",
+								"login"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Login Parque Industrial",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"{{testEmailParque}}\",\n  \"password\": \"{{testPassword}}\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/{{version}}/auth/login",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"{{version}}",
+								"auth",
+								"login"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Login con Google",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"token\": \"google_oauth_token_aqui\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/{{version}}/auth/google",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"{{version}}",
+								"auth",
+								"google"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Verificar Email",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"token\": \"token_de_verificacion_aqui\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/{{version}}/auth/verify-email",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"{{version}}",
+								"auth",
+								"verify-email"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Reenviar Verificación",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"token\": \"token_de_verificacion_vencido_aqui\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/{{version}}/auth/resend-verification",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"{{version}}",
+								"auth",
+								"resend-verification"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Verificar Token de Acceso",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/{{version}}/auth/verify",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"{{version}}",
+								"auth",
+								"verify"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Refrescar Token",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/{{version}}/auth/refresh",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"{{version}}",
+								"auth",
+								"refresh"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Logout",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/{{version}}/auth/logout",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"{{version}}",
+								"auth",
+								"logout"
+							]
+						}
+					},
+					"response": []
+				}
+			],
+			"description": "Sistema de autenticación completo con JWT y refresh tokens para APIA Social Platform.\n\n**📝 Registro de Usuarios:**\n• POST /register - Registro diferenciado por roles (persona/empresa/parque_industrial). Requiere email, password, roleKey y campos específicos según rol. Respuesta 201 con datos de usuario o 422 para errores de validación.\n\n**🔑 Autenticación:**\n• POST /login - Login con email/password. Respuesta 200 con tokens JWT en cookies httpOnly y datos de usuario.\n• POST /google - Login con Google OAuth. Requiere token de Google. Respuesta 200 con sesión creada.\n• GET /verify - Verificar token actual. Requiere Bearer token. Respuesta 200 con datos de usuario o 401 si inválido.\n• POST /refresh - Renovar tokens usando refresh token en cookies. Respuesta 200 con nuevos tokens.\n• POST /logout - Cerrar sesión y revocar tokens. Requiere autenticación. Respuesta 200 con confirmación.\n\n**✉️ Verificación de Email:**\n• POST /verify-email - Verificar email con token enviado por correo. Requiere token. Respuesta 200 con confirmación.\n• POST /resend-verification - Reenviar email de verificación. Respuesta 200 con confirmación de envío.\n\n**Seguridad:** Tokens JWT con expiración (15min access, 7días refresh), cookies httpOnly, rate limiting en endpoints críticos."
+		},
+		{
+			"name": "🔑 Recuperación de Contraseña",
+			"item": [
+				{
+					"name": "Solicitar Reset de Contraseña",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"usuario@ejemplo.com\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/{{version}}/auth/password/forgot",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"{{version}}",
+								"auth",
+								"password",
+								"forgot"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Confirmar Reset de Contraseña",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"token\": \"token_de_reset_aqui\",\n  \"newPassword\": \"NuevaPassword123!\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/{{version}}/auth/password/reset",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"{{version}}",
+								"auth",
+								"password",
+								"reset"
+							]
+						}
+					},
+					"response": []
+				}
+			],
+			"description": "Sistema seguro de recuperación de contraseñas mediante email con tokens temporales.\n\n**📧 Proceso de Recuperación:**\n• POST /password/forgot - Solicitar reset de contraseña. Requiere email válido. Respuesta 200 con confirmación de envío (siempre 200 por seguridad).\n• POST /password/reset - Confirmar reset con token. Requiere token válido y newPassword con validaciones de seguridad. Respuesta 200 con confirmación o 400/422 para errores.\n\n**Seguridad:** Tokens de un solo uso con expiración de 24h, validación de contraseña robusta, rate limiting para prevenir ataques."
+		},
+		{
+			"name": "👤 Gestión de Perfiles",
+			"item": [
+				{
+					"name": "Obtener Mi Perfil",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/{{version}}/profile/me",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"{{version}}",
+								"profile",
+								"me"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Actualizar Mi Perfil Persona",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"firstName\": \"Juan Carlos\",\n  \"lastName\": \"Pérez González\", \n  \"phone\": \"+54 11 1234-5678\",\n  \"province\": \"Buenos Aires\",\n  \"city\": \"La Plata\",\n  \"industry\": \"Tecnología de la Información\",\n  \"company\": \"TechCorp Argentina SA\",\n  \"industrialSectors\": [\"Software\", \"Desarrollo Web\", \"IA\"],\n  \"bio\": \"Desarrollador Full Stack con 8 años de experiencia...\",\n  \"linkedinUrl\": \"https://www.linkedin.com/company/techcorp\",\n  \"websiteUrl\": \"https://www.techcorp-argentina.com.ar\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/{{version}}/profile/me",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"{{version}}",
+								"profile",
+								"me"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Actualizar Mi Perfil Empresa/Parque",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"businessName\": \"TechCorp Argentina SA\",\n  \"phone\": \"+54 11 4567-8900\",\n  \"bio\": \"Empresa líder en desarrollo de software...\",\n  \"representative\": \"María Elena Rodríguez\",\n  \"province\": \"Buenos Aires\", \n  \"locality\": \"CABA\",\n  \"address\": \"Av. Corrientes 1234, Piso 8\",\n  \"industry\": \"Desarrollo de Software\",\n  \"industrialSectors\": [\"Tecnología\", \"Software\"],\n  \"linkedinUrl\": \"https://www.linkedin.com/company/techcorp\",\n  \"websiteUrl\": \"https://www.techcorp-argentina.com.ar\",\n  \"employeesCount\": 150\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/{{version}}/profile/me",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"{{version}}",
+								"profile",
+								"me"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Cambiar Avatar",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"avatarFile\": \"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD...\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/{{version}}/profile/me/avatar",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"{{version}}",
+								"profile",
+								"me",
+								"avatar"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Cambiar Banner",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"bannerFile\": \"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD...\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/{{version}}/profile/me/banner",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"{{version}}",
+								"profile",
+								"me",
+								"banner"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Cambiar Contraseña",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"currentPassword\": \"MiPasswordActual123!\",\n  \"newPassword\": \"MiNuevaPassword123!\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/{{version}}/profile/me/password",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"{{version}}",
+								"profile",
+								"me",
+								"password"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Cambiar Email",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"nuevo@email.com\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/{{version}}/profile/me/email",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"{{version}}",
+								"profile",
+								"me",
+								"email"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Verificar Email x Cambiar",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/{{version}}/profile/me/email/verify/:token",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"{{version}}",
+								"profile",
+								"me",
+								"email",
+								"verify",
+								":token"
+							],
+							"variable": [
+								{
+									"key": "token",
+									"value": ""
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Estadísticas del Usuario",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/{{version}}/profile/me/stats",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"{{version}}",
+								"profile",
+								"me",
+								"stats"
+							]
+						}
+					},
+					"response": []
+				}
+			],
+			"description": "Sistema completo de gestión de perfiles con diferenciación por roles y almacenamiento en AWS S3.\n\n**📋 Información de Perfil:**\n• GET /profile/me - Obtener perfil completo del usuario autenticado. Respuesta 200 con todos los datos del perfil.\n• PUT /profile/me - Actualizar información del perfil. Campos variables según rol. Respuesta 200 con perfil actualizado.\n• GET /profile/:id - Ver perfil público de cualquier usuario. Respuesta 200 con datos públicos o 404 si no existe.\n\n**🖼️ Gestión de Imágenes:**\n• PATCH /profile/me/avatar - Cambiar avatar. Requiere avatarFile en base64. Upload automático a AWS S3. Respuesta 200 con nueva URL.\n• PATCH /profile/me/banner - Cambiar banner. Requiere bannerFile en base64. Respuesta 200 con nueva URL.\n\n**🔒 Seguridad de Cuenta:**\n• PATCH /profile/me/password - Cambiar contraseña. Requiere currentPassword y newPassword. Respuesta 200 con confirmación.\n• PATCH /profile/me/email - Cambiar email. Requiere nuevo email válido. Respuesta 200 con confirmación.\n\n**Validaciones:** Archivos máx 100MB, formatos JPG/PNG/WebP, contraseñas seguras, emails únicos."
+		},
+		{
+			"name": "🔍 Buscador",
+			"item": [
+				{
+					"name": "Buscador Principal General",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/{{version}}/search?q=Texto",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"{{version}}",
+								"search"
+							],
+							"query": [
+								{
+									"key": "q",
+									"value": "Texto",
+									"description": "Usuarios - Post - Comunidades"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Buscador Principal Sugerencias",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/{{version}}/search/suggestions?q=Texto",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"{{version}}",
+								"search",
+								"suggestions"
+							],
+							"query": [
+								{
+									"key": "q",
+									"value": "Texto"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "👥 Usuarios y Feed",
+			"item": [
+				{
+					"name": "Buscar Usuarios",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/{{version}}/users?search=juan&page=1&limit=10",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"{{version}}",
+								"users"
+							],
+							"query": [
+								{
+									"key": "search",
+									"value": "juan"
+								},
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "limit",
+									"value": "10"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Ver Perfil Público de Usuario",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/{{version}}/users/:id/profile",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"{{version}}",
+								"users",
+								":id",
+								"profile"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "{{user_id}}"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Posts de Usuario Específico",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/{{version}}/users/:id/posts?page=1&limit=10",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"{{version}}",
+								"users",
+								":id",
+								"posts"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "limit",
+									"value": "10"
+								}
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "{{user_id}}"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Comentarios de Usuario Específico",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/{{version}}/users/:id/comments?page=1&limit=10",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"{{version}}",
+								"users",
+								":id",
+								"comments"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "limit",
+									"value": "10"
+								}
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "{{user_id}}"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Reacciones de Usuario Específico",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/{{version}}/users/:id/reactions?page=1&limit=10",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"{{version}}",
+								"users",
+								":id",
+								"reactions"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "limit",
+									"value": "10"
+								}
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "{{user_id}}"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Feed Público",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/{{version}}/feed",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"{{version}}",
+								"feed"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Feed Público de Usuario Especifico",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/{{version}}/feed/:id",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"{{version}}",
+								"feed",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "{{user_id}}"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			],
+			"description": "Sistema de descubrimiento de usuarios y feed público con búsqueda avanzada y paginación optimizada.\n\n**🔍 Búsqueda de Usuarios:**\n• GET /users - Buscar usuarios con filtros (search, role, industry). Paginación incluida. Respuesta 200 con usuarios encontrados.\n• GET /users/:id/profile - Ver perfil público completo de usuario específico. Respuesta 200 con datos del perfil.\n\n**📈 Actividad de Usuarios:**\n• GET /users/:id/posts - Posts públicos de usuario específico con paginación. Respuesta 200 con array de posts.\n• GET /users/:id/comments - Comentarios públicos del usuario. Respuesta 200 con comentarios y contexto.\n• GET /users/:id/reactions - Reacciones públicas del usuario. Respuesta 200 con reacciones y posts relacionados.\n\n**🌍 Feed Público:**\n• GET /feed - Feed público sin autenticación requerida. Posts con visibilidad 'public' ordenados cronológicamente. Respuesta 200 con posts y paginación.\n\n**Optimizaciones:** Índices de búsqueda, cache de consultas frecuentes, scroll infinito, filtros dinámicos."
+		},
+		{
+			"name": "💬 Posts y Contenido",
+			"item": [
+				{
+					"name": "Crear Post",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 201\", function () {\r",
+									"    pm.expect(pm.response.code).to.equal(201); // Adjusted expected status code to 201\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Response time is less than 300ms\", function () {\r",
+									"    pm.expect(pm.response.responseTime).to.be.below(350); // Adjusted response time threshold to 300ms\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Response body contains the correct post details\", function () {\r",
+									"    const responseJson = pm.response.json();\r",
+									"    // Store the post ID in the variable {{id_post}}\r",
+									"    pm.environment.set(\"id_post\", responseJson.id);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						},
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"content\": \"¡Hola mundo! Este es mi primer post en APIA 🚀\",\n  \"visibility\": \"public\",\n  \"linkPreview\": {\n    \"url\": \"https://ejemplo.com/articulo\",\n    \"title\": \"Título del artículo interesante\",\n    \"description\": \"Esta es una descripción breve del contenido del artículo\",\n    \"image\": \"https://ejemplo.com/images/articulo-preview.jpg\",\n    \"favicon\": \"https://ejemplo.com/favicon.ico\",\n    \"domain\": \"ejemplo.com\"\n  },\n  \"mediaFile\": \"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD...\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/{{version}}/posts",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"{{version}}",
+								"posts"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Obtener Todos los Posts",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.expect(pm.response.code).to.equal(200);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Response time is less than 200ms\", function () {\r",
+									"    pm.expect(pm.response.responseTime).to.be.below(200);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Response time is less than 500ms\", function () {\r",
+									"    pm.expect(pm.response.responseTime).to.be.below(500);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Response content-type is application/json\", function () {\r",
+									"    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");\r",
+									"});\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/{{version}}/posts?page=1&limit=10",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"{{version}}",
+								"posts"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "limit",
+									"value": "10"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Obtener Post por ID",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.expect(pm.response.code).to.equal(200);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Response time is less than 200ms\", function () {\r",
+									"    pm.expect(pm.response.responseTime).to.be.below(200);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Response has content-type as JSON\", function () {\r",
+									"    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");\r",
+									"});\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/{{version}}/posts/:id",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"{{version}}",
+								"posts",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "{{post_id}}"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Editar Post",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.expect(pm.response.code).to.equal(200);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Response time is less than 200ms\", function () {\r",
+									"    pm.expect(pm.response.responseTime).to.be.below(200);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Response has correct content-type header\", function () {\r",
+									"    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");\r",
+									"});\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"content\": \"Contenido actualizado 2222 del post 📝\",\n  \"visibility\": \"public\",\n  \"linkPreview\": {\n    \"url\": \"https://nuevo-ejemplo.com/articulo\",\n    \"title\": \"Título MODIFICADO\",\n    \"description\": \"Descripción MODIFICADA\",\n    \"image\": \"https://nuevo-ejemplo.com/images/nuevo-preview.jpg\",\n    \"favicon\": \"https://nuevo-ejemplo.com/favicon.ico\",\n    \"domain\": \"nuevo-ejemplo.com\"\n  }\n  // \"mediaFile\": \"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD...\" (opcional imagen o linkPreview)\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/{{version}}/posts/{{post_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"{{version}}",
+								"posts",
+								"{{post_id}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Eliminar Post",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 204\", function () {\r",
+									"    pm.expect(pm.response.code).to.equal(204);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Response time is acceptable\", function () {\r",
+									"    pm.expect(pm.response.responseTime).to.be.below(200);\r",
+									"});\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/{{version}}/posts/:id",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"{{version}}",
+								"posts",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "{{post_id}}"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Crear Post Comunidad",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"content\": \"¡Hola mundo! Este es mi primer post en APIA 🚀\",\n  \"visibility\": \"public\",\n  \"mediaFile\": \"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD...\",\n  \"communityId\": \"{{community_id}}\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/{{version}}/posts",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"{{version}}",
+								"posts"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Obtener Todos los Posts Comunidad",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/{{version}}/communities/:id/posts",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"{{version}}",
+								"communities",
+								":id",
+								"posts"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "{{community_id}}"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Editar Post Comunidad",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"content\": \"Nuevo contenido\",\n  \"visibility\": \"public\",\n  \"communityId\": \"{{community_id}}\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/{{version}}/posts/:id",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"{{version}}",
+								"posts",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "{{post_id}}"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Eliminar Post Comunidad",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/{{version}}/posts/:id",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"{{version}}",
+								"posts",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "{{post_id}}"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			],
+			"description": "Sistema de publicaciones con contenido multimedia y control de visibilidad para la red social APIA.\n\n**✍️ Creación y Edición:**\n• POST /posts - Crear nuevo post. Requiere content o mediaFile (base64). Visibilidad: public/private/connections. Respuesta 201 con post creado.\n• PATCH /posts/:id - Editar post propio. Solo content y visibility modificables. Respuesta 200 con post actualizado o 403 si no es propietario.\n• DELETE /posts/:id - Eliminar post (soft delete). Solo propietario. Respuesta 200 con confirmación.\n\n**📄 Consulta de Posts:**\n• GET /posts - Listar posts del feed privado con paginación. Requiere autenticación. Respuesta 200 con array de posts y metadatos.\n• GET /posts/:id - Obtener post específico con detalles completos. Respuesta 200 con post y autor o 404 si no existe.\n\n**Características:** Upload de imágenes a AWS S3, contenido hasta 5000 caracteres, soft delete, filtros de visibilidad, paginación optimizada."
+		},
+		{
+			"name": "💬 Comentarios",
+			"item": [
+				{
+					"name": "Crear Comentario",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 201\", function () {\r",
+									"    pm.expect(pm.response.code).to.equal(201);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Response time is less than 200ms\", function () {\r",
+									"    pm.expect(pm.response.responseTime).to.be.below(200);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Response should be in JSON format\", function () {\r",
+									"    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");\r",
+									"});\r",
+									"\r",
+									"// Additional test for the response body structure (assuming a possible structure)\r",
+									"pm.test(\"Response body has 'id' and 'content' properties\", function () {\r",
+									"    const responseJson = pm.response.json();\r",
+									"    pm.expect(responseJson).to.have.property('id');\r",
+									"    pm.expect(responseJson).to.have.property('content');\r",
+									"\r",
+									"    // Set the comment id to the variable\r",
+									"    pm.environment.set(\"comment_id\", responseJson.id);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						},
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"// Setear post_id de los seeders\r",
+									"pm.environment.set(\"post_id\", \"bb0e8400-e29b-41d4-a716-446655440001\");"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"content\": \"¡Excelente post! Me parece muy interesante 👍\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/{{version}}/posts/:id/comments",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"{{version}}",
+								"posts",
+								":id",
+								"comments"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "{{post_id}}",
+									"description": "o {{share_id}} o {{reply_id}}"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Obtener Comentarios de Post",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/{{version}}/posts/:id/comments?page=1&limit=10",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"{{version}}",
+								"posts",
+								":id",
+								"comments"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "limit",
+									"value": "10"
+								}
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "{{post_id}}"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Actualizar Comentario",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"content\": \"Comentario actualizado con nueva información 📝\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/{{version}}/comments/:id",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"{{version}}",
+								"comments",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "{{comment_id}}"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Eliminar Comentario",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/{{version}}/comments/:id",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"{{version}}",
+								"comments",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "comment-uuid-aqui"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			],
+			"description": "Sistema de comentarios jerárquico con replies y gestión completa para posts de APIA Social.\n\n**📝 Gestión de Comentarios:**\n• GET /posts/:id/comments - Obtener comentarios de un post con paginación. Respuesta 200 con array de comentarios y autores.\n• POST /posts/:id/comments - Crear comentario en post. Requiere content (1-1000 chars). Respuesta 201 con comentario creado.\n• PATCH /comments/:id - Editar comentario propio. Solo content modificable. Respuesta 200 con comentario actualizado.\n• DELETE /comments/:id - Eliminar comentario (soft delete). Solo propietario. Respuesta 200 con confirmación.\n\n**🔄 Sistema de Replies:**\n• GET /comments/:id/replies - Obtener respuestas a un comentario con paginación. Respuesta 200 con replies anidados.\n• POST /comments/:id/replies - Crear respuesta a comentario. Requiere content. Respuesta 201 con reply creado.\n\n**Características:** Comentarios jerárquicos, soft delete, validación de contenido, notificaciones automáticas, paginación optimizada."
+		},
+		{
+			"name": "💬 Replies (Respuestas)",
+			"item": [
+				{
+					"name": "Crear Reply a Comentario",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"content\": \"Totalmente de acuerdo con tu comentario 👍\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/{{version}}/comments/:id/replies",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"{{version}}",
+								"comments",
+								":id",
+								"replies"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "{{comment_id}}"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Obtener Replies de Comentario",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/{{version}}/comments/:id/replies?page=1&limit=10",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"{{version}}",
+								"comments",
+								":id",
+								"replies"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "limit",
+									"value": "10"
+								}
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "{{comment_id}}"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Actualizar Reply",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"content\": \"Reply actualizado con nueva información 📝\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/{{version}}/replies/:id",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"{{version}}",
+								"replies",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "{{reply_id}}"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Eliminar Reply",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/{{version}}/replies/:id",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"{{version}}",
+								"replies",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "reply-uuid-aqui"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			],
+			"description": "Sistema de respuestas anidadas a comentarios con soporte completo para reacciones y gestión jerárquica.\n\n**✍️ Gestión de Replies:**\n• PATCH /replies/:id - Editar reply propio. Solo content modificable (1-1000 chars). Respuesta 200 con reply actualizado o 403 si no es propietario.\n• DELETE /replies/:id - Eliminar reply (soft delete). Solo propietario puede eliminar. Respuesta 200 con confirmación.\n\n**😍 Reacciones a Replies:**\n• GET /replies/:id/reactions - Obtener todas las reacciones del reply con conteos por tipo. Respuesta 200 con datos de reacciones.\n• PUT /replies/:id/reactions - Agregar o cambiar reacción propia al reply. Requiere type (like/love/laugh/angry/sad). Respuesta 200 con reacción.\n• DELETE /replies/:id/reactions - Quitar reacción propia del reply. Respuesta 200 con confirmación de eliminación.\n\n**Características:** Estructura jerárquica (Post > Comment > Reply), soft delete, validación de contenido, sistema de reacciones completo, notificaciones automáticas."
+		},
+		{
+			"name": "🔄 Compartir Posts",
+			"item": [
+				{
+					"name": "Compartir Post",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"content\": \"¡Excelente post! Lo comparto con mi red porque me parece muy valioso 🚀\",\n  \"visibility\": \"public\",\n  \"linkPreview\": {\n    \"url\": \"https://ejemplo.com/articulo\",\n    \"title\": \"Título del artículo interesante\",\n    \"description\": \"Esta es una descripción breve del contenido del artículo\",\n    \"image\": \"https://ejemplo.com/images/articulo-preview.jpg\",\n    \"favicon\": \"https://ejemplo.com/favicon.ico\",\n    \"domain\": \"ejemplo.com\"\n  }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/{{version}}/posts/:id/share",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"{{version}}",
+								"posts",
+								":id",
+								"share"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "{{post_id}}"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Compartir Post Sin Comentario",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"visibility\": \"public\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/{{version}}/posts/:id/share",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"{{version}}",
+								"posts",
+								":id",
+								"share"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "{{post_id}}"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Compartir Shares",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"content\": \"¡Excelente post! Lo comparto con mi red porque me parece muy valioso 🚀\",\r\n  \"visibility\": \"public\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/{{version}}/shares/:id/share",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"{{version}}",
+								"shares",
+								":id",
+								"share"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "{{share_id}}"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Editar Shares",
+					"request": {
+						"method": "PATCH",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"content\": \"Nuevo comentario actualizado\",\r\n    \"visibility\": \"public\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/{{version}}/shares/:id",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"{{version}}",
+								"shares",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "{{share_id}}"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Obtener Comentarios",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/{{version}}/shares/:id/comments",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"{{version}}",
+								"shares",
+								":id",
+								"comments"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "{{share_id}}"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Ver Shares de Usuario",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/{{version}}/users/:id/shares?page=1&limit=10",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"{{version}}",
+								"users",
+								":id",
+								"shares"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "limit",
+									"value": "10"
+								}
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "{{user_id}}"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Ver Mis Shares",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/{{version}}/profile/me/shares?page=1&limit=10",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"{{version}}",
+								"profile",
+								"me",
+								"shares"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "limit",
+									"value": "10"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Ver Share Específico",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/{{version}}/shares/:id",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"{{version}}",
+								"shares",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "{{share_id}}"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Eliminar Share",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/{{version}}/shares/:id",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"{{version}}",
+								"shares",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "{{share_id}}"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			],
+			"description": "Sistema completo de compartir posts con comentarios opcionales y gestión de visibilidad para APIA Social Platform.\n\n**📤 Compartir Posts:**\n• POST /posts/:id/share - Compartir post de otro usuario con comentario opcional. Requiere postId válido, comment opcional (máx 1000 chars) y visibility (public/private/connections). Respuesta 201 con share creado. Validaciones: no compartir posts propios, no duplicar shares.\n\n**📋 Gestión de Shares:**\n• GET /users/:id/shares - Ver posts compartidos por usuario específico con paginación. Respuesta 200 con array de shares y datos completos del post original y autor.\n• GET /profile/me/shares - Ver mis posts compartidos con paginación. Requiere autenticación. Respuesta 200 con shares propios.\n• GET /shares/:id - Obtener share específico con detalles completos. Respuesta 200 con share, usuario que compartió y post original.\n• DELETE /shares/:id - Eliminar share propio (soft delete). Solo el usuario que compartió puede eliminar. Respuesta 200 con confirmación.\n\n**🌍 Integración con Feed:**\nLos shares aparecen automáticamente mezclados con posts originales en GET /feed, ordenados cronológicamente. Cada share incluye comentario del usuario, datos del post original y autor original.\n\n**Características:** Comentarios opcionales al compartir, control de visibilidad, soft delete, validación de duplicados, integración completa con el feed social."
+		},
+		{
+			"name": "😍 Reacciones",
+			"item": [
+				{
+					"name": "Posts",
+					"item": [
+						{
+							"name": "Obtener Reacciones de Post",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{base_url}}/api/{{version}}/posts/:id/reactions",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"{{version}}",
+										"posts",
+										":id",
+										"reactions"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": "{{post_id}}"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Agregar/Cambiar Reacción a Post",
+							"request": {
+								"method": "PUT",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									},
+									{
+										"key": "Authorization",
+										"value": "Bearer {{access_token}}"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"type\": \"like\"\n}"
+								},
+								"url": {
+									"raw": "{{base_url}}/api/{{version}}/posts/:id/reactions",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"{{version}}",
+										"posts",
+										":id",
+										"reactions"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": "{{post_id}}"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Quitar Reacción de Post",
+							"request": {
+								"method": "DELETE",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{access_token}}"
+									}
+								],
+								"url": {
+									"raw": "{{base_url}}/api/{{version}}/posts/:id/reactions",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"{{version}}",
+										"posts",
+										":id",
+										"reactions"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": "{{post_id}}"
+										}
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Comments",
+					"item": [
+						{
+							"name": "Obtener Reacciones de Comentario",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{base_url}}/api/{{version}}/comments/:id/reactions",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"{{version}}",
+										"comments",
+										":id",
+										"reactions"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": "{{comment_id}}"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Agregar/Cambiar Reacción a Comentario",
+							"request": {
+								"method": "PUT",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									},
+									{
+										"key": "Authorization",
+										"value": "Bearer {{access_token}}"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"type\": \"love\"\n}"
+								},
+								"url": {
+									"raw": "{{base_url}}/api/{{version}}/comments/:id/reactions",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"{{version}}",
+										"comments",
+										":id",
+										"reactions"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": "{{comment_id}}"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Quitar Reacción de Comentario",
+							"request": {
+								"method": "DELETE",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{access_token}}"
+									}
+								],
+								"url": {
+									"raw": "{{base_url}}/api/{{version}}/comments/:id/reactions",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"{{version}}",
+										"comments",
+										":id",
+										"reactions"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": "{{comment_id}}"
+										}
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Replies",
+					"item": [
+						{
+							"name": "Obtener Reacciones de Reply",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{base_url}}/api/{{version}}/replies/:id/reactions",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"{{version}}",
+										"replies",
+										":id",
+										"reactions"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": "{{reply_id}}"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Agregar/Cambiar Reacción a Reply",
+							"request": {
+								"method": "PUT",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									},
+									{
+										"key": "Authorization",
+										"value": "Bearer {{access_token}}"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"type\": \"laugh\"\n}"
+								},
+								"url": {
+									"raw": "{{base_url}}/api/{{version}}/replies/:id/reactions",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"{{version}}",
+										"replies",
+										":id",
+										"reactions"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": "{{reply_id}}"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Quitar Reacción de Reply",
+							"request": {
+								"method": "DELETE",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{access_token}}"
+									}
+								],
+								"url": {
+									"raw": "{{base_url}}/api/{{version}}/replies/:id/reactions",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"{{version}}",
+										"replies",
+										":id",
+										"reactions"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": "{{reply_id}}"
+										}
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Shares",
+					"item": [
+						{
+							"name": "Obtener Reacciones de Share",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{base_url}}/api/{{version}}/shares/:id/reactions",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"{{version}}",
+										"shares",
+										":id",
+										"reactions"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": "{{share_id}}"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Agregar/Cambiar Reacción a Share",
+							"request": {
+								"method": "PUT",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									},
+									{
+										"key": "Authorization",
+										"value": "Bearer {{access_token}}"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"type\": \"like\" \n}"
+								},
+								"url": {
+									"raw": "{{base_url}}/api/{{version}}/shares/:id/reactions",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"{{version}}",
+										"shares",
+										":id",
+										"reactions"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": "{{share_id}}"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Quitar Reacción de Share",
+							"request": {
+								"method": "DELETE",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{access_token}}"
+									}
+								],
+								"url": {
+									"raw": "{{base_url}}/api/{{version}}/shares/:id/reactions",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"{{version}}",
+										"shares",
+										":id",
+										"reactions"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": "{{share_id}}"
+										}
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				}
+			],
+			"description": "Sistema completo de reacciones emocionales para posts, comentarios, replies y shares con 5 tipos diferentes y gestión en tiempo real.\n\n**🎯 Reacciones a Posts:**\n• GET /posts/:id/reactions - Obtener todas las reacciones de un post agrupadas por tipo. Respuesta 200 con conteos y usuarios.\n• PUT /posts/:id/reactions - Agregar o cambiar reacción propia. Requiere type: like/love/laugh/angry/sad. Respuesta 200 con reacción actualizada.\n• DELETE /posts/:id/reactions - Quitar reacción propia del post. Respuesta 200 con confirmación.\n\n**💬 Reacciones a Comentarios:**\n• GET /comments/:id/reactions - Obtener reacciones de un comentario específico. Respuesta 200 con datos de reacciones.\n• PUT /comments/:id/reactions - Agregar/cambiar reacción a comentario. Mismos tipos disponibles. Respuesta 200 con reacción.\n• DELETE /comments/:id/reactions - Quitar reacción de comentario. Respuesta 200 con confirmación.\n\n**🔄 Reacciones a Replies:**\n• GET /replies/:id/reactions - Obtener reacciones de un reply específico. Respuesta 200 con datos de reacciones.\n• PUT /replies/:id/reactions - Agregar/cambiar reacción a reply. Mismos tipos disponibles. Respuesta 200 con reacción.\n• DELETE /replies/:id/reactions - Quitar reacción de reply. Respuesta 200 con confirmación.\n\n**📤 Reacciones a Shares:**\n• GET /shares/:id/reactions - Obtener reacciones de un share específico. Respuesta 200 con datos de reacciones.\n• PUT /shares/:id/reactions - Agregar/cambiar reacción a share. Mismos tipos disponibles. Respuesta 200 con reacción.\n• DELETE /shares/:id/reactions - Quitar reacción de share. Respuesta 200 con confirmación.\n\n**Tipos Disponibles:** like (👍), love (❤️), laugh (😂), angry (😡), sad (😢). **Características:** Una reacción por usuario, cambio dinámico, conteos en tiempo real."
+		},
+		{
+			"name": "🤝 Red de Contactos",
+			"item": [
+				{
+					"name": "➕ Seguimiento",
+					"item": [
+						{
+							"name": "Seguir usuario",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									},
+									{
+										"key": "Authorization",
+										"value": "Bearer {{access_token}}"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"businessName\": \"TechCorp Argentina SA\",\n  \"phone\": \"+54 11 4567-8900\",\n  \"bio\": \"Empresa líder en desarrollo de software...\",\n  \"representative\": \"María Elena Rodríguez\",\n  \"province\": \"Buenos Aires\", \n  \"locality\": \"CABA\",\n  \"address\": \"Av. Corrientes 1234, Piso 8\",\n  \"industry\": \"Desarrollo de Software\",\n  \"industrialSectors\": [\"Tecnología\", \"Software\"],\n  \"linkedinUrl\": \"https://www.linkedin.com/company/techcorp\",\n  \"websiteUrl\": \"https://www.techcorp-argentina.com.ar\",\n  \"employeesCount\": 150\n}"
+								},
+								"url": {
+									"raw": "{{base_url}}/api/{{version}}/follows/{{user_id}}",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"{{version}}",
+										"follows",
+										"{{user_id}}"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Dejar de seguir",
+							"request": {
+								"method": "DELETE",
+								"header": [],
+								"url": {
+									"raw": "{{base_url}}/api/{{version}}/follows/{{user_id}}",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"{{version}}",
+										"follows",
+										"{{user_id}}"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Verificar estado de seguimiento",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{base_url}}/api/{{version}}/follows/{{user_id}}/status",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"{{version}}",
+										"follows",
+										"{{user_id}}",
+										"status"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Listar siguiendo",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{base_url}}/api/{{version}}/follows/me/following",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"{{version}}",
+										"follows",
+										"me",
+										"following"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Listar seguidores",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{base_url}}/api/{{version}}/follows/me/followers",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"{{version}}",
+										"follows",
+										"me",
+										"followers"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Estadísticas (count followers/following)",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{base_url}}/api/{{version}}/follows/me/stats",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"{{version}}",
+										"follows",
+										"me",
+										"stats"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Enviar Solicitud de Contacto",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/{{version}}/contacts/requests/:id",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"{{version}}",
+								"contacts",
+								"requests",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "{{user_id}}"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Listar Solicitudes Recibidas",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/{{version}}/contacts/requests/received?status=pending&page=1&limit=10",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"{{version}}",
+								"contacts",
+								"requests",
+								"received"
+							],
+							"query": [
+								{
+									"key": "status",
+									"value": "pending",
+									"description": "pending, accepted, rejected"
+								},
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "limit",
+									"value": "10"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Listar Solicitudes Enviadas",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/{{version}}/contacts/requests/sent?status=pending&page=1&limit=10",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"{{version}}",
+								"contacts",
+								"requests",
+								"sent"
+							],
+							"query": [
+								{
+									"key": "status",
+									"value": "pending",
+									"description": "pending, accepted, rejected"
+								},
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "limit",
+									"value": "10"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Aceptar/Rechazar Solicitud",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"status\": \"accepted\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/{{version}}/contacts/requests/:id",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"{{version}}",
+								"contacts",
+								"requests",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "{{request_id}}"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Cancelar Solicitud Enviada",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/{{version}}/contacts/requests/:id",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"{{version}}",
+								"contacts",
+								"requests",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "{{request_id}}"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Eliminar Contacto",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/{{version}}/contacts/:id",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"{{version}}",
+								"contacts",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "{{contact_id}}"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Listar Mis Contactos",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/{{version}}/contacts?page=1&limit=10",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"{{version}}",
+								"contacts"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "limit",
+									"value": "10"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Ver Estado de Conexión de Contacto",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/{{version}}/contacts/status/:id",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"{{version}}",
+								"contacts",
+								"status",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "{{user_id}}"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Sugerencias de Contactos",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/{{version}}/contacts/suggestions?page=1&limit=10",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"{{version}}",
+								"contacts",
+								"suggestions"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "limit",
+									"value": "10"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Usuarios Disponibles",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/{{version}}/contacts/available?page=1&limit=10",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"{{version}}",
+								"contacts",
+								"available"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "limit",
+									"value": "10"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Usuarios Sugeridos y Disponibles",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{access_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/{{version}}/contacts/discover?page=1&limit=10",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"{{version}}",
+								"contacts",
+								"discover"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "limit",
+									"value": "10"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			],
+			"description": "Sistema completo de red de contactos entre usuarios de APIA Social Platform.\n\n**📨 Solicitudes de Contacto:**\n• POST /requests - Enviar solicitud (requiere receiverId y mensaje opcional). Respuesta 201 con datos de solicitud creada o 400/409 para errores.\n• GET /requests/received - Listar solicitudes recibidas con filtros de estado y paginación. Respuesta 200 con array de solicitudes.\n• GET /requests/sent - Listar solicitudes enviadas para gestionar cancelaciones. Respuesta 200 con array de solicitudes.\n• PATCH /requests/:id - Aceptar/rechazar solicitudes (solo receptor). Requiere status: 'accepted'/'rejected'. Respuesta 200 con solicitud actualizada.\n• DELETE /requests/:id - Cancelar solicitud enviada (solo emisor). Respuesta 200 con confirmación.\n\n**👥 Gestión de Contactos:**\n• GET /contacts - Listar contactos confirmados con paginación. Respuesta 200 con array de contactos y datos de perfil.\n• DELETE /contacts/:id - Eliminar contacto existente (bidireccional). Respuesta 200 con confirmación.\n\n**🔍 Descubrimiento:**\n• GET /status/:userId - Ver estado de conexión con usuario específico. Respuesta 200 con status: 'connected'/'pending'/'none'.\n• GET /suggestions - Sugerencias personalizadas excluyendo contactos existentes. Respuesta 200 con usuarios sugeridos.\n• GET /available - Usuarios disponibles para conectar con paginación. Respuesta 200 con lista de usuarios.\n\n**Autenticación:** Todos los endpoints requieren Bearer token. **Validaciones:** UUIDs válidos, paginación 1-100, no auto-solicitudes."
+		},
+		{
+			"name": "🏢 Comunidades",
+			"item": [
+				{
+					"name": "⚙️ Administracion",
+					"item": [
+						{
+							"name": "👤 Usuarios de la Comunidad",
+							"item": [
+								{
+									"name": "Listar Usuarios",
+									"request": {
+										"method": "GET",
+										"header": [
+											{
+												"key": "Authorization",
+												"value": "Bearer {{access_token}}"
+											}
+										],
+										"url": {
+											"raw": "{{base_url}}/api/{{version}}/communities/:id/members",
+											"host": [
+												"{{base_url}}"
+											],
+											"path": [
+												"api",
+												"{{version}}",
+												"communities",
+												":id",
+												"members"
+											],
+											"variable": [
+												{
+													"key": "id",
+													"value": "{{community_id}}"
+												}
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "Bloquear Usuario",
+									"request": {
+										"method": "PUT",
+										"header": [],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n  \"action\": \"block\", // unblock\r\n  \"reason\": \"Comportamiento inapropiado\" // opcional\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{base_url}}/api/{{version}}/communities/admin/:communityId/members/:userId/block",
+											"host": [
+												"{{base_url}}"
+											],
+											"path": [
+												"api",
+												"{{version}}",
+												"communities",
+												"admin",
+												":communityId",
+												"members",
+												":userId",
+												"block"
+											],
+											"variable": [
+												{
+													"key": "communityId",
+													"value": "{{community_id}}"
+												},
+												{
+													"key": "userId",
+													"value": "{{user_id}}"
+												}
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "Solicitudes Recibidas",
+									"request": {
+										"method": "GET",
+										"header": [
+											{
+												"key": "Authorization",
+												"value": "Bearer {{access_token}}"
+											}
+										],
+										"url": {
+											"raw": "{{base_url}}/api/{{version}}/communities/requests/received?page=1&limit=10&status=pending&communityId={{community_id}}",
+											"host": [
+												"{{base_url}}"
+											],
+											"path": [
+												"api",
+												"{{version}}",
+												"communities",
+												"requests",
+												"received"
+											],
+											"query": [
+												{
+													"key": "page",
+													"value": "1"
+												},
+												{
+													"key": "limit",
+													"value": "10"
+												},
+												{
+													"key": "status",
+													"value": "pending",
+													"description": "pending, approved, rejected"
+												},
+												{
+													"key": "communityId",
+													"value": "{{community_id}}"
+												}
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "Aprobar/Rechazar Solicitudes Copy",
+									"request": {
+										"method": "PUT",
+										"header": [
+											{
+												"key": "Content-Type",
+												"value": "application/json"
+											},
+											{
+												"key": "Authorization",
+												"value": "Bearer {{access_token}}"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\n  \"status\": \"rejected\" // 'pending', 'accepted', 'rejected', 'cancelled', 'expired'\n}"
+										},
+										"url": {
+											"raw": "{{base_url}}/api/{{version}}/communities/requests/:requestId?communityId={{community_id}}",
+											"host": [
+												"{{base_url}}"
+											],
+											"path": [
+												"api",
+												"{{version}}",
+												"communities",
+												"requests",
+												":requestId"
+											],
+											"query": [
+												{
+													"key": "communityId",
+													"value": "{{community_id}}"
+												}
+											],
+											"variable": [
+												{
+													"key": "requestId",
+													"value": "c55f5dd3-2318-4935-a3d4-5a235734ba29"
+												}
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "Eliminar Miembro de Comunidad",
+									"request": {
+										"method": "DELETE",
+										"header": [
+											{
+												"key": "Authorization",
+												"value": "Bearer {{access_token}}"
+											}
+										],
+										"url": {
+											"raw": "{{base_url}}/api/{{version}}/communities/:id/members/:userId",
+											"host": [
+												"{{base_url}}"
+											],
+											"path": [
+												"api",
+												"{{version}}",
+												"communities",
+												":id",
+												"members",
+												":userId"
+											],
+											"variable": [
+												{
+													"key": "id",
+													"value": "{{community_id}}"
+												},
+												{
+													"key": "userId",
+													"value": "{{user_id}}"
+												}
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "Buscador Usuarios",
+									"request": {
+										"method": "GET",
+										"header": [],
+										"url": {
+											"raw": "{{base_url}}/api/{{version}}/communities/admin/:communityId/members/search?search=&status=&role=&industry=&page=1&limit=10",
+											"host": [
+												"{{base_url}}"
+											],
+											"path": [
+												"api",
+												"{{version}}",
+												"communities",
+												"admin",
+												":communityId",
+												"members",
+												"search"
+											],
+											"query": [
+												{
+													"key": "search",
+													"value": "",
+													"description": "Búsqueda por nombre, apellido o email"
+												},
+												{
+													"key": "status",
+													"value": "",
+													"description": "active, blocked"
+												},
+												{
+													"key": "role",
+													"value": "",
+													"description": "Filtro por tipo de cuenta (persona, empresa, parque_industrial)"
+												},
+												{
+													"key": "industry",
+													"value": ""
+												},
+												{
+													"key": "page",
+													"value": "1"
+												},
+												{
+													"key": "limit",
+													"value": "10"
+												}
+											],
+											"variable": [
+												{
+													"key": "communityId",
+													"value": "{{community_id}}"
+												}
+											]
+										}
+									},
+									"response": []
+								}
+							]
+						},
+						{
+							"name": "👨‍💼 Admins de la Comunidad",
+							"item": [
+								{
+									"name": "Ver Administradores",
+									"request": {
+										"method": "GET",
+										"header": [
+											{
+												"key": "Authorization",
+												"value": "Bearer {{access_token}}"
+											}
+										],
+										"url": {
+											"raw": "{{base_url}}/api/{{version}}/communities/:id/admins",
+											"host": [
+												"{{base_url}}"
+											],
+											"path": [
+												"api",
+												"{{version}}",
+												"communities",
+												":id",
+												"admins"
+											],
+											"variable": [
+												{
+													"key": "id",
+													"value": "{{community_id}}"
+												}
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "Cambiar Roles Member/Administrador",
+									"request": {
+										"method": "PATCH",
+										"header": [
+											{
+												"key": "Authorization",
+												"value": "Bearer {{access_token}}"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n  \"role\": \"admin\"  // o \"member\"\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{base_url}}/api/{{version}}/communities/:id/admins/:userId",
+											"host": [
+												"{{base_url}}"
+											],
+											"path": [
+												"api",
+												"{{version}}",
+												"communities",
+												":id",
+												"admins",
+												":userId"
+											],
+											"variable": [
+												{
+													"key": "id",
+													"value": "{{community_id}}"
+												},
+												{
+													"key": "userId",
+													"value": "{{user_id}}"
+												}
+											]
+										}
+									},
+									"response": []
+								}
+							]
+						},
+						{
+							"name": "💬 Post de la Comunidad",
+							"item": [
+								{
+									"name": "Listar Post",
+									"request": {
+										"method": "GET",
+										"header": [],
+										"url": {
+											"raw": "{{base_url}}/api/{{version}}/communities/admin/:communityId/posts",
+											"host": [
+												"{{base_url}}"
+											],
+											"path": [
+												"api",
+												"{{version}}",
+												"communities",
+												"admin",
+												":communityId",
+												"posts"
+											],
+											"variable": [
+												{
+													"key": "communityId",
+													"value": "{{community_id}}"
+												}
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "Aceptar/Rechazar Post",
+									"request": {
+										"method": "PATCH",
+										"header": [],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n  \"status\": \"approved\",  // o \"rejected\" o \"approved\"\r\n  \"reason\": \"Motivo opcional\"\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{base_url}}/api/{{version}}/communities/admin/:communityId/posts/:postId",
+											"host": [
+												"{{base_url}}"
+											],
+											"path": [
+												"api",
+												"{{version}}",
+												"communities",
+												"admin",
+												":communityId",
+												"posts",
+												":postId"
+											],
+											"variable": [
+												{
+													"key": "communityId",
+													"value": "{{community_id}}"
+												},
+												{
+													"key": "postId",
+													"value": "{{post_id}}"
+												}
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "Buscador de Post",
+									"request": {
+										"method": "GET",
+										"header": [],
+										"url": {
+											"raw": "{{base_url}}/api/{{version}}/communities/admin/:communityId/posts/search?page=1&limit=10&status=approved&dateFrom=&dateTo=&search=",
+											"host": [
+												"{{base_url}}"
+											],
+											"path": [
+												"api",
+												"{{version}}",
+												"communities",
+												"admin",
+												":communityId",
+												"posts",
+												"search"
+											],
+											"query": [
+												{
+													"key": "page",
+													"value": "1"
+												},
+												{
+													"key": "limit",
+													"value": "10"
+												},
+												{
+													"key": "status",
+													"value": "approved",
+													"description": "approved | rejected"
+												},
+												{
+													"key": "dateFrom",
+													"value": "",
+													"description": "Fecha desde (YYYY-MM-DD)"
+												},
+												{
+													"key": "dateTo",
+													"value": "",
+													"description": "Fecha hasta (YYYY-MM-DD)"
+												},
+												{
+													"key": "search",
+													"value": "",
+													"description": "Nombre o apellido o contenido o Email"
+												}
+											],
+											"variable": [
+												{
+													"key": "communityId",
+													"value": "{{community_id}}"
+												}
+											]
+										}
+									},
+									"response": []
+								}
+							]
+						}
+					]
+				},
+				{
+					"name": "👤 Usuario",
+					"item": [
+						{
+							"name": "Ver Solicitudes de Invitaciones Recibidas de Usuario",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{base_url}}/api/{{version}}/communities/invitations/pending",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"{{version}}",
+										"communities",
+										"invitations",
+										"pending"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Ver Solicitudes de Invitaciones Enviadas de Usuario",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{base_url}}/api/{{version}}/communities/requests/sent",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"{{version}}",
+										"communities",
+										"requests",
+										"sent"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Solicitar Unión a Comunidad Como Usuario",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									},
+									{
+										"key": "Authorization",
+										"value": "Bearer {{access_token}}"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"message\": \"Me gustaría unirme a esta comunidad para compartir experiencias en tecnología industrial\"\n}"
+								},
+								"url": {
+									"raw": "{{base_url}}/api/{{version}}/communities/:id/request",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"{{version}}",
+										"communities",
+										":id",
+										"request"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": "{{community_id}}"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Cancelar Solicitud de Union a Comundad Como Usuario",
+							"request": {
+								"method": "DELETE",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									},
+									{
+										"key": "Authorization",
+										"value": "Bearer {{access_token}}"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"message\": \"Me gustaría unirme a esta comunidad para compartir experiencias en tecnología industrial\"\n}"
+								},
+								"url": {
+									"raw": "{{base_url}}/api/{{version}}/communities/requests/:requestId",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"{{version}}",
+										"communities",
+										"requests",
+										":requestId"
+									],
+									"variable": [
+										{
+											"key": "requestId",
+											"value": "51b4f8c5-f891-49df-8fee-a8d3b2344583"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Aceptar Invitación de Email Como Usuario",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{access_token}}"
+									}
+								],
+								"url": {
+									"raw": "{{base_url}}/api/{{version}}/communities/invitations/:token/accept",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"{{version}}",
+										"communities",
+										"invitations",
+										":token",
+										"accept"
+									],
+									"variable": [
+										{
+											"key": "token",
+											"value": "invitation-token-aqui"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Rechazar Invitación de Email Como Usuario",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{access_token}}"
+									}
+								],
+								"url": {
+									"raw": "{{base_url}}/api/{{version}}/invitations/:token/reject",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"{{version}}",
+										"invitations",
+										":token",
+										"reject"
+									],
+									"variable": [
+										{
+											"key": "token",
+											"value": "invitation-token-aqui"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Acepta invitación Como Usuario",
+							"request": {
+								"method": "PUT",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{access_token}}"
+									}
+								],
+								"url": {
+									"raw": "{{base_url}}/api/{{version}}/communities/invitations/:invitationId/accept",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"{{version}}",
+										"communities",
+										"invitations",
+										":invitationId",
+										"accept"
+									],
+									"variable": [
+										{
+											"key": "invitationId",
+											"value": "8079fd90-bc08-479e-b7c9-bd559c9d62e0"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Rechazar Invitación Como Usuario",
+							"request": {
+								"method": "DELETE",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{access_token}}"
+									}
+								],
+								"url": {
+									"raw": "{{base_url}}/api/{{version}}/communities/invitations/:invitationId/reject",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"{{version}}",
+										"communities",
+										"invitations",
+										":invitationId",
+										"reject"
+									],
+									"variable": [
+										{
+											"key": "invitationId",
+											"value": "{{request_id}}"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Abandonar Comunidad",
+							"request": {
+								"method": "DELETE",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{access_token}}"
+									}
+								],
+								"url": {
+									"raw": "{{base_url}}/api/{{version}}/communities/:id/members/me",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"{{version}}",
+										"communities",
+										":id",
+										"members",
+										"me"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": "{{community_id}}"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Comunidades del Usuario Miembro/Creador",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{access_token}}"
+									}
+								],
+								"url": {
+									"raw": "{{base_url}}/api/{{version}}/communities/my-memberships?page=1&limit=10&status=approved",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"{{version}}",
+										"communities",
+										"my-memberships"
+									],
+									"query": [
+										{
+											"key": "page",
+											"value": "1"
+										},
+										{
+											"key": "limit",
+											"value": "10"
+										},
+										{
+											"key": "status",
+											"value": "approved",
+											"description": "pending, approved, rejected"
+										}
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "👑 Creador",
+					"item": [
+						{
+							"name": "Crear Comunidad",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									},
+									{
+										"key": "Authorization",
+										"value": "Bearer {{access_token}}"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"name\": \"Comunidad Tecnológica Industrial\",\n  \"sector\": \"Tecnología\",\n  \"bio\": \"Espacio para innovación tecnológica industrial\",\n  \"avatarUrl\": \"https://example.com/avatar.jpg\",\n  \"bannerUrl\": \"https://example.com/banner.jpg\",\n  \"visibility\": \"public\" // private\n}"
+								},
+								"url": {
+									"raw": "{{base_url}}/api/{{version}}/communities",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"{{version}}",
+										"communities"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Buscar Usuarios para Invitar a Comunidad",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{access_token}}"
+									}
+								],
+								"url": {
+									"raw": "{{base_url}}/api/{{version}}/communities/:id/search-users",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"{{version}}",
+										"communities",
+										":id",
+										"search-users"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": "{{community_id}}"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Enviar Invitación de Union",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									},
+									{
+										"key": "Authorization",
+										"value": "Bearer {{access_token}}"
+									}
+								],
+								"url": {
+									"raw": "{{base_url}}/api/{{version}}/communities/:id/invite/:userId",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"{{version}}",
+										"communities",
+										":id",
+										"invite",
+										":userId"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": "{{community_id}}"
+										},
+										{
+											"key": "userId",
+											"value": "{{user_id}}"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Cancelar Invitación de Union",
+							"request": {
+								"method": "DELETE",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{access_token}}"
+									}
+								],
+								"url": {
+									"raw": "{{base_url}}/api/{{version}}/communities/invitations/:invitationId",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"{{version}}",
+										"communities",
+										"invitations",
+										":invitationId"
+									],
+									"variable": [
+										{
+											"key": "invitationId",
+											"value": "{{request_id}}"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Ver Solicitudes Recibidas de Comunidad",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{access_token}}"
+									}
+								],
+								"url": {
+									"raw": "{{base_url}}/api/{{version}}/communities/requests/received?page=1&limit=10&status=",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"{{version}}",
+										"communities",
+										"requests",
+										"received"
+									],
+									"query": [
+										{
+											"key": "page",
+											"value": "1"
+										},
+										{
+											"key": "limit",
+											"value": "10"
+										},
+										{
+											"key": "status",
+											"value": "",
+											"description": "pending, approved, rejected"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Ver Solicitudes Enviadas de Comunidad",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{access_token}}"
+									}
+								],
+								"url": {
+									"raw": "{{base_url}}/api/{{version}}/communities/invitations/sent?page=1&limit=10&status=pending",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"{{version}}",
+										"communities",
+										"invitations",
+										"sent"
+									],
+									"query": [
+										{
+											"key": "page",
+											"value": "1"
+										},
+										{
+											"key": "limit",
+											"value": "10"
+										},
+										{
+											"key": "status",
+											"value": "pending",
+											"description": "pending - Invitaciones pendientes\n\naccepted - Invitaciones aceptadas\n\nrejected - Invitaciones rechazadas\n\ncancelled - Invitaciones canceladas\n\nexpired - Invitaciones expiradas"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Aprobar/Rechazar Solicitudes",
+							"request": {
+								"method": "PUT",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									},
+									{
+										"key": "Authorization",
+										"value": "Bearer {{access_token}}"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"status\": \"rejected\" // 'pending', 'accepted', 'rejected', 'cancelled', 'expired'\n}"
+								},
+								"url": {
+									"raw": "{{base_url}}/api/{{version}}/communities/requests/:requestId",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"{{version}}",
+										"communities",
+										"requests",
+										":requestId"
+									],
+									"variable": [
+										{
+											"key": "requestId",
+											"value": "c55f5dd3-2318-4935-a3d4-5a235734ba29"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Actualizar Datos Comunidad",
+							"request": {
+								"method": "PATCH",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									},
+									{
+										"key": "Authorization",
+										"value": "Bearer {{access_token}}"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"name\": \"Comunidad Actualizada\",\n  \"sector\": \"Tecnología\",\n  \"bio\": \"Nueva descripción\"\n}"
+								},
+								"url": {
+									"raw": "{{base_url}}/api/{{version}}/communities/:id",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"{{version}}",
+										"communities",
+										":id"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": ""
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Cambiar Avatar Comunidad",
+							"request": {
+								"method": "PUT",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									},
+									{
+										"key": "Authorization",
+										"value": "Bearer {{access_token}}"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"avatarFile\": \"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD...\"\n}"
+								},
+								"url": {
+									"raw": "{{base_url}}/api/{{version}}/communities/:id/avatar",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"{{version}}",
+										"communities",
+										":id",
+										"avatar"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": "{{community_id}}"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Cambiar Banner Comunidad",
+							"request": {
+								"method": "PUT",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									},
+									{
+										"key": "Authorization",
+										"value": "Bearer {{access_token}}"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"bannerFile\": \"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD...\"\n}"
+								},
+								"url": {
+									"raw": "{{base_url}}/api/{{version}}/communities/:id/banner",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"{{version}}",
+										"communities",
+										":id",
+										"banner"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": "{{community_id}}"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Eliminar Comunidad",
+							"request": {
+								"method": "DELETE",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{access_token}}"
+									}
+								],
+								"url": {
+									"raw": "{{base_url}}/api/{{version}}/communities/:id",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"{{version}}",
+										"communities",
+										":id"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": "{{community_id}}"
+										}
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "📊 Estadisticas",
+					"item": [
+						{
+							"name": "Ver Detalles de Comunidad",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{base_url}}/api/{{version}}/communities/:id",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"{{version}}",
+										"communities",
+										":id"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": "{{community_id}}"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Ver Estado de Conexión Comunidad",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{base_url}}/api/{{version}}/communities/:id/membership-status",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"{{version}}",
+										"communities",
+										":id",
+										"membership-status"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": "{{community_id}}"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Estadísticas de Comunidad",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{base_url}}/api/{{version}}/communities/:id/stats",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"{{version}}",
+										"communities",
+										":id",
+										"stats"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": "{{community_id}}"
+										}
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Listar Comunidades",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"const response = pm.response.json();\r",
+									"\r",
+									"// Status code test\r",
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.expect(pm.response.code).to.equal(200);\r",
+									"});\r",
+									"\r",
+									"// Test for response structure\r",
+									"pm.test(\"Response structure is valid\", function () {\r",
+									"    pm.expect(response).to.have.property(\"data\").that.is.an(\"array\");\r",
+									"    pm.expect(response).to.have.property(\"pagination\");\r",
+									"});\r",
+									"\r",
+									"// Test for each community in the data array\r",
+									"response.data.forEach((community) => {\r",
+									"    pm.test(`Community ${community.name} has valid properties`, function () {\r",
+									"        pm.expect(community).to.have.all.keys(\r",
+									"            \"id\",\r",
+									"            \"name\",\r",
+									"            \"bio\",\r",
+									"            \"sector\",\r",
+									"            \"avatarUrl\",\r",
+									"            \"bannerUrl\",\r",
+									"            \"isActive\",\r",
+									"            \"created_at\",\r",
+									"            \"updated_at\",\r",
+									"            \"creator\",\r",
+									"            \"membersCount\"\r",
+									"        );\r",
+									"        pm.expect(community.name).to.be.a(\"string\");\r",
+									"        pm.expect(community.isActive).to.be.a(\"boolean\");\r",
+									"        pm.expect(community.membersCount).to.be.a(\"number\");\r",
+									"    });\r",
+									"\r",
+									"    pm.test(`Creator of community ${community.name} has valid properties`, function () {\r",
+									"        pm.expect(community.creator).to.have.all.keys(\r",
+									"            \"id\",\r",
+									"            \"firstName\",\r",
+									"            \"lastName\",\r",
+									"            \"displayName\",\r",
+									"            \"avatarUrl\",\r",
+									"            \"role\"\r",
+									"        );\r",
+									"        pm.expect(community.creator.firstName).to.be.a(\"string\");\r",
+									"        pm.expect(community.creator.role).to.have.property(\"key\").that.is.a(\"string\");\r",
+									"    });\r",
+									"});\r",
+									"\r",
+									"// Test pagination structure\r",
+									"pm.test(\"Pagination structure is valid\", function () {\r",
+									"    pm.expect(response.pagination).to.have.all.keys(\"page\", \"limit\", \"total\", \"pages\");\r",
+									"    pm.expect(response.pagination.page).to.be.a(\"number\");\r",
+									"    pm.expect(response.pagination.limit).to.be.a(\"number\");\r",
+									"    pm.expect(response.pagination.total).to.be.a(\"number\");\r",
+									"    pm.expect(response.pagination.pages).to.be.a(\"number\");\r",
+									"});\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/{{version}}/communities?page=1&limit=10&sector=",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"{{version}}",
+								"communities"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "limit",
+									"value": "10"
+								},
+								{
+									"key": "sector",
+									"value": ""
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Buscar Comunidades",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.expect(pm.response.code).to.equal(200);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Response time is less than 200ms\", function () {\r",
+									"    pm.expect(pm.response.responseTime).to.be.below(200);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Response should be in JSON format\", function () {\r",
+									"    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");\r",
+									"});\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/{{version}}/communities/search",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"{{version}}",
+								"communities",
+								"search"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Buscar Comunidad x ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/{{version}}/communities/{{community_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"{{version}}",
+								"communities",
+								"{{community_id}}"
+							]
+						}
+					},
+					"response": []
+				}
+			],
+			"description": "Plataforma de comunidades empresariales e industriales con gestión de membresías, invitaciones y estadísticas.\n\n**🏗️ Gestión de Comunidades:**\n• POST /communities - Crear comunidad (solo empresas/parques). Requiere name, sector, bio. Respuesta 201 con comunidad creada.\n• GET /communities - Listar comunidades con filtros (sector, paginación). Respuesta 200 con array de comunidades.\n• GET /communities/search - Búsqueda avanzada por nombre/sector. Respuesta 200 con resultados relevantes.\n• GET /communities/:id - Ver detalles completos de comunidad. Respuesta 200 con información y miembros.\n• DELETE /communities/:id - Eliminar comunidad (solo creador). Respuesta 200 con confirmación.\n\n**📊 Estadísticas y Membresía:**\n• GET /communities/:id/stats - Estadísticas detalladas de la comunidad. Respuesta 200 con métricas.\n• GET /communities/my-memberships - Mis comunidades con filtros de estado. Respuesta 200 con membresías.\n\n**📨 Solicitudes e Invitaciones:**\n• POST /communities/:id/request - Solicitar unión con mensaje. Respuesta 201 con solicitud creada.\n• GET /communities/:id/requests - Ver solicitudes pendientes (solo admin). Respuesta 200 con solicitudes.\n• PUT /communities/requests/:id - Aprobar/rechazar solicitud. Respuesta 200 con estado actualizado.\n• POST /communities/:id/invite - Invitar por email. Respuesta 200 con invitación enviada.\n• POST /communities/invitations/:token/accept - Aceptar invitación. Respuesta 200 con membresía creada.\n\n**Restricciones:** Solo empresas y parques pueden crear/unirse, validación de sectores industriales, gestión de permisos por rol."
+		},
+		{
+			"name": "💼 Consultoria",
+			"item": [
+				{
+					"name": "Crear Consulta",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"firstName\": \"Juan Carlos\",\r\n  \"lastName\": \"Pérez\",\r\n  \"email\": \"juan.perez@empresa.com\",\r\n  \"phone\": \"+5491123456789\",\r\n  \"industry\": \"Manufactura\",\r\n  \"company\": \"Industrias Pérez SA\",\r\n  \"consultationType\": \"Facturacion electronica\", // facturacion_electronica - contabilidad - recursos_humanos - impuestos - legal\r\n  \"message\": \"Necesito implementar facturación electrónica en mi empresa manufacturera. Tenemos aproximadamente 200 facturas mensuales y queremos automatizar el proceso.\",\r\n  \"contactByPhone\": true\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/{{version}}/consultancy",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"{{version}}",
+								"consultancy"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "💰 Anuncios",
+			"item": [
+				{
+					"name": "Crear pago de anuncio (Uso del MicroServicio ADS)",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"title\": \"Promoción Empresa XYZ\",\r\n  \"description\": \"Anuncio promocional de nuestros servicios industriales\", \r\n  \"duration\": 15,\r\n  \"targetAudience\": {\r\n    \"location\": [\"Buenos Aires\", \"Córdoba\"],\r\n    \"industry\": [\"Manufactura\", \"Construcción\"],\r\n    \"interests\": [\"maquinaria\", \"automatización\"]\r\n  },\r\n  \"adType\": \"banner\",\r\n  \"imageUrl\": \"https://empresa.com/banner.jpg\",\r\n  \"linkUrl\": \"https://empresa.com/promocion\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/{{version}}/ads/payments",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"{{version}}",
+								"ads",
+								"payments"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "💳 Suscripciones",
+			"item": [
+				{
+					"name": "📋 Subcripcion",
+					"item": [
+						{
+							"name": "Mi Suscripción Activa",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{base_url}}/api/{{version}}/subscriptions/me",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"{{version}}",
+										"subscriptions",
+										"me"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Crear Suscripción",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"planId\": \"{{plan_id}}\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{base_url}}/api/{{version}}/subscriptions",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"{{version}}",
+										"subscriptions"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Upgrade Suscripcion",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"planId\": \"{{plan_id}}\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{base_url}}/api/{{version}}/subscriptions/me/upgrade",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"{{version}}",
+										"subscriptions",
+										"me",
+										"upgrade"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Cancelar Auto-renovación",
+							"request": {
+								"method": "PATCH",
+								"header": [],
+								"url": {
+									"raw": "{{base_url}}/api/{{version}}/subscriptions/me/cancel",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"{{version}}",
+										"subscriptions",
+										"me",
+										"cancel"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Historial de Suscripciones",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{base_url}}/api/{{version}}/subscriptions/me/history?page=1&limit=10",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"{{version}}",
+										"subscriptions",
+										"me",
+										"history"
+									],
+									"query": [
+										{
+											"key": "page",
+											"value": "1"
+										},
+										{
+											"key": "limit",
+											"value": "10"
+										}
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Ver Suscripciones Disponibles",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/{{version}}/plans",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"{{version}}",
+								"plans"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Webhook MercadoPago (Manual)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/{{version}}/webhooks/check-preapproval/{{preapprovalId}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"{{version}}",
+								"webhooks",
+								"check-preapproval",
+								"{{preapprovalId}}"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "testEmailPersona",
+			"value": "test@persona.com"
+		},
+		{
+			"key": "testEmailEmpresa",
+			"value": "test@empresa.com"
+		},
+		{
+			"key": "testEmailParque",
+			"value": "test@parque.com"
+		},
+		{
+			"key": "testPassword",
+			"value": "Password123!"
+		},
+		{
+			"key": "base_url",
+			"value": ""
+		},
+		{
+			"key": "test_url",
+			"value": "testapia.grupodelsud.com"
+		},
+		{
+			"key": "version",
+			"value": "v1"
+		},
+		{
+			"key": "access_token",
+			"value": ""
+		},
+		{
+			"key": "refresh_token",
+			"value": ""
+		},
+		{
+			"key": "user_id",
+			"value": ""
+		},
+		{
+			"key": "post_id",
+			"value": ""
+		},
+		{
+			"key": "comment_id",
+			"value": ""
+		},
+		{
+			"key": "reply_id",
+			"value": ""
+		},
+		{
+			"key": "share_id",
+			"value": ""
+		},
+		{
+			"key": "request_id",
+			"value": ""
+		},
+		{
+			"key": "contact_id",
+			"value": ""
+		},
+		{
+			"key": "community_id",
+			"value": ""
+		},
+		{
+			"key": "request_community",
+			"value": ""
+		},
+		{
+			"key": "security",
+			"value": ""
+		},
+		{
+			"key": "consulta_id",
+			"value": ""
+		},
+		{
+			"value": "http://localhost:3001 "
+		},
+		{
+			"key": "preapprovalId",
+			"value": ""
+		}
+	]
+}

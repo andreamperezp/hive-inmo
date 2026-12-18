@@ -1,0 +1,139 @@
+.container {
+  width: 100%;
+  max-width: 100%;
+  padding: 24px;
+  max-width: 1625px;
+  margin: 0 auto;
+  min-height: calc(100dvh - 320px);
+}
+
+.emptyContainer {
+  background: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0px 0px 15px 0px #0000001a;
+  margin-top: 24px;
+}
+
+.header {
+  margin-top: 24px;
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.emptyHeader {
+  max-width: 1400px;
+  margin: 0 auto;
+  margin-top: 24px;
+}
+
+.title {
+  font-family: "Epilogue", sans-serif;
+  font-weight: 700;
+  font-size: 37px;
+  line-height: 120%;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  color: #000000;
+  margin: 0;
+  @media (max-width: 1199px) {
+    font-size: 28px;
+  }
+}
+
+.error {
+  text-align: center;
+  color: #ff3b30;
+  padding: 40px 16px;
+  font-family: "Roboto", sans-serif;
+  font-size: 16px;
+}
+
+.dateFilterContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.dateInput {
+  height: 39px !important;
+  padding: 8px 20px !important;
+  border: 1px solid #7f7f7f !important;
+  border-radius: 5px !important;
+  background-color: $white-100 !important;
+  color: $gray-light !important;
+  font-size: 16px !important;
+  font-weight: 400 !important;
+  line-height: 1.2 !important;
+  transition: all 0.2s ease !important;
+  outline: none !important;
+  box-sizing: border-box !important;
+  opacity: 1 !important;
+  cursor: pointer !important;
+  min-height: 39px !important;
+  width: 100% !important;
+
+  &:hover {
+    background-color: $white-300 !important;
+    border-radius: 5px !important;
+  }
+
+  &:focus {
+    background-color: $white-50 !important;
+    border-color: $blue-500 !important;
+    box-shadow: 0 0 0 2px $blue-200 !important;
+  }
+
+  &::placeholder {
+    color: $gray-light !important;
+    font-weight: 400 !important;
+  }
+}
+
+.dateInputContainer {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.dateInputMobile {
+  height: 39px !important;
+  padding: 8px 30px 8px 20px !important;
+  border: 1px solid #dddddd !important;
+  border-radius: 6px !important;
+  background-color: $white-50 !important;
+  flex: 1;
+}
+
+.clearButton {
+  position: absolute;
+  right: 9px;
+  top: 34px;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  transition: background-color 0.2s ease;
+  align-self: end;
+  margin-bottom: 8px;
+}
+
+.noShowDesktop {
+  display: flex;
+  justify-content: center;
+  margin-top: 16px;
+
+  @media (min-width: 1200px) {
+    display: none;
+  }
+}
+

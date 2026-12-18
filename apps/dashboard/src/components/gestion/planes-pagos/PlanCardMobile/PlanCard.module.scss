@@ -1,0 +1,322 @@
+.card {
+  background: $white-50;
+  border-radius: 14px;
+  padding: 30px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: box-shadow 0.2s ease;
+  position: relative;
+  max-width: 100%;
+  border: 1px solid $white-200;
+  height: fit-content;
+  &:hover {
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+  }
+
+  @media (max-width: 768px) {
+    padding: 20px;
+    border-radius: 12px;
+  }
+
+  @media (max-width: 480px) {
+    padding: 16px;
+    border-radius: 10px;
+  }
+}
+
+.cardHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin-bottom: 16px;
+  gap: 12px;
+  flex-wrap: wrap;
+
+  @media (max-width: 480px) {
+    margin-bottom: 12px;
+    gap: 8px;
+  }
+}
+
+.id {
+  font-family: "Roboto", sans-serif;
+  font-weight: 600;
+  font-size: 18px;
+  line-height: 120%;
+  letter-spacing: 0%;
+  vertical-align: middle;
+  color: #1a1a1a;
+
+  @media (max-width: 768px) {
+    font-size: 16px;
+  }
+
+  @media (max-width: 480px) {
+    font-size: 15px;
+  }
+}
+
+.field {
+  display: flex;
+  flex-direction: row;
+  margin-bottom: 12px;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+  &:last-child {
+    margin-bottom: 0;
+  }
+
+  @media (max-width: 480px) {
+    margin-bottom: 10px;
+    gap: 6px;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+.label {
+  font-family: "Roboto", sans-serif;
+  font-weight: 400;
+  font-size: 14px;
+  color: $black;
+
+  @media (max-width: 480px) {
+    font-size: 13px;
+  }
+}
+
+.value {
+  font-family: "Roboto", sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  color: $black;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  word-break: break-word;
+
+  @media (max-width: 480px) {
+    font-size: 13px;
+    width: 100%;
+  }
+}
+
+.cardContent {
+  margin-bottom: 16px;
+
+  @media (max-width: 480px) {
+    margin-bottom: 12px;
+  }
+}
+
+.cardFooter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding-top: 16px;
+  margin-top: 12px;
+  border-top: 1px solid $white-200;
+
+  @media (max-width: 480px) {
+    padding-top: 12px;
+    margin-top: 8px;
+    gap: 8px;
+  }
+}
+
+.editButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  height: fit-content;
+  border-radius: 12px;
+  border: none;
+  color: $title-dark;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  padding: 8px 20px;
+  gap: 8px;
+  font-family: "Roboto", sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+
+  span {
+    font-weight: 700;
+  }
+
+  svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  &:hover {
+    opacity: 0.8;
+  }
+
+  &:active {
+    opacity: 0.7;
+  }
+
+  @media (max-width: 768px) {
+    width: 100%;
+    padding: 10px 20px;
+  }
+
+  @media (max-width: 480px) {
+    padding: 8px 16px;
+    font-size: 13px;
+    gap: 6px;
+
+    svg {
+      width: 18px;
+      height: 18px;
+    }
+  }
+}
+
+.historyButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  height: fit-content;
+  border-radius: 12px;
+  border: none;
+  color: $title-dark;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  padding: 8px 20px;
+  gap: 8px;
+  font-family: "Roboto", sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+
+  span {
+    font-weight: 700;
+  }
+
+  svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  &:hover {
+    opacity: 0.8;
+  }
+
+  &:active {
+    opacity: 0.7;
+  }
+
+  @media (max-width: 768px) {
+    width: 100%;
+    padding: 10px 20px;
+  }
+
+  @media (max-width: 480px) {
+    padding: 8px 16px;
+    font-size: 13px;
+    gap: 6px;
+
+    svg {
+      width: 18px;
+      height: 18px;
+    }
+  }
+}
+
+// Payment Status Pills
+.statusPill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 21px;
+  min-width: 97px;
+  border-radius: 50px;
+  padding-left: 5px;
+  padding-right: 6px;
+  gap: 5px;
+  line-height: 21px;
+  font-size: 14px;
+  font-weight: 700;
+  color: $title-dark;
+  user-select: none;
+
+  @media (max-width: 480px) {
+    min-width: 85px;
+    height: 20px;
+    font-size: 12px;
+    padding-left: 4px;
+    padding-right: 5px;
+    gap: 4px;
+  }
+}
+
+.statusDot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+
+  @media (max-width: 480px) {
+    width: 8px;
+    height: 8px;
+  }
+}
+
+.statusActive {
+  background: rgba(52, 199, 89, 0.5);
+  color: $title-dark;
+  .statusDot {
+    background: #34c759;
+  }
+}
+
+.statusPending {
+  background: rgba(255, 149, 0, 0.5);
+  color: $title-dark;
+  .statusDot {
+    background: #ff9500;
+  }
+}
+
+// Subscription Badges
+.subscriptionBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 21px;
+  min-width: 80px;
+  border-radius: 50px;
+  padding: 0 12px;
+  font-size: 14px;
+  font-weight: 700;
+  color: $white-50;
+  user-select: none;
+
+  @media (max-width: 480px) {
+    min-width: 70px;
+    height: 20px;
+    font-size: 12px;
+    padding: 0 10px;
+  }
+}
+
+.planGratuito {
+  background: $blue-500;
+}
+
+.planSocio {
+  background: $blue-600;
+}
+
+.planPartner {
+  background: $blue-700;
+}

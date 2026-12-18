@@ -1,0 +1,245 @@
+.container {
+  background: #ffffff;
+  border: 1px solid #ebebeb;
+  border-radius: 8px;
+  padding: 24px;
+  margin-bottom: 24px;
+
+  @media (max-width: 965px) {
+    padding: 0;
+    background: transparent;
+    border: none;
+    margin-top: 16px;
+  }
+  @media (min-width: 965px) and (max-width: 1200px) {
+    margin-top: 16px;
+  }
+}
+
+.desktopView {
+  display: block;
+
+  @media (max-width: 965px) {
+    display: none;
+  }
+}
+
+.loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+  color: #7f7f7f;
+}
+
+.error {
+  background: #ffe9e9;
+  color: #e53e3e;
+  padding: 12px 16px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.title {
+  margin: 0 0 8px 0;
+  font-family: $font-roboto;
+  font-weight: 700;
+  font-size: 22px;
+  line-height: 120%;
+  letter-spacing: 0;
+  color: #1a1a1a;
+}
+
+.mobileCard {
+  display: none;
+  @media (max-width: 965px) {
+    display: block;
+    background: #ffffff;
+    box-shadow: 0px 0px 15px 0px #0000001a;
+    border-radius: 14px;
+    padding: 20px;
+  }
+}
+
+.pricesGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 24px;
+
+  @media (max-width: 965px) {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+
+.priceItem {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.label {
+  font-family: Epilogue;
+  font-weight: 600;
+  font-style: SemiBold;
+  font-size: 14px;
+  color: #0c161d;
+  line-height: 100%;
+  letter-spacing: 0%;
+  vertical-align: middle;
+}
+
+.inputWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  height: 58px;
+  :global {
+    .inputWrapper {
+      flex: 1;
+      margin: 0;
+    }
+
+    .inputContainer {
+      margin: 0;
+    }
+
+    .input {
+      height: 58px;
+      padding: 8px 16px;
+      border: 1px solid #ebebeb;
+      border-radius: 5px;
+      font-size: 16px;
+      font-weight: 400;
+      color: #0c161d;
+      transition: all 0.2s ease;
+
+      &:focus {
+        outline: none;
+        border-color: #0288c2;
+        box-shadow: 0 0 0 2px rgba(2, 136, 194, 0.2);
+      }
+    }
+  }
+
+  :global(input[disabled]),
+  :global(input.input:disabled),
+  :global(.input:disabled) {
+    background-color: #f2f2f2 !important;
+    opacity: 1 !important;
+    color: #616161 !important;
+    font-family: $font-epilogue;
+    font-weight: 800;
+    font-style: ExtraBold;
+    font-size: 16px;
+    line-height: 100%;
+    letter-spacing: 0%;
+    vertical-align: middle;
+    font-family: Epilogue;
+    font-weight: 400;
+    font-style: Regular;
+    font-size: 16px;
+    leading-trim: NONE;
+    line-height: 100%;
+    letter-spacing: 0%;
+    vertical-align: middle;
+  }
+}
+
+.input {
+  flex: 1;
+  height: 58px;
+}
+
+.inputReadOnly {
+  :global {
+    .input {
+      background-color: #eeeeee;
+      color: #0c161d;
+      cursor: default;
+      padding-right: 40px;
+    }
+  }
+}
+
+.inputEditing {
+  :global {
+    .input {
+      background-color: #ffffff;
+      border-color: #0288c2;
+      padding-right: 60px;
+    }
+  }
+}
+
+.editButton,
+.confirmButton,
+.cancelButton {
+  position: absolute;
+  right: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  background: #ffffff;
+  border: 1px solid #ebebeb;
+  padding: 4px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  padding: 0;
+  font-size: 14px;
+  z-index: 1;
+  padding: 5px;
+  &:hover {
+    background: #f4f4f4;
+    border-color: #d1d1d1;
+  }
+
+  &:active {
+    transform: scale(0.95);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+}
+
+.actionButtons {
+  position: absolute;
+  right: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  z-index: 1;
+}
+
+.confirmButton {
+  position: relative;
+  right: auto;
+
+  svg {
+    color: #0c161d;
+  }
+}
+
+.cancelButton {
+  position: relative;
+  right: auto;
+
+  svg {
+    color: #0c161d;
+  }
+}

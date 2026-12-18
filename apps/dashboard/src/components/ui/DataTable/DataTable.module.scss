@@ -1,0 +1,477 @@
+.tableContainer {
+  min-height: calc(100dvh - 355px);
+}
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  background: #efefef;
+  table-layout: fixed;
+
+  // Fixed column widths - responsive percentages
+  :global {
+    thead th:nth-child(1),
+    tbody td:nth-child(1) {
+      width: 6%; // ID
+      min-width: 60px;
+    }
+
+    thead th:nth-child(2),
+    tbody td:nth-child(2) {
+      width: 12%; // Default width - reducido
+      min-width: 130px;
+    }
+
+    thead th:nth-child(3),
+    tbody td:nth-child(3) {
+      width: 8%; // Default width - achicado
+      min-width: 100px;
+    }
+
+    thead th:nth-child(4),
+    tbody td:nth-child(4) {
+      width: 14%; // Default width - achicado
+      min-width: 150px;
+    }
+
+    thead th:nth-child(5),
+    tbody td:nth-child(5) {
+      width: 10%; // Default width - reducido
+      min-width: 110px;
+    }
+
+    thead th:nth-child(6),
+    tbody td:nth-child(6) {
+      width: 8%; // Default width - achicado
+      min-width: 100px;
+    }
+
+    thead th:nth-child(7),
+    tbody td:nth-child(7) {
+      width: 8%; // Default width - achicado
+      min-width: 100px;
+    }
+
+    thead th:nth-child(8),
+    tbody td:nth-child(8) {
+      width: 8%; // Default width - reducido
+      min-width: 90px;
+    }
+
+    thead th:nth-child(9),
+    tbody td:nth-child(9) {
+      width: 7%; // Default width - achicado
+      min-width: 80px;
+    }
+
+    thead th:nth-child(10),
+    tbody td:nth-child(10) {
+      width: 7%; // Default width - achicado
+      min-width: 80px;
+    }
+
+    thead th:nth-child(11),
+    tbody td:nth-child(11) {
+      width: 8%; // Default width for actions
+      min-width: 85px;
+    }
+
+    @media (max-width: 1600px) {
+      thead th:nth-child(1),
+      tbody td:nth-child(1) {
+        width: 5%;
+        min-width: 50px;
+      }
+
+      thead th:nth-child(2),
+      tbody td:nth-child(2) {
+        width: 11%;
+        min-width: 120px;
+      }
+
+      thead th:nth-child(3),
+      tbody td:nth-child(3) {
+        width: 7%;
+        min-width: 90px;
+      }
+
+      thead th:nth-child(4),
+      tbody td:nth-child(4) {
+        width: 13%;
+        min-width: 130px;
+      }
+
+      thead th:nth-child(5),
+      tbody td:nth-child(5) {
+        width: 9%;
+        min-width: 100px;
+      }
+
+      thead th:nth-child(6),
+      tbody td:nth-child(6) {
+        width: 8%;
+        min-width: 95px;
+      }
+
+      thead th:nth-child(7),
+      tbody td:nth-child(7) {
+        width: 8%;
+        min-width: 95px;
+      }
+
+      thead th:nth-child(8),
+      tbody td:nth-child(8) {
+        width: 7%;
+        min-width: 80px;
+      }
+
+      thead th:nth-child(9),
+      tbody td:nth-child(9) {
+        width: 7%;
+        min-width: 75px;
+      }
+
+      thead th:nth-child(10),
+      tbody td:nth-child(10) {
+        width: 7%;
+        min-width: 75px;
+      }
+
+      thead th:nth-child(11),
+      tbody td:nth-child(11) {
+        width: 8%;
+        min-width: 80px;
+      }
+    }
+
+    @media (max-width: 1400px) {
+      thead th:nth-child(1),
+      tbody td:nth-child(1) {
+        width: 4%;
+        min-width: 45px;
+      }
+
+      thead th:nth-child(2),
+      tbody td:nth-child(2) {
+        width: 10%;
+        min-width: 110px;
+      }
+
+      thead th:nth-child(3),
+      tbody td:nth-child(3) {
+        width: 6%;
+        min-width: 80px;
+      }
+
+      thead th:nth-child(4),
+      tbody td:nth-child(4) {
+        width: 12%;
+        min-width: 120px;
+      }
+
+      thead th:nth-child(5),
+      tbody td:nth-child(5) {
+        width: 8%;
+        min-width: 90px;
+      }
+
+      thead th:nth-child(6),
+      tbody td:nth-child(6) {
+        width: 7%;
+        min-width: 85px;
+      }
+
+      thead th:nth-child(7),
+      tbody td:nth-child(7) {
+        width: 7%;
+        min-width: 85px;
+      }
+
+      thead th:nth-child(8),
+      tbody td:nth-child(8) {
+        width: 6%;
+        min-width: 75px;
+      }
+
+      thead th:nth-child(9),
+      tbody td:nth-child(9) {
+        width: 6%;
+        min-width: 65px;
+      }
+
+      thead th:nth-child(10),
+      tbody td:nth-child(10) {
+        width: 6%;
+        min-width: 65px;
+      }
+
+      thead th:nth-child(11),
+      tbody td:nth-child(11) {
+        width: 7%;
+        min-width: 75px;
+      }
+    }
+
+    // Truncate all cells
+    tbody td {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+
+      // Ensure spans and other inline elements also truncate
+      > span {
+        display: inline-block;
+        max-width: 100%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+    }
+
+    // Actions column should not truncate
+    tbody td:nth-child(9),
+    tbody td:nth-child(10) {
+      overflow: visible;
+      white-space: normal;
+    }
+  }
+}
+
+.header {
+  background: $blue-800;
+  color: $white-50;
+  border: 1px solid #0288c2;
+  th {
+    padding: 16px 12px;
+    text-align: center;
+    font-weight: 600;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+}
+
+.body {
+  tr {
+    &:nth-child(even) {
+      background: $gray-50;
+    }
+
+    &:nth-child(odd) {
+      background: $white-50;
+    }
+  }
+
+  td {
+    padding: 16px 12px;
+    border: none;
+    font-family: $font-roboto;
+    font-weight: 500;
+    font-size: 14px;
+    line-height: 100%;
+    letter-spacing: 0%;
+    color: $black-300;
+    vertical-align: middle;
+    text-align: center;
+  }
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+
+  &.active {
+    background: rgba(20, 174, 92, 0.1);
+    color: $green-600;
+    border: 1px solid rgba(20, 174, 92, 0.2);
+
+    &::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: $green-500;
+    }
+  }
+
+  &.blocked {
+    background: rgba(229, 62, 62, 0.1);
+    color: $red-500;
+    border: 1px solid rgba(229, 62, 62, 0.2);
+
+    &::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: $red-500;
+    }
+  }
+}
+
+.detailLink {
+  font-family: Roboto;
+  font-weight: 500;
+  font-style: normal;
+  font-size: 14px;
+  line-height: 100%;
+  letter-spacing: 0%;
+  text-align: center;
+  color: $black;
+  background: none;
+  border: none;
+  cursor: pointer;
+
+  &:hover {
+    opacity: 0.8;
+  }
+}
+
+.id {
+  color: $blue-700;
+}
+
+.name {
+  color: $black-300;
+}
+
+.email {
+  color: $gray-600;
+}
+
+.contact {
+  color: $gray-700;
+}
+
+.sector {
+  color: $gray-600;
+  text-transform: capitalize;
+}
+
+.company {
+  color: $black-300;
+}
+
+.date {
+  color: $gray-600;
+}
+
+.noData {
+  text-align: center;
+  color: $gray-500;
+  font-style: italic;
+  padding: 40px 16px;
+}
+
+.loading {
+  text-align: center;
+  padding: 40px 16px;
+}
+
+.loadingSpinner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  color: $gray-600;
+}
+
+.spinner {
+  width: 24px;
+  height: 24px;
+  border: 3px solid #f3f3f3;
+  border-top: 3px solid $blue-600;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+// Hide table at 1200px and below
+@media (max-width: 1199px) {
+  .tableContainer {
+    display: none;
+  }
+}
+
+// Responsive adjustments
+@media (max-width: 768px) {
+  .table {
+    font-size: 12px;
+  }
+
+  .header th,
+  .body td {
+    padding: 12px 8px;
+  }
+
+  .status {
+    padding: 4px 8px;
+    font-size: 10px;
+  }
+}
+
+// Override for planes-pagos table - make column 2 smaller
+:global(.planes-pagos) .table {
+  :global {
+    thead th:nth-child(2),
+    tbody td:nth-child(2) {
+      width: 6% !important;
+      min-width: 60px !important;
+    }
+    thead th:nth-child(3),
+    tbody td:nth-child(3) {
+      width: 8% !important;
+      min-width: 100px !important;
+      overflow: none !important;
+    }
+  }
+}
+
+// Override for publicaciones table - make column 2 smaller
+:global(.publicaciones) .table {
+  :global {
+    thead th:nth-child(2),
+    tbody td:nth-child(2) {
+      width: 7 !important;
+      min-width: 60px !important;
+    }
+  }
+}
+
+// Override for usuarios table - make column 2 smaller
+:global(.usuarios-table) .table {
+  :global {
+    thead th:nth-child(4),
+    tbody td:nth-child(4) {
+      width: 7% !important;
+      min-width: 90px !important;
+    }
+    thead th:nth-child(9),
+    tbody td:nth-child(9) {
+      width: 8% !important;
+      min-width: 90px !important;
+    }
+    thead th:nth-child(11),
+    tbody td:nth-child(11) {
+      width: 9% !important;
+      min-width: 48px !important;
+    }
+  }
+}

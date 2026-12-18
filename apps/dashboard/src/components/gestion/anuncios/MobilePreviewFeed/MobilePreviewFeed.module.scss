@@ -1,0 +1,52 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 297px;
+  margin: 0 auto;
+}
+
+.feed {
+  border: 1px solid $white-400;
+  border-radius: 24px;
+  padding: 20px;
+  background: $white-50;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.staticSkeleton {
+  animation: none !important;
+  background: #ebebeb !important;
+  background-size: auto !important;
+}
+
+.postSmall,
+.postBig {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  background-color: $white-100;
+  border-radius: 12px;
+}
+
+.postHeader {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.postMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+
+
+
+
+
+

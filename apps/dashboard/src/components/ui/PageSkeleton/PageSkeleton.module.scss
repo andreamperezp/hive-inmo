@@ -1,0 +1,496 @@
+.container {
+  padding: 20px;
+}
+
+.main {
+  padding: 25px 16px;
+  min-height: calc(100dvh - 131px);
+}
+
+.headerRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  gap: 16px;
+}
+
+.filtersRow {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.responsiveTable {
+  display: block;
+  overflow-x: auto;
+
+  @media (max-width: 1199px) {
+    .tableHeader,
+    .tableRow {
+      min-width: 800px; // Ensure minimum width for horizontal scrolling
+    }
+  }
+}
+
+.tableHeader {
+  display: flex;
+  gap: 16px;
+  padding: 12px 16px;
+  background-color: #f8f9fa;
+  border-radius: 8px 8px 0 0;
+  border: 1px solid #e9ecef;
+  border-bottom: none;
+  flex-wrap: nowrap;
+  min-width: fit-content;
+
+  > * {
+    flex-shrink: 0;
+  }
+}
+
+.tableBody {
+  border: 1px solid #e9ecef;
+  border-radius: 0 0 8px 8px;
+  overflow: hidden;
+}
+
+.tableRow {
+  display: flex;
+  gap: 16px;
+  padding: 16px;
+  border-bottom: 1px solid #e9ecef;
+  flex-wrap: nowrap;
+  min-width: fit-content;
+
+  > * {
+    flex-shrink: 0;
+  }
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.actionsCell {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  align-items: center;
+}
+
+.mobileCards {
+  display: none;
+
+  @media (max-width: 1199px) {
+    display: block;
+  }
+}
+
+.mobileSearch {
+  margin-bottom: 16px;
+}
+
+.cardsGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.card {
+  background: #fff;
+  border: 1px solid #e9ecef;
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.cardHeader {
+  margin-bottom: 12px;
+}
+
+.cardContent {
+  margin-bottom: 12px;
+}
+
+.cardInfo {
+  margin-bottom: 8px;
+}
+
+.cardMeta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.cardActions {
+  display: flex;
+  justify-content: center;
+}
+
+.userCard {
+  background: #fff;
+  border: 1px solid #e9ecef;
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.userCardHeader {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.userCardInfo {
+  flex: 1;
+}
+
+.userCardContent {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.userCardMeta {
+  display: flex;
+  gap: 16px;
+}
+
+.userCardActions {
+  display: flex;
+  gap: 8px;
+}
+
+.loadMore {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 24px;
+}
+
+.paginationContainer {
+  display: flex;
+  justify-content: center;
+  margin-top: 24px;
+}
+
+.defaultContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+  padding: 40px;
+}
+
+// Messages skeleton styles
+.apiaChatsMessages {
+  padding: 0 105px;
+  min-height: calc(100dvh - 131px);
+
+  h1 {
+    margin-bottom: 37px;
+  }
+
+  @media (max-width: 1505px) {
+    padding: 0 20px;
+  }
+
+  @media (max-width: 1200px) {
+    min-height: calc(100dvh - 200px);
+  }
+}
+
+.apiaChatRoomsMessagesSection {
+  max-width: 1710px;
+  min-height: inherit;
+  background-color: #fafafa;
+  border-radius: 10px 10px 0 0;
+  padding: 54px 48px;
+  margin: 37px auto 0;
+  box-shadow: 0px 0px 15px 0px #0000001a;
+
+  @media (max-width: 1505px) {
+    padding: 24px 16px;
+  }
+
+  @media (max-width: 1200px) {
+    min-height: 0;
+    background-color: transparent;
+    border-radius: 0;
+    padding: 0;
+    margin: 37px auto 0;
+    box-shadow: none;
+  }
+}
+
+.apiaChatTitleHeader {
+  display: flex;
+  align-items: center;
+  gap: 19px;
+  margin-bottom: 21px;
+}
+
+.apiaChatRoomsMessagesFilesHolder {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+
+  @media (max-width: 1505px) {
+    gap: 12px;
+  }
+
+  @media (max-width: 1200px) {
+    position: relative;
+  }
+}
+
+// Chat Rooms
+.apiaChatRooms {
+  width: 100%;
+  max-width: 330px;
+  margin-top: 4px;
+
+  @media (max-width: 1200px) {
+    max-width: none;
+    margin-top: 0;
+  }
+}
+
+.roleGroupsTabButtons {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 13px;
+  background-color: #f2f2f2;
+  border: 1px solid #e0e0e0;
+  padding: 7px 10px;
+  margin-bottom: 20px;
+
+  @media (max-width: 1200px) {
+    justify-content: center;
+  }
+}
+
+.tabButtonsVerticalDivider {
+  display: block;
+  border: none;
+  width: 1px;
+  height: 31px;
+  background-color: #66666666;
+}
+
+.apiaChatRoomsList {
+  max-height: 600px;
+  overflow: hidden auto;
+
+  @media (max-width: 1200px) {
+    max-height: none;
+  }
+}
+
+.chatRoomButton {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid #00000066;
+  padding: 12px 20px;
+  text-align: left;
+}
+
+.roomAvatarUsername {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.usernameLastMessage {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.roomLastTimeUnreadMessage {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+// Messages Area
+.apiaChatRoomMessages {
+  width: 100%;
+  max-width: 1000px;
+
+  @media (max-width: 1200px) {
+    position: fixed;
+    top: 80px;
+    left: 100%;
+    max-width: none;
+    height: 96%;
+    background-color: #f5f5f5;
+    z-index: 102;
+    overflow: hidden auto;
+    transition: left 0.5s ease-in-out;
+  }
+}
+
+.roomMessagesBubble {
+  height: 530px;
+  border: 1px solid #1a365d;
+  border-radius: 10px;
+  overflow: hidden;
+
+  @media (max-width: 1200px) {
+    border: none;
+    border-radius: 0;
+    height: 70%;
+  }
+}
+
+.messagesBubbleHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  background-color: #e0e0e0;
+  border-radius: 10px 10px 0 0;
+  padding: 12px 30px;
+
+  @media (max-width: 1200px) {
+    background-color: transparent;
+    border-bottom: 1px solid #d0d0d0;
+    padding: 8px 20px;
+  }
+}
+
+.bubbleHeaderUser {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.headerUserProfile {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.messagesBubbleBody {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  height: 88%;
+  padding: 20px 30px 45px;
+  overflow: hidden auto;
+
+  @media (max-width: 1200px) {
+    padding: 15px 12px 11px;
+  }
+}
+
+.messageBubble {
+  display: flex;
+  justify-content: flex-start;
+}
+
+.roomMessageSendForm {
+  margin-top: 20px;
+
+  @media (max-width: 1200px) {
+    margin: 0 12.5px;
+    padding-top: 8px;
+    border-top: 1px solid #3b82f6;
+  }
+}
+
+.messageSendInputSubmit {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  @media (max-width: 1200px) {
+    position: relative;
+    background-color: #e5e5e5;
+    border-radius: 8px;
+  }
+}
+
+.inputAttachFile {
+  width: 100%;
+  max-width: 812px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid #1a365d;
+  border-radius: 10px;
+  overflow: hidden;
+
+  @media (max-width: 1200px) {
+    border: none;
+    padding: 23px 11px;
+    border-radius: 0;
+  }
+}
+
+// Files Section
+.apiaChatRoomFiles {
+  width: 100%;
+  max-width: 257px;
+
+  @media (max-width: 1200px) {
+    position: fixed;
+    top: 75px;
+    left: 100%;
+    max-width: none;
+    height: 92.5%;
+    background-color: #f5f5f5;
+    z-index: 102;
+    overflow: hidden auto;
+    transition: left 0.5s ease-in-out;
+    padding: 20px 22px;
+  }
+}
+
+.chatFilesHeader {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 13px;
+}
+
+.chatFilesList {
+  max-height: 600px;
+  overflow: hidden auto;
+
+  @media (max-width: 1200px) {
+    max-height: 70%;
+  }
+}
+
+.chatFile {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background-color: #f2f2f2;
+  border-top: 1px solid #e0e0e0;
+  border-bottom: 1px solid #e0e0e0;
+  padding: 13px 24px;
+}
+
+.fileInfo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.fileNameWeight {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}

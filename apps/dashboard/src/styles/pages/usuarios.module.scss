@@ -1,0 +1,160 @@
+.container {
+  min-height: calc(100dvh - 320px);
+}
+
+.filtersRow {
+  display: flex;
+  align-items: flex-end;
+  max-width: 750px;
+  margin-bottom: 12px;
+  gap: 12px;
+
+  @media (max-width: 1199px) {
+    display: none;
+  }
+}
+
+.actionIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  background: $white-400;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  color: inherit;
+  color: $title-dark;
+  transition: background 0.15s ease, color 0.15s ease;
+
+  &:hover {
+    background: $red-cta;
+    color: $white-50;
+  }
+}
+.actionIconBlocked {
+  background: $red-cta;
+  color: $white-50;
+}
+
+// Table column overrides for Usuarios page
+:global(.usuarios-table) {
+  .table {
+    :global {
+      // NOMBRE Y APELLIDO (col 2) - más grande pero ajustado
+      thead th:nth-child(2),
+      tbody td:nth-child(2) {
+        width: 16% !important;
+        min-width: 170px !important;
+      }
+
+      // CORREO (col 5) - más grande pero ajustado
+      thead th:nth-child(5),
+      tbody td:nth-child(5) {
+        width: 14% !important;
+        min-width: 150px !important;
+      }
+
+      // EMPRESA (col 8) - más grande
+      thead th:nth-child(8),
+      tbody td:nth-child(8) {
+        width: 16% !important;
+        min-width: 150px !important;
+      }
+
+      // ACCIONES (col 11) - mínimo
+      thead th:nth-child(11),
+      tbody td:nth-child(11) {
+        width: 3% !important;
+        min-width: 45px !important;
+      }
+    }
+  }
+}
+
+// Media queries para breakpoints
+@media (max-width: 1600px) {
+  :global(.usuarios-table) {
+    .table {
+      :global {
+        // NOMBRE Y APELLIDO (col 2) - más grande
+        thead th:nth-child(2),
+        tbody td:nth-child(2) {
+          width: 15% !important;
+          min-width: 150px !important;
+        }
+
+        // CORREO (col 5) - más grande
+        thead th:nth-child(5),
+        tbody td:nth-child(5) {
+          width: 13% !important;
+          min-width: 135px !important;
+        }
+
+        // ACCIONES (col 11) - mínimo
+        thead th:nth-child(11),
+        tbody td:nth-child(11) {
+          width: 4% !important;
+          min-width: 48px !important;
+        }
+
+        // EMPRESA (col 8) - más grande
+        thead th:nth-child(8),
+        tbody td:nth-child(8) {
+          width: 13% !important;
+          min-width: 120px !important;
+        }
+        // ADVERTENCIAS (col 9) - más grande
+        thead th:nth-child(9),
+        tbody td:nth-child(9) {
+          width: 10% !important;
+          min-width: 90px !important;
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 1400px) {
+  :global(.usuarios-table) {
+    .table {
+      :global {
+        // NOMBRE Y APELLIDO (col 2) - más grande
+        thead th:nth-child(2),
+        tbody td:nth-child(2) {
+          width: 14% !important;
+          min-width: 130px !important;
+        }
+
+        // CORREO (col 5) - más grande
+        thead th:nth-child(5),
+        tbody td:nth-child(5) {
+          width: 12% !important;
+          min-width: 120px !important;
+        }
+
+        // ACCIONES (col 11) - mínimo
+        thead th:nth-child(11),
+        tbody td:nth-child(11) {
+          width: 3% !important;
+          min-width: 45px !important;
+        }
+        // EMPRESA (col 8) - más grande
+        thead th:nth-child(8),
+        tbody td:nth-child(8) {
+          width: 12% !important;
+          min-width: 110px !important;
+        }
+
+        // ADVERTENCIAS (col 9) - más grande
+        thead th:nth-child(9),
+        tbody td:nth-child(9) {
+          width: 10% !important;
+          min-width: 90px !important;
+        }
+      }
+    }
+  }
+}
