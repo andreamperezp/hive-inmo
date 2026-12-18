@@ -55,7 +55,7 @@ const LoginForm = () => {
     if (!email) {
       newErrors.email = "El correo electrónico es requerido";
     } else if (!/\S+@\S+\.\S+/.test(email)) {
-      newErrors.email = "Ingresa un correo electrónico válido";
+      newErrors.email = "Ingresá un correo electrónico válido";
     }
 
     if (!password) {
@@ -88,17 +88,17 @@ const LoginForm = () => {
     } catch (error) {
       console.error("Error in login:", error);
       // Handle specific error cases
-      let errorMessage = "Credenciales inválidas";
+      let errorMessage = "El correo o la contraseña no son correctos.";
 
       if (error.message === "Account is inactive") {
         errorMessage =
-          "Tu cuenta no está verificada. Por favor, revisá tu email y verificá tu cuenta antes de continuar.";
+          "Tu cuenta no está verificada. Revisá tu correo y verificala antes de continuar.";
       }
       if (error.message === "Account is blocked") {
-        errorMessage = "Su cuenta ha sido bloqueada por un administrador";
+        errorMessage = "Tu cuenta fue bloqueada por un administrador";
       }
       if (error.message === "Account has been deleted") {
-        errorMessage = "Tu cuenta ha sido eliminada por un administrador";
+        errorMessage = "Tu cuenta fue eliminada por un administrador";
       }
       // Set a general error message
       setErrors((prev) => ({
@@ -155,7 +155,7 @@ const LoginForm = () => {
     console.error("Google Auth Error:", error);
     setErrors((prev) => ({
       ...prev,
-      general: "Error al cargar Google Sign-In",
+      general: "No pudimos cargar el acceso con Google. Probá de nuevo en un rato.",
     }));
   };
 

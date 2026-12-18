@@ -5,7 +5,7 @@
   height: 100%;
   @media (max-width: 1024px) {
     flex-direction: column;
-    background: $white-900;
+    background: $hive-carbon;
   }
 }
 
@@ -32,13 +32,13 @@
 }
 
 .title {
-  font-family: $font-epilogue;
+  font-family: $font-titulos;
   font-size: 37px;
   font-weight: 700;
   line-height: 1.15;
   margin-bottom: 24px;
   text-align: left;
-  color: $title-dark !important;
+  color: $hive-carbon !important;
 
   @media (max-width: 1200px) {
     font-size: 32px;
@@ -59,7 +59,7 @@
 }
 
 .subtitle {
-  font-family: $font-epilogue;
+  font-family: $font-titulos;
   font-size: 22px;
   font-weight: 600;
   line-height: 1.4;
@@ -73,7 +73,7 @@
 
 .rightSide {
   flex: 1;
-  background-color: $dark-blue;
+  background-color: $hive-carbon;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -113,13 +113,11 @@
   }
 
   h3 {
-    font-family: $font-epilogue;
+    font-family: $font-titulos;
     font-size: 18px;
     font-weight: 700;
-    font-style: bold;
     line-height: 1.2;
-    font-size: 14px;
-    color: $white-50;
+    color: $hive-crema;
     padding-bottom: 20px;
     @media (max-width: 480px) {
       font-size: 16px;
@@ -132,10 +130,10 @@
 }
 
 .formTitle {
-  font-family: $font-epilogue;
+  font-family: $font-titulos;
   font-size: 32px;
   font-weight: 700;
-  color: $white-50;
+  color: $hive-crema;
   margin-bottom: 32px;
   text-align: left;
   line-height: 1.2;
@@ -153,16 +151,16 @@
 }
 
 .forgotPassword {
-  font-family: $font-roboto;
+  font-family: $font-texto;
   background: none;
   border: none;
-  color: $white-50;
+  color: $hive-crema;
   font-size: 14px;
   font-weight: 500;
   cursor: pointer;
   padding: 0;
   margin: -12px 0 0 auto;
-  transition: color 0.2s ease;
+  transition: color 0.2s $ease-hive;
   text-decoration: none;
   width: max-content;
 
@@ -199,17 +197,17 @@
   }
 }
 
-// General error message styles (following BusinessForm pattern)
+// Mensaje de error general (sobre fondo carbón)
 .generalError {
-  background-color: #fef2f2;
-  border: 1px solid #fecaca;
-  border-radius: 8px;
+  background-color: rgba($red-500, 0.12);
+  border: 1px solid rgba($red-500, 0.4);
+  border-left: 3px solid $red-500;
+  border-radius: 14px;
   padding: 12px 16px;
-  margin: 16px 0;
 
   p {
-    color: #dc2626;
-    font-family: $font-roboto;
+    color: $hive-crema;
+    font-family: $font-texto;
     font-size: 14px;
     font-weight: 500;
     margin: 0;
@@ -258,8 +256,8 @@
   display: flex;
   justify-content: center;
   overflow: hidden;
-  background-color: $white-50;
-  transition: all 0.2s ease;
+  background-color: $hive-crema;
+  transition: all 0.2s $ease-hive;
   display: flex;
   align-items: center;
 }
