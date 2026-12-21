@@ -38,6 +38,7 @@ const nextConfig = {
       { protocol: 'https', hostname: 'images.unsplash.com', pathname: '/**' },
       // Backend local con STORAGE_DRIVER=local
       { protocol: 'http', hostname: 'localhost', port: '3001', pathname: '/api/v1/uploads/**' },
+      { protocol: 'http', hostname: '127.0.0.1', port: '3001', pathname: '/api/v1/uploads/**' },
     ],
   },
   webpack(config) {

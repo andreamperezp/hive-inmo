@@ -118,7 +118,8 @@ const uploadToS3 = async (subFolderName, base64File, name) => {
       const folder = path.join(LOCAL_UPLOADS_DIR, subFolderName);
       await mkdir(folder, { recursive: true });
       await writeFile(path.join(folder, fileName), fileBuffer);
-      const base = (process.env.BACKEND_URL || `http://localhost:${process.env.PORT || 3001}`).replace(/\/$/, '');
+      // 127.0.0.1 y no "localhost": las validaciones isUrl de los modelos rechazan hosts sin dominio
+      const base = (process.env.UPLOADS_PUBLIC_URL || `http://127.0.0.1:${process.env.PORT || 3001}`).replace(/\/$/, '');
       return `${base}/api/v${process.env.VERSION || '1'}/uploads/${subFolderName}/${fileName}`;
     }
 
