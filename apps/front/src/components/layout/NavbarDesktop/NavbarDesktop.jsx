@@ -1,6 +1,7 @@
 "use client";
 import styles from "./NavbarDesktop.module.scss";
 import Image from "next/image";
+import Link from "next/link";
 const LogoIcon = "/images/brand/hive-horiz-negativo.svg";
 import { MENU_ITEMS, MENU_ITEMS_ADMIN } from "@/constants/menuItems";
 import { BadgePlan, Button, ProfileModal } from "@/components";
@@ -236,10 +237,11 @@ const NavbarDesktop = ({ isSuperAdmin }) => {
 
       <nav className={styles.navbar}>
         <div className={styles.leftSection}>
-          <div
-            className={styles.logoContainer}
-            onClick={() => router.push("/inicio")}
-          >
+          <Link
+              href="/inicio"
+              aria-label="Ir al inicio"
+              className={styles.logoContainer}
+            >
             <Image
               src={LogoIcon}
               alt="hive"
@@ -248,7 +250,7 @@ const NavbarDesktop = ({ isSuperAdmin }) => {
               priority
               fetchPriority="high"
             />
-          </div>
+          </Link>
         </div>
 
         <div className={styles.centerSection}>

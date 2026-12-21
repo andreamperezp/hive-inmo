@@ -1,13 +1,14 @@
 import { FooterAuth } from "@/components";
 import styles from "@/styles/pages/crear-cuenta.module.scss";
 import Image from "next/image";
+import Link from "next/link";
 const LogoIcon = "/images/brand/hive-horiz-negativo.svg";
 
 export default function CrearCuentaLayout({ children }) {
   return (
     <div className={styles.pageContainer}>
       <main className={styles.main}>
-        <div className={styles.logo}>
+        <Link href="/" aria-label="Ir a iniciar sesión" className={styles.logo}>
           <Image
             src={LogoIcon}
             alt="hive"
@@ -16,7 +17,7 @@ export default function CrearCuentaLayout({ children }) {
             priority
             fetchPriority="high"
           />
-        </div>
+        </Link>
         {children}
       </main>
       <FooterAuth />

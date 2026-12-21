@@ -1,6 +1,7 @@
 "use client";
 import styles from "./NavbarMobile.module.scss";
 import Image from "next/image";
+import Link from "next/link";
 const LogoIcon = "/images/brand/hive-horiz-negativo.svg";
 import HamburgerMenu from "../HamburgerMenu/HamburgerMenu";
 import { ProfileModal, NotificationBell, BadgePlan } from "@/components";
@@ -146,9 +147,10 @@ const NavbarMobile = ({ isSuperAdmin }) => {
       <nav className={styles.navbar}>
         <div>
           <div className={styles.leftSection}>
-            <div
+            <Link
+              href="/inicio"
+              aria-label="Ir al inicio"
               className={styles.borderRight}
-              onClick={() => router.push("/inicio")}
             >
               <Image
                 src={LogoIcon}
@@ -158,7 +160,7 @@ const NavbarMobile = ({ isSuperAdmin }) => {
                 priority
                 fetchPriority="high"
               />
-            </div>
+            </Link>
             {planKey !== "free" && (
               <div className={styles.mobile}>
                 <BadgePlan label={planName} />
