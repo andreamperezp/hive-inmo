@@ -7,7 +7,7 @@ import CloseIcon from "@/assets/close.svg";
 import { MENU_ITEMS, MENU_ITEMS_ADMIN } from "@/constants/menuItems";
 import Button from "@/components/ui/Button/Button";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useFooterMenu } from "@/contexts";
 import { useProfile } from "@/contexts/ProfileContext";
 
@@ -15,6 +15,11 @@ const HamburgerMenu = ({ isSuperAdmin }) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const { profile: user } = useProfile();
   const router = useRouter();
+  const pathname = usePathname();
+  const isActive = (id) =>
+    pathname === `/${id}` || pathname?.startsWith(`/${id}/`);
+  const itemClass = (id) =>
+    `${styles.menuItem} ${isActive(id) ? styles.menuItemActive : ""}`;
   const { closeFooterMenu } = useFooterMenu();
   const toggleMenu = () => {
     setIsMenuOpen(!isMenuOpen);
@@ -57,7 +62,7 @@ const HamburgerMenu = ({ isSuperAdmin }) => {
                           href={`${process.env.NEXT_PUBLIC_ADMIN_URL}/${item.id}`}
                           onClick={handleMenuItemClick}
                           key={item.id}
-                          className={styles.menuItem}
+                          className={itemClass(item.id)}
                         >
                           <IconComponent className={styles.menuIcon} />
                           <span className={styles.menuLabel}>{item.label}</span>
@@ -69,7 +74,7 @@ const HamburgerMenu = ({ isSuperAdmin }) => {
                           href={`/${item.id}`}
                           onClick={handleMenuItemClick}
                           key={item.id}
-                          className={styles.menuItem}
+                          className={itemClass(item.id)}
                         >
                           <IconComponent className={styles.menuIcon} />
                           <span className={styles.menuLabel}>{item.label}</span>
@@ -84,7 +89,7 @@ const HamburgerMenu = ({ isSuperAdmin }) => {
                         href={`/${item.id}`}
                         onClick={handleMenuItemClick}
                         key={item.id}
-                        className={styles.menuItem}
+                        className={itemClass(item.id)}
                       >
                         <IconComponent className={styles.menuIcon} />
                         <span className={styles.menuLabel}>{item.label}</span>
@@ -93,8 +98,7 @@ const HamburgerMenu = ({ isSuperAdmin }) => {
                   })}
               {user?.roleKey === "free" && (
                 <Button
-                  variant="primary"
-                  rounded="small"
+                  variant="accent"
                   style={{
                     marginTop: "20px",
                     maxWidth: "550px",

@@ -41,7 +41,7 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background-color: $dark-blue;
+  background-color: $hive-carbon;
   z-index: 2000;
   animation: fadeIn 0.3s ease-out;
 }
@@ -88,7 +88,15 @@
 }
 
 .closeIcon {
-  color: $blue-200;
+  width: 17px;
+  height: 16px;
+  color: $hive-crema;
+
+  // el SVG trae el color fijo: lo pisamos para usar el de Hive
+  path {
+    fill: currentColor;
+    stroke: currentColor;
+  }
 }
 
 .menuItems {
@@ -102,35 +110,59 @@
 }
 
 .menuItem {
+  position: relative;
   display: flex;
   align-items: center;
-  padding: 6px 24px;
+  padding: 12px 24px;
   cursor: pointer;
-  transition: background-color 0.2s ease;
+  transition: background-color 0.2s $ease-hive;
   gap: 20px;
-  border-radius: 12px;
+  border-radius: $radius-card;
   max-width: 550px;
   width: 100%;
+
   &:hover {
-    background-color: rgba(255, 255, 255, 0.1);
+    background-color: rgba(250, 247, 242, 0.06);
   }
 
   &:active {
-    background-color: rgba(255, 255, 255, 0.2);
+    background-color: rgba(250, 247, 242, 0.12);
+  }
+}
+
+// Página actual: texto e ícono ámbar + banda a la izquierda
+.menuItemActive {
+  background-color: rgba(250, 247, 242, 0.04);
+
+  &::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 10px;
+    bottom: 10px;
+    width: 4px;
+    border-radius: 4px;
+    background-color: $hive-ambar;
+  }
+
+  .menuIcon,
+  .menuLabel {
+    color: $hive-ambar;
   }
 }
 
 .menuIcon {
-  width: 32px;
-  height: 32px;
-  color: $white-50;
+  width: 28px;
+  height: 28px;
+  color: $hive-crema;
   flex-shrink: 0;
-  margin-top: 6px;
 }
+
 .menuLabel {
-  color: $blue-500;
-  font-family: $font-epilogue;
+  color: $hive-crema;
+  font-family: $font-titulos;
   font-size: 20px;
   font-weight: 600;
-  line-height: 1;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
 }
