@@ -5,6 +5,7 @@ import ProfileIcon from "@/assets/profile.svg";
 import { Button, LogoutModal } from "@/components";
 import { useRouter, usePathname } from "next/navigation";
 import { useProfile } from "@/contexts/ProfileContext";
+import { CONSULTORIA_ENABLED } from "@/constants/features";
 
 
 const ProfileModal = ({ isSuperAdmin, disabled = false }) => {
@@ -118,9 +119,11 @@ const ProfileModal = ({ isSuperAdmin, disabled = false }) => {
                 <button className={styles.menuItem} onClick={handleAdsClick}>
                   Anuncios
                 </button>
-                <button className={styles.menuItem} onClick={handleAyudaClick}>
-                  Ayuda
-                </button>
+                {CONSULTORIA_ENABLED && (
+                  <button className={styles.menuItem} onClick={handleAyudaClick}>
+                    Ayuda
+                  </button>
+                )}
               </div>
             </div>
 

@@ -3,6 +3,7 @@ import React, { useState } from "react";
 import styles from "./EditarPerfil.module.scss";
 import { LogoutModal } from "@/components";
 import { useRouter } from "next/navigation";
+import { CONSULTORIA_ENABLED } from "@/constants/features";
 
 const EditarPerfil = () => {
   const [isLogoutModalOpen, setIsLogoutModalOpen] = useState(false);
@@ -18,11 +19,15 @@ const EditarPerfil = () => {
       label: "Anuncios",
       onClick: () => router.push("/anuncios"),
     },
-    {
-      id: "ayuda",
-      label: "Ayuda",
-      onClick: () => router.push("/consultoria"),
-    },
+    ...(CONSULTORIA_ENABLED
+      ? [
+          {
+            id: "ayuda",
+            label: "Ayuda",
+            onClick: () => router.push("/consultoria"),
+          },
+        ]
+      : []),
   ];
 
   const openLogoutModal = () => {

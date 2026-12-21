@@ -2,6 +2,7 @@
 import React from "react";
 import { useRouter, useParams } from "next/navigation";
 import styles from "./EditarComunidad.module.scss";
+import { CONSULTORIA_ENABLED } from "@/constants/features";
 
 const EditarComunidad = ({ membershipStatus }) => {
   const router = useRouter();
@@ -38,11 +39,15 @@ const EditarComunidad = ({ membershipStatus }) => {
           },
         ]
       : []),
-    {
-      id: "ayuda",
-      label: "Ayuda",
-      onClick: () => router.push("/consultoria"),
-    },
+    ...(CONSULTORIA_ENABLED
+      ? [
+          {
+            id: "ayuda",
+            label: "Ayuda",
+            onClick: () => router.push("/consultoria"),
+          },
+        ]
+      : []),
   ];
 
   return (

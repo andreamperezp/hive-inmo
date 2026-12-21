@@ -5,8 +5,9 @@ import CommunityIcon from '@/assets/community.svg';
 import ConsultIcon from '@/assets/bulb.svg';
 import NotificationIcon from '@/assets/notification.svg';
 import ManagementIcon from '@/assets/gestiones.svg';
+import { CONSULTORIA_ENABLED } from '@/constants/features';
 
-export const MENU_ITEMS = [
+const ALL_MENU_ITEMS = [
   {
     id: 'inicio',
     icon: HomeIcon,
@@ -38,6 +39,11 @@ export const MENU_ITEMS = [
     label: 'Notificaciones'
   }
 ];
+
+// Ítems ocultos por interruptor (ver constants/features.js)
+export const MENU_ITEMS = ALL_MENU_ITEMS.filter(
+  (item) => item.id !== 'consultoria' || CONSULTORIA_ENABLED
+);
 
 export const MENU_ITEMS_ADMIN = [
   {
