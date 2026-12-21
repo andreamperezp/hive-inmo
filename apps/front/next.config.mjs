@@ -36,6 +36,8 @@ const nextConfig = {
       // Entorno de prueba: archivos en Cloudflare R2 e imágenes demo de Unsplash
       { protocol: 'https', hostname: '**.r2.dev', pathname: '/**' },
       { protocol: 'https', hostname: 'images.unsplash.com', pathname: '/**' },
+      // Backend local con STORAGE_DRIVER=local
+      { protocol: 'http', hostname: 'localhost', port: '3001', pathname: '/api/v1/uploads/**' },
     ],
   },
   webpack(config) {

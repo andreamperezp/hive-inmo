@@ -45,3 +45,5 @@ Thumbs.db
 # /package-lock.json (se versiona para instalaciones reproducibles)
 /yarn.lock
 /pnpm-lock.yaml
+# Archivos subidos en modo STORAGE_DRIVER=local
+/uploads/

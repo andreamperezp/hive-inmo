@@ -11,6 +11,7 @@ import databaseManager from "../database/manager.js";
 import corsOptions from './config/cors.js';
 import { globalErrorHandler } from './utils/errorHandler.js';
 import { startCronJobs } from './jobs/subscriptionCron.js';
+import { LOCAL_UPLOADS_DIR } from './middlewares/uploadToS3.js';
 
 const app = express();
 const port = process.env.PORT || 3001;
@@ -25,6 +26,10 @@ const httpServer = createServer(app);
 
 // API routes with dynamic version
 const apiVersion = process.env.VERSION || '1';
+if (process.env.STORAGE_DRIVER === 'local') {
+    // Archivos subidos en modo local (ver middlewares/uploadToS3.js)
+    app.use(`/api/v${apiVersion}/uploads`, express.static(LOCAL_UPLOADS_DIR, { fallthrough: false }));
+}
 app.use(`/api/v${apiVersion}`, routes);
 
 // Global error handler (must be last)

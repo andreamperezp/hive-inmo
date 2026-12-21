@@ -1,4 +1,11 @@
 import { S3Client, PutObjectCommand } from '@aws-sdk/client-s3';
+import { mkdir, writeFile } from 'fs/promises';
+import path from 'path';
+
+// Modo local (STORAGE_DRIVER=local): los archivos se guardan en services/api/uploads
+// y el backend los sirve en /api/v{VERSION}/uploads. Pensado para probar sin S3.
+export const LOCAL_UPLOADS_DIR = path.resolve(process.cwd(), 'uploads');
+const isLocalStorage = () => process.env.STORAGE_DRIVER === 'local';
 
 // Initialize S3 client only if credentials are available
 let s3Client = null;
@@ -99,6 +106,21 @@ const validateFileType = async (fileBuffer, subFolderName) => {
 const uploadToS3 = async (subFolderName, base64File, name) => {
   try {
     const region = process.env.AWS_REGION || 'sa-east-1';
+
+    if (isLocalStorage()) {
+      if (!subFolderName || !base64File || !name) {
+        throw new Error('subFolderName, base64File, and name are required parameters');
+      }
+      const fileBuffer = Buffer.from(base64File.replace(/^data:.+;base64,/, ''), 'base64');
+      const { extension } = await validateFileType(fileBuffer, subFolderName);
+      const safeName = String(name).replace(/[^a-zA-Z0-9_-]/g, '_');
+      const fileName = `${safeName}-${Date.now()}.${extension}`;
+      const folder = path.join(LOCAL_UPLOADS_DIR, subFolderName);
+      await mkdir(folder, { recursive: true });
+      await writeFile(path.join(folder, fileName), fileBuffer);
+      const base = (process.env.BACKEND_URL || `http://localhost:${process.env.PORT || 3001}`).replace(/\/$/, '');
+      return `${base}/api/v${process.env.VERSION || '1'}/uploads/${subFolderName}/${fileName}`;
+    }
 
     // Check if AWS is configured or if we're in test environment
     if (!s3Client || !process.env.AWS_BUCKET_NAME || process.env.NODE_ENV === 'test') {
