@@ -1,9 +1,16 @@
 "use client";
 
-import { useEffect, useState, useRef, createRef } from "react";
+import { useEffect, useState, useRef, createRef, useMemo } from "react";
 import Link from "next/link";
 
 import AvatarChat from "@/components/ui/AvatarChat";
+import ChatRoomsToolbar from "@/components/ui/ChatRoomsToolbar";
+import {
+  ROLE_LABELS,
+  isSupportChat,
+  sortRoomsWithSupportFirst,
+  filterRooms,
+} from "@/utils/chatRooms";
 import MessageChatBubble from "@/components/ui/MessageChatBubble";
 import { getBase64 } from "@/utils";
 import formatCustomDate from "@/utils/formatCustomDate";
@@ -24,10 +31,8 @@ import ArrowButtonIcon from "@/assets/arrow-bottom-icon.svg";
 import RemoveMinusIcon from "@/assets/remove-minus-icon.svg";
 import CloseChatIcon from "@/assets/close-chat-icon.svg";
 import AttachFileIcon from "@/assets/attach-file-icon.svg";
-import MessageSimpleIcon from "@/assets/message-simple.svg";
 import { useOpenChats } from "@/contexts/OpenChatsContext";
 import { useRouter } from "next/navigation";
-import { Button } from "@/components/ui";
 import { useProfile } from "@/contexts/ProfileContext";
 
 const FloatChatContent = () => {
@@ -55,7 +60,10 @@ const FloatChatContent = () => {
   const [wasFirstLoading, setWasFirstLoading] = useState(false);
   const [chatRooms, setChatRooms] = useState([]);
   const [chatTotalRooms, setChatTotalRooms] = useState(0);
-  const [roleGroupsOption, setRoleGroupsOption] = useState("super_admin");
+  // Lista única: se piden todas las conversaciones, sin separar por tipo de cuenta.
+  const roleGroupsOption = "";
+  const [roomsQuery, setRoomsQuery] = useState("");
+  const [onlyUnreadRooms, setOnlyUnreadRooms] = useState(false);
   const [currentPageRooms, setCurrentPageRooms] = useState(1);
   const pageSizeRooms = 15;
   const roomListRef = useRef();
@@ -127,13 +135,6 @@ const FloatChatContent = () => {
     }
   };
 
-  // Obtener chat rooms dependiendo el rol seleccionado
-  useEffect(() => {
-    if (wasFirstLoading) {
-      resetChatRoomsPagination();
-    }
-  }, [roleGroupsOption]);
-
   // Scroll infinity del paginado de los chat rooms
   useEffect(() => {
     const container = roomListRef.current;
@@ -181,10 +182,6 @@ const FloatChatContent = () => {
         setChatRooms((prev) => {
           if (!res.chat) return prev;
 
-          if (res.chat.withUser?.role !== roleGroupsOption) {
-            return prev;
-          }
-
           const filtered = prev.filter((room) => room.id !== res.chat.id);
 
           return [res.chat, ...filtered];
@@ -207,16 +204,9 @@ const FloatChatContent = () => {
       socket.off("onlineUsersList", handleOnlineUsersList);
       socket.off("updateUserRooms", handleUpdateRooms);
     };
-  }, [socket, user, currentPageRooms, roleGroupsOption]);
+  }, [socket, user, currentPageRooms]);
 
-  const handleChangeRoleGroupOption = (role) => {
-    setRoleGroupsOption(role);
-    // Si es free plan y cambia a soporte, limpiar el estado completamente
-    if (isFreePlan && role === "super_admin") {
-      setChatRooms([]);
-      setCurrentPageRooms(1);
-    }
-  };
+
 
   const handleSelectChat = (chat) => {
     if (chatsSelected.length === 3) {
@@ -571,6 +561,15 @@ const FloatChatContent = () => {
     }
   };
 
+  const visibleRooms = useMemo(
+    () =>
+      filterRooms(sortRoomsWithSupportFirst(chatRooms), {
+        query: roomsQuery,
+        onlyUnread: onlyUnreadRooms,
+      }),
+    [chatRooms, roomsQuery, onlyUnreadRooms]
+  );
+
   return (
     <article className="float-chat">
       {/* CHATS TAB */}
@@ -591,6 +590,7 @@ const FloatChatContent = () => {
                   <AvatarChat
                     imgUrl={chat.withUser?.avatarUrl}
                     isConnected={onlineUsersId.includes(chat.withUser.id)}
+                    name={chat.withUser?.name}
                   />
                   <h4>{chat.withUser.name}</h4>
                 </Link>
@@ -717,7 +717,7 @@ const FloatChatContent = () => {
                   <textarea
                     name="message"
                     id="message"
-                    placeholder="Escribí algo aquí..."
+                    placeholder="Escribí un mensaje"
                     required={!filesByChat[chat.id]}
                     onKeyDown={(e) => {
                       if (
@@ -809,85 +809,65 @@ const FloatChatContent = () => {
         >
           <div className="title-unread-indicator">
             <h4>Mensajes</h4>
-            {totalUnreadMessages > 0 && <span className="unread-indicator" />}
+            {totalUnreadMessages > 0 && (
+              <span className="unread-count">{totalUnreadMessages}</span>
+            )}
           </div>
           <ArrowButtonIcon />
         </button>
 
         <div className="float-chat-rooms-body">
-          <div className="role-groups-tab-buttons">
-            <button
-              type="button"
-              className={`role-group-tab-button ${
-                roleGroupsOption === "super_admin" ? "role-group-active" : ""
-              }`}
-              onClick={() => handleChangeRoleGroupOption("super_admin")}
-            >
-              Soporte
-            </button>
-            <hr className="tab-buttons-vertical-divider" />
-            <button
-              type="button"
-              className={`role-group-tab-button ${
-                roleGroupsOption === "parque_industrial"
-                  ? "role-group-active"
-                  : ""
-              }`}
-              onClick={() => handleChangeRoleGroupOption("parque_industrial")}
-            >
-              Parques
-            </button>
-            <hr className="tab-buttons-vertical-divider" />
-            <button
-              type="button"
-              className={`role-group-tab-button ${
-                roleGroupsOption === "empresa" ? "role-group-active" : ""
-              }`}
-              onClick={() => handleChangeRoleGroupOption("empresa")}
-            >
-              Empresas
-            </button>
-            <hr className="tab-buttons-vertical-divider" />
-            <button
-              type="button"
-              className={`role-group-tab-button ${
-                roleGroupsOption === "persona" ? "role-group-active" : ""
-              }`}
-              onClick={() => handleChangeRoleGroupOption("persona")}
-            >
-              Personas
-            </button>
-          </div>
+          <ChatRoomsToolbar
+            query={roomsQuery}
+            onQueryChange={setRoomsQuery}
+            onlyUnread={onlyUnreadRooms}
+            onOnlyUnreadChange={setOnlyUnreadRooms}
+          />
 
-          {isFreePlan && roleGroupsOption !== "super_admin" ? (
-            <div className="blocked-rooms-section">
-              <MessageSimpleIcon />
-              <p>
-                Para comunicarte con otras personas, necesitás cambiar de plan
-              </p>
-              <Button variant="primary" onClick={() => router.push("/planes")}>
-                Suscribirme
-              </Button>
-            </div>
-          ) : (
-            <div ref={roomListRef} className="apia-chat-rooms-list">
-              {chatRooms?.map((chat) => {
+          <div ref={roomListRef} className="apia-chat-rooms-list">
+              {visibleRooms.length === 0 && wasFirstLoading && (
+                <p className="chat-rooms-empty">
+                  {roomsQuery || onlyUnreadRooms
+                    ? "No hay conversaciones que coincidan."
+                    : "Todavía no tenés conversaciones."}
+                </p>
+              )}
+              {visibleRooms.map((chat) => {
+                const isSupport = isSupportChat(chat);
+                const roleLabel = ROLE_LABELS[chat.withUser?.role];
+                const hasUnread =
+                  chat.unreadMessages > 0 && !isChatOpen(String(chat.id));
                 return (
                   <button
                     type="button"
                     key={chat.id}
                     className={`chat-room-button ${
                       chatsSelected.includes(chat) ? "chat-room-open" : ""
-                    }`}
+                    } ${hasUnread ? "chat-room-unread" : ""}`}
                     onClick={() => handleSelectChat(chat)}
                   >
                     <div className="room-avatar-username">
                       <AvatarChat
                         imgUrl={chat.withUser?.avatarUrl}
                         isConnected={onlineUsersId.includes(chat.withUser.id)}
+                        name={chat.withUser?.name}
+                        highlight={isSupport}
                       />
                       <div className="username-last-message">
-                        <h4>{chat.withUser.name}</h4>
+                        <h4>
+                          <span className="room-username">
+                            {chat.withUser.name}
+                          </span>
+                          {isSupport ? (
+                            <span className="room-role-tag room-role-support">
+                              Soporte
+                            </span>
+                          ) : (
+                            roleLabel && (
+                              <span className="room-role-tag">{roleLabel}</span>
+                            )
+                          )}
+                        </h4>
                         {(() => {
                           const raw = chat.messages[0]?.message;
                           const isString = typeof raw === "string";
@@ -920,8 +900,7 @@ const FloatChatContent = () => {
                           ? formatCustomDate(chat.messages[0]?.created_at)
                           : null}
                       </p>
-                      {chat.unreadMessages > 0 &&
-                        !isChatOpen(String(chat.id)) && (
+                      {hasUnread && (
                           <span className="room-total-unread-message">
                             {chat.unreadMessages}
                           </span>
@@ -930,7 +909,13 @@ const FloatChatContent = () => {
                   </button>
                 );
               })}
-            </div>
+          </div>
+
+          {isFreePlan && (
+            <p className="chat-rooms-free-note">
+              Con el plan gratuito podés escribirle a Soporte.{" "}
+              <Link href="/planes">Ver planes</Link>
+            </p>
           )}
         </div>
       </div>

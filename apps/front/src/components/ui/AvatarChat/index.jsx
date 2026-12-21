@@ -1,29 +1,33 @@
+"use client";
+
+import { useState } from "react";
 import Image from "next/image";
+import { getInitials } from "@/utils/chatRooms";
 import "./AvatarChat.scss";
 
 /**
- * Renders a chat avatar with an optional connection status indicator.
+ * Avatar del chat con indicador de conexión.
+ * Sin imagen (o si falla), muestra las iniciales del nombre.
  *
- * @component
- * @param {Object} props - The component props.
- * @param {string} [props.imgUrl=""] - The URL of the avatar image. If not provided, a default avatar is shown.
- * @param {boolean} [props.isConnected=false] - Indicates whether the user is connected. 
- *                                              A green indicator is shown if connected, 
- *                                              otherwise a red one.
- *
- * @example
- * // Example usage:
- * <AvatarChat imgUrl="/user.png" isConnected={true} />
- *
- * @returns {JSX.Element} The rendered avatar chat component.
+ * @param {string} [imgUrl] - URL de la foto.
+ * @param {boolean} [isConnected] - Muestra el punto verde si está en línea.
+ * @param {string} [name] - Nombre, para las iniciales.
+ * @param {boolean} [highlight] - Fondo ámbar (Soporte).
  */
-const AvatarChat = ({ imgUrl = "", isConnected = false }) => {
+const AvatarChat = ({ imgUrl = "", isConnected = false, name = "", highlight = false }) => {
+    const [failed, setFailed] = useState(false);
+    const showImage = imgUrl && !failed;
+
     return (
-        <article className="avatar-chat">
+        <article className={`avatar-chat ${highlight ? "avatar-chat-highlight" : ""}`}>
             {
-                !imgUrl ? <div className="default-avatar-chat" /> : <Image src={imgUrl} alt="Avatar chat" className="image-avatar-chat" width={36} height={36} loading="lazy" decoding="async" />
+                showImage ? (
+                    <Image src={imgUrl} alt={name || "Avatar"} className="image-avatar-chat" width={36} height={36} loading="lazy" decoding="async" onError={() => setFailed(true)} />
+                ) : (
+                    <div className="default-avatar-chat" aria-hidden="true">{getInitials(name)}</div>
+                )
             }
-            <span className={`connection-status-chat ${isConnected ? "status-conected" : "status-desconected"}`} />
+            {isConnected && <span className="connection-status-chat status-conected" />}
         </article>
     );
 }

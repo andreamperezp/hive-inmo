@@ -729,3 +729,327 @@
     }
   }
 }
+
+// ══ Rediseño hive: lista única + ventana de conversación ═════════
+.float-chat {
+  .float-chat-rooms {
+    width: 340px;
+    max-width: 340px;
+    background-color: #fff;
+    border: 1px solid $hive-crema-300;
+    border-bottom: none;
+    border-radius: $radius-card $radius-card 0 0;
+    box-shadow: 0 8px 30px rgba($hive-carbon, 0.12);
+    overflow: hidden;
+
+    .float-chat-rooms-header-btn {
+      background-color: $hive-carbon;
+      border-bottom: none;
+      padding: 14px 16px;
+      cursor: pointer;
+
+      .title-unread-indicator {
+        gap: 8px;
+
+        h4 {
+          font-family: $font-titulos;
+          font-size: 16px;
+          font-weight: 700;
+          color: $hive-crema;
+        }
+
+        .unread-count {
+          min-width: 20px;
+          height: 20px;
+          padding: 0 6px;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          border-radius: 10px;
+          background-color: $hive-ambar;
+          color: $hive-carbon;
+          font-family: $font-texto;
+          font-size: 12px;
+          font-weight: 700;
+        }
+      }
+
+      svg path {
+        stroke: $hive-crema;
+      }
+    }
+
+    .float-chat-rooms-body {
+      display: flex;
+      flex-direction: column;
+
+      .apia-chat-rooms-list {
+        flex: 1;
+        padding: 0;
+        gap: 0;
+
+        .chat-room-button {
+          width: 100%;
+          align-items: center;
+          gap: 12px;
+          padding: 10px 14px;
+          border: none;
+          border-bottom: 1px solid $hive-crema-200;
+          border-radius: 0;
+          background-color: #fff;
+          transition: background-color 0.2s $ease-hive;
+
+          &:hover {
+            background-color: $hive-crema;
+          }
+
+          &.chat-room-open {
+            background-color: $hive-crema-200;
+          }
+
+          &.chat-room-unread {
+            background-color: rgba($hive-ambar-100, 0.55);
+
+            .username-last-message p {
+              color: $hive-carbon;
+              font-weight: 600;
+            }
+          }
+
+          .room-avatar-username {
+            gap: 12px;
+            min-width: 0;
+
+            .avatar-chat {
+              .default-avatar-chat,
+              .image-avatar-chat {
+                width: 40px;
+                height: 40px;
+                min-width: 40px;
+                min-height: 40px;
+              }
+            }
+
+            .username-last-message {
+              min-width: 0;
+              text-align: left;
+
+              h4 {
+                display: flex;
+                align-items: baseline;
+                gap: 6px;
+                min-width: 0;
+
+                .room-username {
+                  font-family: $font-titulos;
+                  font-size: 14px;
+                  font-weight: 700;
+                  color: $hive-carbon;
+                  white-space: nowrap;
+                  overflow: hidden;
+                  text-overflow: ellipsis;
+                }
+              }
+
+              p {
+                font-family: $font-texto;
+                font-size: 13px;
+                color: $hive-acero;
+                max-width: 190px;
+              }
+            }
+          }
+
+          .room-last-time-unread-message {
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 4px;
+            margin-left: auto;
+
+            p {
+              font-family: $font-texto;
+              font-size: 12px;
+              color: $hive-acero;
+              white-space: nowrap;
+            }
+
+            .room-total-unread-message {
+              min-width: 20px;
+              width: auto;
+              height: 20px;
+              padding: 0 6px;
+              border-radius: 10px;
+              background-color: $hive-ambar;
+              color: $hive-carbon;
+              font-size: 11px;
+              margin-left: 0;
+            }
+          }
+        }
+      }
+    }
+
+    &.chat-rooms-opened .float-chat-rooms-body {
+      height: 460px;
+    }
+  }
+
+  // Ventana de una conversación
+  .float-chat-message-tab {
+    background-color: #fff;
+    border: 1px solid $hive-crema-300;
+    border-bottom: none;
+    border-radius: $radius-card $radius-card 0 0;
+    box-shadow: 0 8px 30px rgba($hive-carbon, 0.12);
+    overflow: hidden;
+
+    .chat-message-tab-header {
+      background-color: $hive-carbon;
+      border-bottom: none;
+      padding: 10px 14px;
+
+      .tab-header-user-info {
+        gap: 10px !important;
+
+        .avatar-chat .default-avatar-chat {
+          background-color: $hive-crema;
+          color: $hive-carbon;
+        }
+
+        .avatar-chat .connection-status-chat {
+          border-color: $hive-carbon;
+        }
+
+        h4 {
+          font-family: $font-titulos !important;
+          font-size: 15px !important;
+          font-weight: 700 !important;
+          color: $hive-crema !important;
+        }
+      }
+
+      .chat-tab-button {
+        .tab-name-indicador h4 {
+          font-family: $font-titulos;
+          font-weight: 700;
+          color: $hive-crema;
+        }
+      }
+
+      button svg path {
+        fill: $hive-crema;
+        stroke: $hive-crema;
+      }
+    }
+
+    &.chat-tab-opened .chat-message-tab-body,
+    .chat-message-tab-body {
+      background-color: $hive-crema;
+      padding: 0;
+
+      .messages-chat {
+        padding: 14px 14px 8px;
+      }
+
+      .chat-tab-message-send-form {
+        margin-top: 0;
+        padding: 10px 12px;
+        background-color: #fff;
+        border-top: 1px solid $hive-crema-300;
+
+        .message-send-input-submit {
+          align-items: center;
+
+          .input-attach-file textarea {
+            height: 42px;
+            padding: 11px 42px 11px 14px;
+            border-radius: 10px;
+            background-color: $hive-crema-200;
+            font-family: $font-texto;
+            font-size: 14px;
+            color: $hive-carbon;
+
+            &::placeholder {
+              color: $hive-acero;
+            }
+
+            &:focus {
+              background-color: $hive-crema-200;
+              box-shadow: 0 0 0 2px $hive-ambar;
+            }
+          }
+
+          .input-attach-file .attach-file-btn {
+            top: 11px;
+            right: 12px;
+
+            svg path {
+              fill: $hive-acero;
+            }
+          }
+
+          .message-send-input-submit-btn {
+            min-width: 0;
+            padding: 11px 16px;
+            border-radius: 10px;
+            background-color: $hive-ambar;
+            color: $hive-carbon;
+            font-family: $font-titulos;
+            font-size: 14px;
+            font-weight: 700;
+
+            &:hover:not(:disabled) {
+              background-color: $hive-oro;
+            }
+
+            &:disabled {
+              background-color: $hive-crema-300;
+              color: $hive-acero;
+            }
+
+            .loader {
+              background: $hive-carbon;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+// Ajustes finos del rediseño
+.float-chat {
+  .room-role-tag {
+    flex: none;
+    font-family: $font-texto;
+    font-size: 11px;
+    font-weight: 600;
+    color: $hive-acero;
+
+    &.room-role-support {
+      background-color: $hive-ambar-100;
+      color: #8a560b;
+      padding: 1px 6px;
+      border-radius: 6px;
+    }
+  }
+
+  .float-chat-message-tab.chat-tab-opened .chat-message-tab-body {
+    padding: 0;
+
+    .messages-chat {
+      flex: 1;
+      height: auto;
+      min-height: 0;
+    }
+  }
+
+  .float-chat-message-tab
+    .chat-message-tab-body
+    .chat-tab-message-send-form
+    .message-send-input-submit
+    .message-send-input-submit-btn {
+    white-space: nowrap;
+    flex: none;
+  }
+}

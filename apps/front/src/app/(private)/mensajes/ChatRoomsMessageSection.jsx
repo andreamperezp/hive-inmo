@@ -11,6 +11,13 @@ import Link from "next/link";
 import { useSearchParams, usePathname, useRouter } from "next/navigation";
 
 import AvatarChat from "@/components/ui/AvatarChat";
+import ChatRoomsToolbar from "@/components/ui/ChatRoomsToolbar";
+import {
+  ROLE_LABELS,
+  isSupportChat,
+  sortRoomsWithSupportFirst,
+  filterRooms,
+} from "@/utils/chatRooms";
 import MessageChatBubble from "@/components/ui/MessageChatBubble";
 import FileIcons from "@/components/ui/FileIcons";
 import { BlockedSection, Button } from "@/components/ui";
@@ -52,21 +59,34 @@ const ChatRoomItem = React.memo(
     formatCustomDate,
   }) => {
     const isSelected = chatSelected?.id === chat.id;
+    const isSupport = isSupportChat(chat);
+    const roleLabel = ROLE_LABELS[chat.withUser?.role];
 
     return (
       <button
         type="button"
         key={chat.id}
-        className={`chat-room-button ${isSelected ? "chat-room-open" : ""}`}
+        className={`chat-room-button ${isSelected ? "chat-room-open" : ""} ${
+          chat.unreadMessages > 0 ? "chat-room-unread" : ""
+        }`}
         onClick={() => handleSelectChat(chat)}
       >
         <div className="room-avatar-username">
           <AvatarChat
             imgUrl={chat.withUser?.avatarUrl}
             isConnected={onlineUsersId.includes(chat.withUser.id) ?? false}
+            name={chat.withUser?.name}
+            highlight={isSupport}
           />
           <div className="username-last-message">
-            <h4>{chat.withUser.name}</h4>
+            <h4>
+              <span className="room-username">{chat.withUser.name}</span>
+              {isSupport ? (
+                <span className="room-role-tag room-role-support">Soporte</span>
+              ) : (
+                roleLabel && <span className="room-role-tag">{roleLabel}</span>
+              )}
+            </h4>
             {(() => {
               const raw = chat.messages[0]?.message;
               const isString = typeof raw === "string";
@@ -147,7 +167,7 @@ const ChatMessagesSection = React.memo(
       >
         {chatSelected ? (
           <>
-            {isFreePlan && roleGroupsOption !== "super_admin" ? (
+            {isFreePlan && !isSupportChat(chatSelected) ? (
               <>
                 <div
                   style={{
@@ -171,6 +191,7 @@ const ChatMessagesSection = React.memo(
                         >
                           <AvatarChat
                             imgUrl={chatSelected.withUser?.avatarUrl}
+                            name={chatSelected.withUser?.name}
                             isConnected={
                               onlineUsersId.includes(
                                 chatSelected?.withUser?.id || 1
@@ -273,7 +294,7 @@ const ChatMessagesSection = React.memo(
                           ref={messageTextareaRef}
                           name="message"
                           id="message"
-                          placeholder="Escribí algo aquí..."
+                          placeholder="Escribí un mensaje"
                           required={!file}
                           onKeyDown={(e) => {
                             if (
@@ -405,6 +426,7 @@ const ChatMessagesSection = React.memo(
                       >
                         <AvatarChat
                           imgUrl={chatSelected.withUser?.avatarUrl}
+                          name={chatSelected.withUser?.name}
                           isConnected={
                             onlineUsersId.includes(
                               chatSelected?.withUser?.id || 1
@@ -499,7 +521,7 @@ const ChatMessagesSection = React.memo(
                         ref={messageTextareaRef}
                         name="message"
                         id="message"
-                        placeholder="Escribí algo aquí..."
+                        placeholder="Escribí un mensaje"
                         required={!file}
                         onKeyDown={(e) => {
                           if (
@@ -623,7 +645,12 @@ const ChatRoomsMessageSection = () => {
   const [wasFirstLoading, setWasFirstLoading] = useState(false);
   const [chatRooms, setChatRooms] = useState({}); // Cambiar a objeto por rol
   const [chatTotalRooms, setChatTotalRooms] = useState({}); // Cambiar a objeto por rol
-  const [roleGroupsOption, setRoleGroupsOption] = useState("super_admin");
+  // Lista única: se piden todas las conversaciones, sin separar por tipo de cuenta.
+  // "" = sin filtro de rol. Se mantiene la forma de los datos por clave.
+  const roleGroupsOption = "";
+  const setRoleGroupsOption = () => {};
+  const [roomsQuery, setRoomsQuery] = useState("");
+  const [onlyUnreadRooms, setOnlyUnreadRooms] = useState(false);
   const [currentPageRooms, setCurrentPageRooms] = useState(1);
   const [shouldLoadLatestChat, setShouldLoadLatestChat] = useState(true);
   const pageSizeRooms = 15;
@@ -663,7 +690,7 @@ const ChatRoomsMessageSection = () => {
 
   const [openChatFiles, setOpenChatFiles] = useState(false);
 
-  const roleGroups = ["super_admin", "parque_industrial", "empresa", "persona"];
+  const roleGroups = [roleGroupsOption];
   const [searchingForUser, setSearchingForUser] = useState(false);
 
   // Track component mount state to prevent navigation after unmount
@@ -905,10 +932,6 @@ const ChatRoomsMessageSection = () => {
         setChatRooms((prev) => {
           if (!res.chat) return prev;
 
-          if (res.chat.withUser?.role !== roleGroupsOption) {
-            return prev;
-          }
-
           const currentRooms = prev[roleGroupsOption] || [];
           const filtered = currentRooms.filter(
             (room) => room.id !== res.chat.id
@@ -966,7 +989,7 @@ const ChatRoomsMessageSection = () => {
   const handleSelectChat = useCallback(
     (chat) => {
       // Si el usuario es free y no es el chat de admin, no permitir abrir
-      if (isFreePlan && roleGroupsOption !== "super_admin") {
+      if (isFreePlan && !isSupportChat(chat)) {
         return;
       }
 
@@ -1365,7 +1388,19 @@ const ChatRoomsMessageSection = () => {
 
   // Memoizar la lista de chat rooms para evitar re-renders innecesarios
   const chatRoomsMemoized = useMemo(() => {
-    const currentRooms = chatRooms[roleGroupsOption] || [];
+    const currentRooms = filterRooms(
+      sortRoomsWithSupportFirst(chatRooms[roleGroupsOption] || []),
+      { query: roomsQuery, onlyUnread: onlyUnreadRooms }
+    );
+    if (currentRooms.length === 0 && wasFirstLoading) {
+      return (
+        <p className="chat-rooms-empty">
+          {roomsQuery || onlyUnreadRooms
+            ? "No hay conversaciones que coincidan."
+            : "Todavía no tenés conversaciones."}
+        </p>
+      );
+    }
     return currentRooms.map((chat) => (
       <ChatRoomItem
         key={chat.id}
@@ -1379,6 +1414,9 @@ const ChatRoomsMessageSection = () => {
   }, [
     chatRooms,
     roleGroupsOption,
+    roomsQuery,
+    onlyUnreadRooms,
+    wasFirstLoading,
     chatSelected,
     onlineUsersId,
     handleSelectChat,
@@ -1398,80 +1436,22 @@ const ChatRoomsMessageSection = () => {
       <div className="apia-chat-rooms-messages-files-holder">
         {/* CHAT ROOMS */}
         <article className="apia-chat-rooms">
-          <div className="role-groups-tab-buttons">
-            <button
-              type="button"
-              className={`role-group-tab-button ${
-                roleGroupsOption === "super_admin" ? "role-group-active" : ""
-              }`}
-              onClick={() => handleChangeRoleGroupOption("super_admin")}
-            >
-              Soporte
-            </button>
-            <hr className="tab-buttons-vertical-divider" />
-            <button
-              type="button"
-              className={`role-group-tab-button ${
-                roleGroupsOption === "parque_industrial"
-                  ? "role-group-active"
-                  : ""
-              }`}
-              onClick={() => handleChangeRoleGroupOption("parque_industrial")}
-            >
-              Parques
-            </button>
-            <hr className="tab-buttons-vertical-divider" />
-            <button
-              type="button"
-              className={`role-group-tab-button ${
-                roleGroupsOption === "empresa" ? "role-group-active" : ""
-              }`}
-              onClick={() => handleChangeRoleGroupOption("empresa")}
-            >
-              Empresas
-            </button>
-            <hr className="tab-buttons-vertical-divider" />
-            <button
-              type="button"
-              className={`role-group-tab-button ${
-                roleGroupsOption === "persona" ? "role-group-active" : ""
-              }`}
-              onClick={() => handleChangeRoleGroupOption("persona")}
-            >
-              Personas
-            </button>
+          <ChatRoomsToolbar
+            query={roomsQuery}
+            onQueryChange={setRoomsQuery}
+            onlyUnread={onlyUnreadRooms}
+            onOnlyUnreadChange={setOnlyUnreadRooms}
+          />
+
+          <div ref={roomListRef} className="apia-chat-rooms-list">
+            {chatRoomsMemoized}
           </div>
 
-          {isFreePlan && roleGroupsOption !== "super_admin" ? (
-            <div className="apia-chat-rooms-list">
-              <div
-                style={{
-                  display: "flex",
-                  flexDirection: "column",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  gap: "16px",
-                  padding: "32px 16px",
-                  textAlign: "center",
-                  height: "100%",
-                }}
-              >
-                <MessageSimpleIcon className="blocked-rooms-section-icon" />
-                <p style={{ margin: 0, fontSize: "14px", lineHeight: "1.5" }}>
-                  Para comunicarte con otras personas, necesitás cambiar de plan
-                </p>
-                <Button
-                  variant="primary"
-                  onClick={() => router.push("/planes")}
-                >
-                  Suscribirme
-                </Button>
-              </div>
-            </div>
-          ) : (
-            <div ref={roomListRef} className="apia-chat-rooms-list">
-              {chatRoomsMemoized}
-            </div>
+          {isFreePlan && (
+            <p className="chat-rooms-free-note">
+              Con el plan gratuito podés escribirle a Soporte.{" "}
+              <Link href="/planes">Ver planes</Link>
+            </p>
           )}
         </article>
 

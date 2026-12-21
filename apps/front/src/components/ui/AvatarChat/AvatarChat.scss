@@ -9,8 +9,20 @@
     height: 36px;
     min-width: 36px;
     min-height: 36px;
-    background-color: $blue-800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: $hive-carbon;
+    color: $hive-crema;
+    font-family: $font-titulos;
+    font-size: 13px;
+    font-weight: 700;
     border-radius: 100%;
+  }
+
+  &.avatar-chat-highlight .default-avatar-chat {
+    background-color: $hive-ambar;
+    color: $hive-carbon;
   }
 
   .image-avatar-chat {
@@ -28,11 +40,11 @@
     position: absolute;
     right: 1px;
     bottom: 1px;
-    width: 8px;
-    height: 8px;
-    min-width: 8px;
-    min-height: 8px;
-    border: 1px solid $white-50;
+    width: 10px;
+    height: 10px;
+    min-width: 10px;
+    min-height: 10px;
+    border: 2px solid #fff;
     border-radius: 100%;
 
     &.status-conected {

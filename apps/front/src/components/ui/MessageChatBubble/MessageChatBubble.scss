@@ -218,3 +218,73 @@
     display: flex;
     gap: 10px;
 }
+// ── Identidad hive ────────────────────────────────────────────
+// Lo del otro: blanco con borde crema, a la izquierda.
+// Lo propio: carbón con texto crema, a la derecha.
+.message-chat-bubble {
+    .message-chat-bubble-body {
+        background-color: #fff;
+        border: 1px solid $hive-crema-300;
+        border-radius: 14px 14px 14px 4px;
+        padding: 8px 12px 6px;
+
+        .message-chat-content {
+            font-family: $font-texto;
+            font-size: 14px;
+            line-height: 1.4;
+            color: $hive-carbon;
+        }
+
+        .message-chat-read-indicator-time {
+            margin-top: 2px;
+            gap: 6px;
+
+            h6 {
+                font-family: $font-texto;
+                font-size: 11px;
+                color: $hive-acero;
+            }
+        }
+    }
+
+    &.this-message-is-mine {
+        .message-chat-bubble-body {
+            background-color: $hive-carbon;
+            border-color: $hive-carbon;
+            border-radius: 14px 14px 4px 14px;
+
+            .message-chat-content,
+            .message-chat-content a {
+                color: $hive-crema;
+            }
+
+            .message-chat-read-indicator-time {
+                h6 {
+                    color: rgba($hive-crema, 0.65);
+                }
+
+                .message-chat-read-indicator svg path {
+                    fill: $hive-ambar;
+                }
+            }
+        }
+    }
+}
+
+.message-chat-bubble .message-chat-bubble-reply-btn {
+    opacity: 0;
+    transition: opacity .2s ease-in-out;
+
+    svg rect {
+        fill: $hive-crema-200 !important;
+    }
+
+    svg path {
+        fill: $hive-carbon !important;
+    }
+}
+
+.message-chat-bubble:hover .message-chat-bubble-reply-btn,
+.message-chat-bubble .message-chat-bubble-reply-btn:focus-visible {
+    opacity: 1;
+}

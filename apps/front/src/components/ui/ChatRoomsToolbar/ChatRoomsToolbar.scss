@@ -1,0 +1,92 @@
+@use "../../../styles/variables" as *;
+
+.chat-rooms-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 14px 10px;
+  border-bottom: 1px solid $hive-crema-200;
+
+  .chat-rooms-search {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background-color: $hive-crema-200;
+    border-radius: 10px;
+    padding: 0 12px;
+    color: $hive-acero;
+
+    input {
+      flex: 1;
+      min-width: 0;
+      border: none;
+      background: none;
+      outline: none;
+      padding: 9px 0;
+      font-family: $font-texto;
+      font-size: 14px;
+      color: $hive-carbon;
+
+      &::placeholder {
+        color: $hive-acero;
+      }
+    }
+
+    &:focus-within {
+      box-shadow: 0 0 0 2px $hive-ambar;
+    }
+  }
+
+  .chat-rooms-chips {
+    display: flex;
+    gap: 8px;
+  }
+
+  .chat-rooms-chip {
+    font-family: $font-texto;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 5px 12px;
+    border-radius: 20px;
+    border: 1px solid $hive-crema-300;
+    background-color: transparent;
+    color: $hive-carbon;
+    cursor: pointer;
+    transition: background-color 0.2s $ease-hive, color 0.2s $ease-hive;
+
+    &:hover {
+      background-color: $hive-crema-200;
+    }
+
+    &.is-active {
+      background-color: $hive-carbon;
+      border-color: $hive-carbon;
+      color: $hive-crema;
+    }
+  }
+}
+
+.chat-rooms-empty {
+  padding: 28px 16px;
+  text-align: center;
+  font-family: $font-texto;
+  font-size: 14px;
+  color: $hive-acero;
+}
+
+.chat-rooms-free-note {
+  margin: 10px 14px 14px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background-color: $hive-ambar-100;
+  font-family: $font-texto;
+  font-size: 13px;
+  line-height: 1.4;
+  color: $hive-carbon;
+
+  a {
+    color: $hive-carbon;
+    font-weight: 600;
+    text-decoration: underline;
+  }
+}

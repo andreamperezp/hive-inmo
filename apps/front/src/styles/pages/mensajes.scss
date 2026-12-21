@@ -973,3 +973,276 @@
 
   //↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑
 }
+// ══ Rediseño hive: lista única + conversación ═══════════════════
+.apia-chats-messages .apia-chat-rooms-messages-section,
+.apia-chat-rooms-messages-section {
+  background-color: transparent;
+  box-shadow: none;
+  padding: 32px 0;
+
+  .apia-chat-title-header {
+    h1 {
+      font-family: $font-titulos;
+      font-size: 28px;
+      font-weight: 800;
+      text-transform: none;
+      color: $hive-carbon;
+    }
+
+    .apia-chat-title-unread-messages {
+      width: auto;
+      min-width: 24px;
+      height: 24px;
+      padding: 0 7px;
+      border-radius: 12px;
+      background-color: $hive-ambar;
+      color: $hive-carbon;
+      font-family: $font-texto;
+      font-weight: 700;
+      font-size: 13px;
+      margin-top: 0;
+    }
+  }
+
+  .apia-chat-rooms-messages-files-holder {
+    .apia-chat-rooms {
+      max-width: 360px;
+      margin-top: 0;
+      background-color: #fff;
+      border: 1px solid $hive-crema-300;
+      border-radius: $radius-card;
+      overflow: hidden;
+
+      .apia-chat-rooms-list {
+        max-height: 560px;
+
+        .chat-room-button {
+          align-items: center;
+          padding: 10px 14px;
+          border-bottom: 1px solid $hive-crema-200;
+          transition: background-color 0.2s $ease-hive;
+
+          &:hover {
+            background-color: $hive-crema;
+          }
+
+          &.chat-room-open {
+            background-color: $hive-crema-200;
+          }
+
+          &.chat-room-unread {
+            background-color: rgba($hive-ambar-100, 0.55);
+
+            .username-last-message p {
+              color: $hive-carbon;
+              font-weight: 600;
+            }
+          }
+
+          .room-avatar-username {
+            align-items: center;
+            gap: 12px;
+            min-width: 0;
+
+            .avatar-chat {
+              .default-avatar-chat,
+              .image-avatar-chat {
+                width: 40px;
+                height: 40px;
+                min-width: 40px;
+                min-height: 40px;
+              }
+            }
+
+            .username-last-message {
+              min-width: 0;
+
+              h4 {
+                display: flex;
+                align-items: baseline;
+                gap: 6px;
+                min-width: 0;
+
+                .room-username {
+                  font-family: $font-titulos;
+                  font-size: 14px;
+                  font-weight: 700;
+                  color: $hive-carbon;
+                  white-space: nowrap;
+                  overflow: hidden;
+                  text-overflow: ellipsis;
+                }
+              }
+
+              p {
+                font-family: $font-texto;
+                font-size: 13px;
+                color: $hive-acero;
+              }
+            }
+          }
+
+          .room-last-time-unread-message {
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 4px;
+
+            p {
+              font-family: $font-texto;
+              font-size: 12px;
+              color: $hive-acero;
+              white-space: nowrap;
+            }
+
+            .room-total-unread-message {
+              width: auto;
+              min-width: 20px;
+              height: 20px;
+              padding: 0 6px;
+              border-radius: 10px;
+              background-color: $hive-ambar;
+              color: $hive-carbon;
+              font-size: 11px;
+              font-weight: 700;
+            }
+          }
+        }
+      }
+    }
+
+    .room-role-tag {
+      flex: none;
+      font-family: $font-texto;
+      font-size: 11px;
+      font-weight: 600;
+      color: $hive-acero;
+
+      &.room-role-support {
+        background-color: $hive-ambar-100;
+        color: #8a560b;
+        padding: 1px 6px;
+        border-radius: 6px;
+      }
+    }
+
+    .apia-chat-room-messages {
+      .no-chat-room-selected {
+        background-color: #fff;
+        border: 1px solid $hive-crema-300;
+        border-radius: $radius-card;
+
+        h2 {
+          font-family: $font-titulos;
+          color: $hive-acero;
+        }
+      }
+
+      .room-messages-bubble {
+        border: 1px solid $hive-crema-300;
+        border-radius: $radius-card $radius-card 0 0;
+        background-color: $hive-crema;
+
+        .messages-bubble-header {
+          background-color: $hive-carbon;
+          border-radius: 0;
+          padding: 12px 20px;
+
+          .bubble-header-user h3 {
+            font-family: $font-titulos;
+            font-size: 16px;
+            font-weight: 700;
+            color: $hive-crema;
+          }
+
+          .avatar-chat .default-avatar-chat {
+            background-color: $hive-crema;
+            color: $hive-carbon;
+          }
+
+          .avatar-chat .connection-status-chat {
+            border-color: $hive-carbon;
+          }
+
+          svg path {
+            fill: $hive-crema;
+          }
+        }
+
+        .messages-bubble-body {
+          padding: 18px 20px 24px;
+        }
+      }
+
+      .room-message-send-form {
+        margin-top: 0;
+        padding: 12px;
+        background-color: #fff;
+        border: 1px solid $hive-crema-300;
+        border-top: none;
+        border-radius: 0 0 $radius-card $radius-card;
+
+        .message-send-input-submit {
+          .input-attach-file {
+            border: none;
+            border-radius: 10px;
+            background-color: $hive-crema-200;
+
+            textarea {
+              background: transparent;
+              font-family: $font-texto;
+              font-size: 14px;
+              color: $hive-carbon;
+
+              &::placeholder {
+                color: $hive-acero;
+              }
+            }
+
+            &:focus-within {
+              box-shadow: 0 0 0 2px $hive-ambar;
+            }
+
+            .attach-file-btn {
+              background: transparent;
+
+              svg path {
+                fill: $hive-acero;
+              }
+            }
+          }
+
+          .message-send-input-submit-btn {
+            border-radius: 10px;
+            background-color: $hive-ambar;
+            color: $hive-carbon;
+            font-family: $font-titulos;
+            font-weight: 700;
+
+            &:hover:not(:disabled) {
+              background-color: $hive-oro;
+            }
+
+            &:disabled {
+              background-color: $hive-crema-300;
+              color: $hive-acero;
+            }
+          }
+        }
+      }
+    }
+
+    .apia-chat-room-files {
+      .chat-files-header h2 {
+        font-family: $font-titulos;
+        font-size: 18px;
+        font-weight: 700;
+        color: $hive-carbon;
+      }
+
+      .chat-files-list p {
+        font-family: $font-texto;
+        color: $hive-acero;
+      }
+    }
+  }
+}
