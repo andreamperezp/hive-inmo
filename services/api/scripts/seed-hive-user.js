@@ -3,16 +3,24 @@
 // Uso:
 //   npm run seed:hive-user   → prueba@hive.test   (plan gratuito, con límites)
 //   npm run seed:hive-full   → completo@hive.test (plan Partner, sin límites)
-// Contraseña por defecto de ambos: Hive2026! (solo entornos de prueba).
-// Se puede cambiar con HIVE_TEST_EMAIL y HIVE_TEST_PASSWORD.
+//   npm run seed:martina    → martina@hive.test  (plan Partner, sin límites)
+// Otro usuario completo:
+//   npm run seed:hive-full -- --email=nombre@hive.test --name=Nombre
+// Contraseña por defecto: Hive2026! (solo entornos de prueba).
+// También se puede cambiar con HIVE_TEST_EMAIL y HIVE_TEST_PASSWORD.
 import bcrypt from 'bcrypt';
 import { randomUUID } from 'crypto';
 import { sequelize } from '../src/database/connection.js';
 
+const arg = (name) => {
+  const hit = process.argv.find((a) => a.startsWith(`--${name}=`));
+  return hit ? hit.slice(name.length + 3).trim() : undefined;
+};
+
 const isFull = process.argv.includes('--full');
 const plan = isFull ? 'full' : 'free';
-const firstName = isFull ? 'Completo' : 'Prueba';
-const email = process.env.HIVE_TEST_EMAIL || (isFull ? 'completo@hive.test' : 'prueba@hive.test');
+const firstName = arg('name') || (isFull ? 'Completo' : 'Prueba');
+const email = (arg('email') || process.env.HIVE_TEST_EMAIL || (isFull ? 'completo@hive.test' : 'prueba@hive.test')).toLowerCase();
 const password = process.env.HIVE_TEST_PASSWORD || 'Hive2026!';
 
 const run = async () => {
