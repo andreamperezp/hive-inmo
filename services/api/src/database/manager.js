@@ -29,6 +29,8 @@ import PaymentModel from './models/payment.js';
 import PaymentProofModel from './models/paymentProof.js';
 import ProcessedWebhookModel from './models/processedWebhook.js';
 import AdPaymentModel from './models/adPayment.js';
+import AdModel from './models/ad.js';
+import AdDailyStatModel from './models/adDailyStat.js';
 
 class DatabaseManager {
     constructor() {
@@ -74,6 +76,8 @@ class DatabaseManager {
         this.models.PaymentProof = PaymentProofModel(this.sequelize);
         this.models.ProcessedWebhook = ProcessedWebhookModel(this.sequelize);
         this.models.AdPayment = AdPaymentModel(this.sequelize);
+        this.models.Ad = AdModel(this.sequelize);
+        this.models.AdDailyStat = AdDailyStatModel(this.sequelize);
     }
 
     setupAssociations() {
@@ -215,6 +219,10 @@ class DatabaseManager {
         PaymentProof.belongsTo(Payment, { foreignKey: 'paymentId', as: 'payment' });
         PaymentProof.belongsTo(User, { foreignKey: 'reviewedBy', as: 'reviewer' });
         Payment.hasMany(PaymentProof, { foreignKey: 'paymentId', as: 'proofs' });
+
+        // Anuncios (etapa 3)
+        this.models.Ad.hasMany(this.models.AdDailyStat, { foreignKey: 'adId', as: 'dailyStats', onDelete: 'CASCADE' });
+        this.models.AdDailyStat.belongsTo(this.models.Ad, { foreignKey: 'adId', as: 'ad' });
 
         // AdPayment associations
         AdPayment.belongsTo(User, { foreignKey: 'userId', as: 'user' });

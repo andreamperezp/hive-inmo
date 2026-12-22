@@ -52,6 +52,11 @@ const ALLOWED_FILE_TYPES = {
     extensions: ['jpg', 'jpeg', 'png', 'webp'],
     maxSize: 100 * 1024 * 1024 // 100MB
   },
+  ads: {
+    mimes: ['image/jpeg', 'image/jpg', 'image/png', 'image/webp'],
+    extensions: ['jpg', 'jpeg', 'png', 'webp'],
+    maxSize: 10 * 1024 * 1024 // 10MB
+  },
   moderacion: {
     mimes: ['image/jpeg', 'image/jpg', 'image/png', 'image/webp'],
     extensions: ['jpg', 'jpeg', 'png', 'webp'],

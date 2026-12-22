@@ -1,0 +1,54 @@
+.wrap {
+  width: 100%;
+}
+
+.label {
+  font-size: 11px;
+  color: #6e747a;
+  margin: 0 0 6px 2px;
+}
+
+.card {
+  display: block;
+  background: #fff;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(34, 38, 42, 0.06);
+  text-decoration: none;
+  color: #22262a;
+  transition: box-shadow 0.2s ease;
+
+  &:hover {
+    box-shadow: 0 4px 14px rgba(34, 38, 42, 0.12);
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+  }
+}
+
+.placeholder {
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #6e747a;
+  background: #faf7f2;
+}
+
+.text {
+  padding: 10px 12px;
+
+  b {
+    display: block;
+    font-size: 13px;
+  }
+
+  span {
+    color: #6e747a;
+    font-size: 12px;
+  }
+}

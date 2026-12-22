@@ -1,387 +1,204 @@
-"use client";
-import React, { useState, useEffect, useCallback } from "react";
-import { useLocation } from "react-router";
-import { useAuth } from "@/contexts/AuthContext";
-import { useRegisterFilters } from "@/contexts/FiltersContext";
-import styles from "@/styles/pages/gestion.module.scss";
-import pageStyles from "@/styles/pages/anuncios.module.scss";
-import sheetStyles from "@/components/gestion/filters/filters.module.scss";
-import AdsListClient from "@/components/gestion/anuncios/AdsListClient/AdsListClient";
-import PriceEditCard from "@/components/gestion/anuncios/PriceEditCard/PriceEditCard";
-import { getAdminAds } from "@/services/ads";
-import {
-  Select,
-  Input,
-  Button,
-  Dropdown,
-  FilterOptionList,
-  PageSkeleton,
-} from "@/components/ui";
-import dayjs from "dayjs";
-import CloseIcon from "@/assets/close-circle.svg?react";
+import React, { useCallback, useEffect, useState } from "react";
+import styles from "@/styles/pages/hiveAnuncios.module.scss";
+import { listAds, setAdPaused } from "@/services/hiveAds";
+import { useToast } from "@/contexts/ToastContext";
+import AdForm from "./AdForm";
 
-const GestionAnunciosPage = () => {
-  const { pathname } = useLocation();
-  const { user } = useAuth();
-  const [initialData, setInitialData] = useState(null);
+const FILTERS = [
+  { key: "all", label: "Todos" },
+  { key: "active", label: "Activos" },
+  { key: "scheduled", label: "Programados" },
+  { key: "paused", label: "Pausados" },
+  { key: "finished", label: "Finalizados" },
+];
+
+const STATUS = {
+  active: { label: "Activo", cls: "active" },
+  scheduled: { label: "Programado", cls: "scheduled" },
+  paused: { label: "Pausado", cls: "paused" },
+  finished: { label: "Finalizado", cls: "finished" },
+};
+
+const PLACEMENT = { feed: "En el feed", sidebar: "Banner lateral" };
+
+const fmtDay = (d) => (d ? `${d.slice(8, 10)}/${d.slice(5, 7)}/${d.slice(2, 4)}` : "");
+const fmtNum = (n) => Number(n || 0).toLocaleString("es-AR");
+
+export default function Anuncios() {
+  const { showSuccess, showError } = useToast();
+  const [filter, setFilter] = useState("all");
+  const [all, setAll] = useState([]);
+  const [counts, setCounts] = useState({ all: 0, active: 0 });
+  const [month, setMonth] = useState({ impressions: 0, clicks: 0 });
   const [loading, setLoading] = useState(true);
-  const [currentPage, setCurrentPage] = useState(1);
-  const [pageSize, setPageSize] = useState(10);
+  const [failed, setFailed] = useState(false);
+  const [editing, setEditing] = useState(null); // null | "new" | anuncio
+  const [busyId, setBusyId] = useState(null);
 
-  // Filter states
-  const [dateFrom, setDateFrom] = useState("");
-  const [dateTo, setDateTo] = useState("");
-  const [status, setStatus] = useState("");
-  const [query, setQuery] = useState("");
+  const load = useCallback(async () => {
+    setLoading(true);
+    setFailed(false);
+    try {
+      const res = await listAds();
+      setAll(res.data || []);
+      setCounts(res.counts || {});
+      setMonth(res.month || { impressions: 0, clicks: 0 });
+    } catch {
+      setFailed(true);
+    } finally {
+      setLoading(false);
+    }
+  }, []);
 
-  // Debounced search
-  const [debouncedQuery, setDebouncedQuery] = useState(query);
+  useEffect(() => {
+    load();
+  }, [load]);
 
-  // Handle date range changes with validation
-  const handleDateFromChange = (value) => {
-    setDateFrom(value);
-    setCurrentPage(1);
-    if (value && dateTo && dayjs(value).isAfter(dayjs(dateTo))) {
-      setDateTo("");
+  const togglePause = async (ad) => {
+    setBusyId(ad.id);
+    try {
+      await setAdPaused(ad.id, !ad.paused);
+      showSuccess(ad.paused ? "Anuncio reactivado" : "Anuncio pausado");
+      await load();
+    } catch (e) {
+      showError(e.message);
+    } finally {
+      setBusyId(null);
     }
   };
 
-  const handleDateToChange = (value) => {
-    setDateTo(value);
-    setCurrentPage(1);
-    if (value && dateFrom && dayjs(value).isBefore(dayjs(dateFrom))) {
-      setDateFrom("");
-    }
-  };
-
-  // Handle estado change
-  const handleEstadoChange = (value) => {
-    setStatus(value);
-    setCurrentPage(1);
-  };
-
-  // // Handle search query change
-  // const handleQueryChange = (e) => {
-  //   setQuery(e.target.value);
-  //   setCurrentPage(1);
-  // };
-
-  // Clear all filters
-  const clearFilters = () => {
-    setDateFrom("");
-    setDateTo("");
-    setStatus("");
-    setQuery("");
-    setCurrentPage(1);
-  };
-
-  // Register filters sheet content for this route
-  const AnunciosFilters = () => (
-    <div className={sheetStyles.sheetContent}>
-      <Dropdown title="Fecha">
-        <div className={pageStyles.dateFilterContainer}>
-          <div className={pageStyles.dateInputContainer}>
-            <Input
-              type="date"
-              value={dateFrom}
-              onChange={(e) => handleDateFromChange(e.target.value)}
-              placeholder="Desde"
-              label="Desde"
-              className={pageStyles.dateInputMobile}
-            />
-            {dateFrom && (
-              <span
-                className={pageStyles.clearButton}
-                onClick={() => handleDateFromChange("")}
-                aria-label="clear"
-                role="button"
-              >
-                <CloseIcon height={15} width={15} />
-              </span>
-            )}
-          </div>
-          <div className={pageStyles.dateInputContainer}>
-            <Input
-              type="date"
-              value={dateTo}
-              onChange={(e) => handleDateToChange(e.target.value)}
-              placeholder="Hasta"
-              label="Hasta"
-              className={pageStyles.dateInputMobile}
-            />
-            {dateTo && (
-              <span
-                className={pageStyles.clearButton}
-                onClick={() => handleDateToChange("")}
-                aria-label="clear"
-                role="button"
-              >
-                <CloseIcon height={15} width={15} />
-              </span>
-            )}
-          </div>
-        </div>
-      </Dropdown>
-      <Dropdown title="Estado">
-        <FilterOptionList
-          options={[
-            { id: "active", label: "ACTIVA", color: "#34C759" },
-            { id: "pending", label: "PENDIENTE", color: "#FF9500" },
-            { id: "cancelled", label: "CANCELADO", color: "#FF3B30" },
-            { id: "inactive", label: "FINALIZADO", color: "#8E8E93" },
-          ]}
-          value={status || null}
-          onChange={(next) => handleEstadoChange(next ?? "")}
-        />
-      </Dropdown>
-      <div className={sheetStyles.bottomAction}>
-        <Button
-          onClick={clearFilters}
-          variant="link"
-          disabled={!status && !dateFrom && !dateTo && !query}
-        >
-          Limpiar filtros
-        </Button>
-      </div>
-    </div>
-  );
-
-  const getIsActive = useCallback(() => {
-    return Boolean(status || dateFrom || dateTo || query);
-  }, [status, dateFrom, dateTo, query]);
-
-  useRegisterFilters(pathname, AnunciosFilters, getIsActive);
-
-  // Debounce search query
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setDebouncedQuery(query);
-    }, 500);
-    return () => clearTimeout(timer);
-  }, [query]);
-
-  useEffect(() => {
-    const fetchAds = async () => {
-      if (!user?.id) {
-        setLoading(false);
-        return;
-      }
-
-      try {
-        const response = await getAdminAds({
-          adminId: user.id,
-          page: currentPage,
-          limit: pageSize,
-          dateFrom,
-          dateTo,
-          status,
-          search: debouncedQuery,
-        });
-        setInitialData(response);
-      } catch (error) {
-        console.error("Error loading ads:", error);
-        setInitialData({ ads: [] });
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchAds();
-  }, [user, currentPage, pageSize, dateFrom, dateTo, status, debouncedQuery]);
-
-  if (loading) {
-    return <PageSkeleton variant="publicaciones" />;
-  }
-
-  if (!user?.id) {
+  if (editing) {
     return (
-      <div className={pageStyles.container}>
-        <h2 className={styles.headerTitle + " " + styles.titleGestion}>
-          Anuncios
-        </h2>
-        <p>No se pudo cargar la información del usuario</p>
-      </div>
+      <AdForm
+        ad={editing === "new" ? null : editing}
+        onCancel={() => setEditing(null)}
+        onSaved={async (msg) => {
+          showSuccess(msg);
+          setEditing(null);
+          await load();
+        }}
+      />
     );
   }
 
+  const items = filter === "all" ? all : all.filter((a) => a.status === filter);
+
   return (
-    <div>
-      <div className={styles.headerRow}>
-        <h2 className={styles.headerTitle + " " + styles.titleGestion}>
-          Anuncios
-        </h2>
-        <div className={styles.filtersRow}>
-          <Input
-            type="date"
-            value={dateFrom}
-            onChange={(e) => handleDateFromChange(e.target.value)}
-            label="Desde"
-            className={pageStyles.dateInput}
-          />
-          <Input
-            type="date"
-            value={dateTo}
-            onChange={(e) => handleDateToChange(e.target.value)}
-            label="Hasta"
-            className={pageStyles.dateInput}
-          />
-          <Select
-            value={status}
-            onChange={handleEstadoChange}
-            label="Estado"
-            options={[
-              { value: "", label: "Todos" },
-              {
-                value: "active",
-                label: (
-                  <div
-                    style={{
-                      display: "flex",
-                      alignItems: "center",
-                      gap: "5px",
-                    }}
-                  >
-                    <span
-                      style={{
-                        width: "10px",
-                        height: "10px",
-                        borderRadius: "50%",
-                        backgroundColor: "#34C759",
-                        display: "inline-block",
-                      }}
-                    />
-                    ACTIVA
-                  </div>
-                ),
-              },
-              {
-                value: "pending",
-                label: (
-                  <div
-                    style={{
-                      display: "flex",
-                      alignItems: "center",
-                      gap: "5px",
-                    }}
-                  >
-                    <span
-                      style={{
-                        width: "10px",
-                        height: "10px",
-                        borderRadius: "50%",
-                        backgroundColor: "#FF9500",
-                        display: "inline-block",
-                      }}
-                    />
-                    PENDIENTE
-                  </div>
-                ),
-              },
-              {
-                value: "cancelled",
-                label: (
-                  <div
-                    style={{
-                      display: "flex",
-                      alignItems: "center",
-                      gap: "5px",
-                    }}
-                  >
-                    <span
-                      style={{
-                        width: "10px",
-                        height: "10px",
-                        borderRadius: "50%",
-                        backgroundColor: "#FF3B30",
-                        display: "inline-block",
-                      }}
-                    />
-                    CANCELADO
-                  </div>
-                ),
-              },
-              {
-                value: "inactive",
-                label: (
-                  <div
-                    style={{
-                      display: "flex",
-                      alignItems: "center",
-                      gap: "5px",
-                    }}
-                  >
-                    <span
-                      style={{
-                        width: "10px",
-                        height: "10px",
-                        borderRadius: "50%",
-                        backgroundColor: "#8E8E93",
-                        display: "inline-block",
-                      }}
-                    />
-                    FINALIZADO
-                  </div>
-                ),
-              },
-            ]}
-            style={{ width: "180px" }}
-            placeholder="Estado"
-            truncate
-          />
-          {/* <Input
-            placeholder="Buscar anuncios"
-            value={query}
-            onChange={handleQueryChange}
-            className={styles.searchInput}
-            icon={searchIcon}
-            iconPosition="right"
-            rounded="large"
-          /> */}
-          <Button
-            onClick={clearFilters}
-            variant="link"
-            disabled={!status && !dateFrom && !dateTo && !query}
-          >
-            Limpiar filtros
-          </Button>
+    <section className={styles.page}>
+      <header className={styles.head}>
+        <div>
+          <h2 className={styles.title}>anuncios</h2>
+          <p className={styles.subtitle}>
+            Cargá los anuncios de intercambio. Se muestran solos entre la fecha de inicio y la de fin.
+          </p>
+        </div>
+        <button type="button" className={styles.primary} onClick={() => setEditing("new")}>
+          + Nuevo anuncio
+        </button>
+      </header>
+
+      <div className={styles.kpis}>
+        <div className={styles.kpi}>
+          <small>Activos ahora</small>
+          <div>{fmtNum(counts.active)}</div>
+        </div>
+        <div className={styles.kpi}>
+          <small>Vistas este mes</small>
+          <div>{fmtNum(month.impressions)}</div>
+        </div>
+        <div className={styles.kpi}>
+          <small>Clics este mes</small>
+          <div>{fmtNum(month.clicks)}</div>
         </div>
       </div>
 
-      {/* Search input for mobile */}
-      {/* <div className={pageStyles.noShowDesktop}>
-        <Input
-          placeholder="Buscar"
-          value={query}
-          onChange={handleQueryChange}
-          className={styles.searchInput}
-          icon={
-            <img className={styles.searchIcon} src={searchIcon} alt="search" />
-          }
-          iconPosition="right"
-          rounded="large"
-        />
-      </div> */}
+      <div className={styles.chips}>
+        {FILTERS.map((f) => (
+          <button
+            key={f.key}
+            type="button"
+            className={`${styles.chip} ${filter === f.key ? styles.chipOn : ""}`}
+            onClick={() => setFilter(f.key)}
+          >
+            {f.label}
+            {filter === f.key ? ` · ${f.key === "all" ? counts.all || 0 : counts[f.key] || 0}` : ""}
+          </button>
+        ))}
+      </div>
 
-      {/* Price Edit Card */}
-      <PriceEditCard adminId={user.id} />
-
-      <AdsListClient
-        adminId={user.id}
-        initialData={initialData}
-        currentPage={currentPage}
-        pageSize={pageSize}
-        onPageChange={setCurrentPage}
-        onPageSizeChange={(size) => {
-          setPageSize(size);
-          setCurrentPage(1);
-        }}
-        dateFrom={dateFrom}
-        dateTo={dateTo}
-        status={status}
-        search={debouncedQuery}
-      />
-    </div>
+      {loading ? (
+        <div className={styles.empty}>Cargando anuncios…</div>
+      ) : failed ? (
+        <div className={styles.empty}>
+          No pudimos traer los anuncios.{" "}
+          <button type="button" className={styles.link} onClick={load}>
+            Reintentar
+          </button>
+        </div>
+      ) : items.length === 0 ? (
+        <div className={styles.empty}>
+          {filter === "all" ? "Todavía no hay anuncios. Creá el primero con “Nuevo anuncio”." : "No hay anuncios en este estado."}
+        </div>
+      ) : (
+        <div className={styles.tableWrap}>
+          <table className={styles.table}>
+            <thead>
+              <tr>
+                <th />
+                <th>Anuncio</th>
+                <th>Ubicación</th>
+                <th>Fechas</th>
+                <th>Estado</th>
+                <th>Vistas</th>
+                <th>Clics</th>
+                <th>% clics</th>
+                <th />
+              </tr>
+            </thead>
+            <tbody>
+              {items.map((ad) => {
+                const st = STATUS[ad.status] || STATUS.active;
+                return (
+                  <tr key={ad.id}>
+                    <td>
+                      <img className={styles.thumb} src={ad.imageUrl} alt="" />
+                    </td>
+                    <td>
+                      <b>{ad.title}</b>
+                      <div className={styles.muted}>{ad.advertiser}</div>
+                    </td>
+                    <td className={styles.muted}>{PLACEMENT[ad.placement]}</td>
+                    <td className={styles.mono}>
+                      {fmtDay(ad.startsAt)} → {fmtDay(ad.endsAt)}
+                    </td>
+                    <td>
+                      <span className={`${styles.status} ${styles[st.cls]}`}>{st.label}</span>
+                    </td>
+                    <td className={styles.mono}>{fmtNum(ad.impressions)}</td>
+                    <td className={styles.mono}>{fmtNum(ad.clicks)}</td>
+                    <td className={styles.mono}>{ad.ctr === null ? "—" : `${String(ad.ctr).replace(".", ",")}%`}</td>
+                    <td className={styles.actions}>
+                      <button type="button" className={styles.link} onClick={() => setEditing(ad)}>
+                        Editar
+                      </button>
+                      {ad.status !== "finished" && (
+                        <button
+                          type="button"
+                          className={styles.link}
+                          disabled={busyId === ad.id}
+                          onClick={() => togglePause(ad)}
+                        >
+                          {ad.paused ? "Reactivar" : "Pausar"}
+                        </button>
+                      )}
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      )}
+    </section>
   );
-};
-
-export default GestionAnunciosPage;
+}

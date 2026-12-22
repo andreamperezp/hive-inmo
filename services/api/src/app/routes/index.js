@@ -12,6 +12,7 @@ import contactRoutes from './contactRoutes.js';
 import shareRoutes from './shareRoutes.js';
 import reactionRoutes from './reactionRoutes.js';
 import adminRoutes from './adminRoutes.js';
+import { publicAdRoutes, adminAdRoutes } from './adRoutes.js';
 import adminCommunityRoutes from './adminCommunityRoutes.js';
 import consultancyRoutes from './consultancyRoutes.js';
 import searchRoutes from './searchRoutes.js';
@@ -60,6 +61,10 @@ router.use('/', shareRoutes);
 
 // Reaction routes
 router.use('/', reactionRoutes);
+
+// Anuncios (etapa 3)
+router.use('/ads', publicAdRoutes);
+router.use('/admin/ads', adminAdRoutes);
 
 // Admin routes
 router.use('/admin', adminRoutes);
