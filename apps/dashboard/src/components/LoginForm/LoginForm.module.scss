@@ -1,255 +1,308 @@
+// Ingreso al panel de administración (opción B): distinto del ingreso de usuarios.
+$carbon: #22262a;
+$crema: #faf7f2;
+$ambar: #f5a623;
+$acero: #6e747a;
+$titulos: var(--font-jakarta, "Plus Jakarta Sans"), sans-serif;
 
 .container {
   min-height: 100vh;
-  display: flex;
-  width: 100%;
-  height: 100%;
-  @media (max-width: 1024px) {
-    flex-direction: column;
-    background: $white-900;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  font-family: Inter, sans-serif;
+
+  @media (max-width: 900px) {
+    grid-template-columns: 1fr;
   }
 }
 
 .leftSide {
-  flex: 1;
-  padding: 60px 80px;
+  position: relative;
+  overflow: hidden;
+  background: $carbon;
+  color: $crema;
+  padding: 56px 64px;
   display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  background: linear-gradient(
-    180deg,
-    $white-50 0%,
-    rgba(245, 166, 35, 0.12) 100%
-  );
+  flex-direction: column;
 
-  @media (max-width: 1024px) {
+  &::after {
+    content: "";
+    position: absolute;
+    right: -120px;
+    bottom: -120px;
+    width: 420px;
+    height: 420px;
+    border-radius: 50%;
+    border: 60px solid rgba(245, 166, 35, 0.08);
+    pointer-events: none;
+  }
+
+  @media (max-width: 900px) {
     display: none;
   }
 }
 
-.content {
-  max-width: 600px;
-  width: 100%;
+.logo {
+  height: 32px;
+  width: auto;
+  align-self: flex-start;
 }
 
-.logoTop {
-  margin-bottom: 40px;
+.intro {
+  margin: auto 0;
+  max-width: 440px;
+  position: relative;
+  z-index: 1;
+}
+
+.kicker {
+  color: $ambar;
+  font-size: 13px;
+  font-weight: 600;
 }
 
 .title {
-  font-family: $font-epilogue;
-  font-size: 37px;
+  font-family: $titulos;
+  font-size: clamp(32px, 3.4vw, 44px);
+  line-height: 1.08;
   font-weight: 700;
-  line-height: 1.15;
-  margin-bottom: 24px;
-  text-align: left;
-  color: $title-dark !important;
-
-  @media (max-width: 1200px) {
-    font-size: 32px;
-  }
-}
-
-.accentLine {
-  width: 140px;
-  height: 12px;
-  background-color: $blue-500;
-  margin-bottom: 32px;
+  margin: 10px 0 18px;
 }
 
 .subtitle {
-  font-family: $font-epilogue;
-  font-size: 30px;
-  font-weight: 500;
-  line-height: 1.4;
-  color: $blue-500;
-  margin: 0;
-
-  @media (max-width: 1200px) {
-    font-size: 18px;
-  }
+  color: #c9c2b6;
+  font-size: 15px;
+  line-height: 1.5;
+  margin: 0 0 28px;
 }
 
-.highlight {
-  color: $blue-500;
+.features {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.feature {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  background: rgba(250, 247, 242, 0.05);
+  border: 1px solid rgba(250, 247, 242, 0.08);
+  border-radius: 14px;
+  padding: 14px 16px;
+  margin-bottom: 10px;
+
+  svg {
+    flex: none;
+  }
+
+  b {
+    display: block;
+    font-size: 14px;
+  }
+
+  span {
+    font-size: 13px;
+    color: #c9c2b6;
+  }
 }
 
 .rightSide {
-  flex: 1;
-  background-color: $dark-blue;
+  background: $crema;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 40px;
+  padding: 32px 16px;
 
-  @media (max-width: 1024px) {
-    flex: none;
+  @media (max-width: 900px) {
+    background: $carbon;
     min-height: 100vh;
-    padding: 20px;
   }
 }
 
-.formContainer {
+.card {
   width: 100%;
-  max-width: 618px;
+  max-width: 420px;
+  background: #fff;
+  border-radius: 22px;
+  padding: 34px 36px;
+  box-shadow: 0 10px 40px rgba(34, 38, 42, 0.08);
+
+  @media (max-width: 480px) {
+    padding: 28px 22px;
+  }
 }
 
 .mobileLogo {
   display: none;
-  justify-content: center;
-  @media (max-width: 1024px) {
-    display: flex;
-    margin-bottom: 20px;
-    margin-top: 20px;
-  }
-}
 
-.mobileTitle {
-  display: none;
-  text-align: center;
-  margin-bottom: 80px;
-  position: relative;
-  z-index: 1;
-
-  @media (max-width: 1024px) {
+  @media (max-width: 900px) {
     display: block;
-  }
-
-  h3 {
-    font-family: $font-epilogue;
-    font-size: 18px;
-    font-weight: 700;
-    font-style: bold;
-    line-height: 1.2;
-    font-size: 14px;
-    color: $white-50;
-    padding-bottom: 20px;
-    @media (max-width: 480px) {
-      font-size: 16px;
-    }
+    height: 28px;
+    width: auto;
+    margin: -8px 0 18px;
   }
 }
 
-.formWrapper {
-  width: 100%;
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: $carbon;
+  color: $crema;
+  font-size: 12px;
+  border-radius: 20px;
+  padding: 6px 12px;
+  margin-bottom: 18px;
+
+  i {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: $ambar;
+  }
 }
 
 .formTitle {
-  font-family: $font-epilogue;
-  font-size: 32px;
+  font-family: $titulos;
+  font-size: 26px;
   font-weight: 700;
-  color: $white-50;
-  margin-bottom: 32px;
-  text-align: left;
-  line-height: 1.2;
-  @media (max-width: 1024px) {
-    font-size: 28px;
-    text-align: center;
-    margin-bottom: 24px;
-  }
+  color: $carbon;
+  margin: 0 0 6px;
+}
+
+.formSubtitle {
+  color: $acero;
+  font-size: 14px;
+  margin: 0 0 24px;
 }
 
 .form {
   display: flex;
   flex-direction: column;
-  gap: 24px;
 }
 
-.forgotPassword {
-  font-family: $font-roboto;
-  background: none;
-  border: none;
-  color: $white-50;
-  font-size: 14px;
-  text-align: center;
-  cursor: pointer;
-  padding: 8px;
-  transition: color 0.2s ease;
-  text-decoration: none;
+.field {
+  display: block;
+  margin-bottom: 16px;
 
-  &:hover {
-    color: $blue-400;
-    text-decoration: underline;
-  }
-
-  &:focus {
-    outline: none;
-    color: $blue-400;
-  }
-}
-
-.buttonGroup {
-  display: flex;
-  align-items: center;
-  flex-direction: column;
-  gap: 16px;
-
-  // CTA ámbar con texto carbón (el fondo del formulario es carbón)
-  button[type="submit"] {
-    background-color: #F5A623 !important;
-    color: #22262A !important;
-    border-color: #F5A623 !important;
-    border-radius: 14px;
-    font-weight: 600;
-  }
-}
-
-// General error message styles
-.generalError {
-  background-color: #fef2f2;
-  border: 1px solid #fecaca;
-  border-radius: 8px;
-  padding: 12px 16px;
-  margin: 16px 0;
-  
-  p {
-    color: #dc2626;
-    font-family: $font-roboto;
+  > span {
+    display: block;
     font-size: 14px;
     font-weight: 500;
-    margin: 0;
-    line-height: 1.4;
+    color: $carbon;
+    margin-bottom: 6px;
+  }
+
+  input {
+    width: 100%;
+    height: 46px;
+    border-radius: 14px;
+    background: $crema;
+    border: 1px solid #ece4d6;
+    padding: 0 14px;
+    font-size: 16px;
+    color: $carbon;
+    font-family: inherit;
+
+    &::placeholder {
+      color: #9aa0a6;
+    }
+
+    &:focus {
+      outline: none;
+      border-color: $carbon;
+      background: #fff;
+    }
+
+    &[aria-invalid="true"] {
+      border-color: #b3261e;
+    }
   }
 }
 
-.googleButton {
-  margin-top: 16px;
-  max-width: 340px;
-  width: 100%;
+.passwordWrap {
+  position: relative;
+
+  input {
+    padding-right: 46px;
+  }
+}
+
+.eye {
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
   height: 40px;
-  min-height: 40px;
-  border-radius: 12px;
-  overflow: hidden;
-  background-color: $white-50;
-  transition: all 0.2s ease;
+  border: 0;
+  background: none;
+  color: $acero;
+  cursor: pointer;
   display: flex;
   align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+
+  &:focus-visible {
+    outline: 2px solid $carbon;
+  }
 }
 
-@media (max-width: 1024px) {
-  .rightSide {
-    padding: 16px;
+.error {
+  display: block;
+  color: #b3261e;
+  font-size: 12px;
+  margin-top: 5px;
+}
+
+.generalError {
+  background: #fdf1da;
+  color: $carbon;
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-size: 14px;
+  margin-bottom: 14px;
+  border-left: 4px solid $ambar;
+}
+
+.submit {
+  height: 48px;
+  border: 0;
+  border-radius: 14px;
+  background: $carbon;
+  color: #fff;
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+
+  &:hover:not(:disabled) {
+    background: #33383d;
   }
 
-  .mobileLogo {
-    margin-bottom: 20px;
-    margin-top: 20px;
+  &:disabled {
+    opacity: 0.6;
+    cursor: default;
   }
 
-  .logoOval {
-    width: 180px;
-    height: 90px;
+  &:focus-visible {
+    outline: 3px solid $ambar;
+    outline-offset: 2px;
   }
+}
 
-  .logoText {
-    font-size: 28px;
-  }
+.toWeb {
+  margin: 22px 0 0;
+  padding-top: 18px;
+  border-top: 1px solid #f1ece3;
+  font-size: 13px;
+  color: $acero;
+  text-align: center;
 
-  .mobileTitle {
-    margin-bottom: 30px;
-
-    h3 {
-      font-size: 15px;
-    }
+  a {
+    color: $carbon;
+    font-weight: 500;
   }
 }
