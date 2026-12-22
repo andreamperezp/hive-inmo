@@ -21,7 +21,7 @@ ni nombre, ni logo, ni colores, ni textos. Todo el trabajo y la comunicación so
 - Los nombres viejos (`$blue-*`, `$white-*`, `$dark-blue`, `$font-roboto`…) son **alias** que apuntan a los tokens Hive.
   Al tocar un componente, migrar a `$hive-*`.
 - Prohibido: texto ámbar sobre blanco, azules/verdes/marrones ajenos, hexágonos o abejas literales.
-  - Única excepción (decisión del CEO, etapa 2): la insignia de cuenta verificada es una abeja ámbar y carbón (`components/ui/VerifiedBadge`). No usar la abeja en ningún otro lugar ni "corregir" esta insignia.
+  - Insignia de cuenta verificada: sello ámbar con tilde carbón (`components/ui/VerifiedBadge`). Usar siempre ese componente.
 - Tipografías (app/layout.js): Plus Jakarta Sans (títulos, `$font-titulos`), Inter (texto/UI, `$font-texto`), JetBrains Mono (datos, `$font-datos`).
 - Radio de tarjetas/botones/inputs: 14px. Easing: `$ease-hive`.
 - Logos en `apps/front/public/images/brand/` (horizontal, isotipo, versiones negativas para fondo oscuro, PNG para PDFs).
