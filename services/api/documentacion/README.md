@@ -1,8 +1,8 @@
-# 📚 APIA Backend - Documentación Completa
+# 📚 hive Backend - Documentación Completa
 
-## 🌟 Bienvenido al Sistema APIA Social Platform
+## 🌟 Bienvenido al Sistema hive
 
-Esta es la documentación técnica completa del backend de **APIA Social Platform**, una red social empresarial que conecta personas, empresas y parques industriales en un ecosistema colaborativo único.
+Esta es la documentación técnica completa del backend de **hive**, una red social empresarial que conecta personas, empresas y parques industriales en un ecosistema colaborativo único.
 
 ---
 
@@ -55,7 +55,7 @@ Esta es la documentación técnica completa del backend de **APIA Social Platfor
 ### 📊 Planes y Control de Acceso
 - [Planes de Usuario](./sistema/PLANES-USUARIO-SISTEMA-COMPLETO.md) - Sistema de planes
 - [Control de Acceso](./sistema/PLANES-CONTROL-ACCESO.md) - Restricciones por plan
-- [Permisos por Rol](./APIA-PERMISOS-DOCUMENTO.txt) - Matriz de permisos
+- [Permisos por Rol](./PERMISOS-DOCUMENTO.txt) - Matriz de permisos
 
 ### 🔧 Administración
 - [Sistema Super Admin](./sistema/SUPER-ADMIN-SISTEMA-COMPLETO.md) - Panel administrativo
@@ -247,8 +247,8 @@ Cada nueva funcionalidad **DEBE** actualizar:
 ## 📞 Soporte y Contacto
 
 Para dudas técnicas o contribuciones:
-- 📧 **Email**: dev@apia.com
-- 📱 **Slack**: #apia-backend
+- 📧 **Email**: dev@hive.test
+- 📱 **Slack**: #hive-backend
 - 🐛 **Issues**: GitHub Issues
 - 📖 **Wiki**: Confluence interno
 

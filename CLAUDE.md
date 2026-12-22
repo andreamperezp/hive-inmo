@@ -1,7 +1,8 @@
-# Hive (ex APIA Social) — contexto del proyecto
+# Hive — contexto del proyecto
 
-Red social B2B para el sector inmobiliario. Se está refactorizando el código heredado de APIA Social
-(red para parques industriales) hacia la marca **Hive**. Todo el trabajo y la comunicación son en español.
+Red social B2B para el sector inmobiliario. Se está refactorizando un código heredado
+(red para parques industriales) hacia la marca **Hive**. No debe quedar ninguna referencia a la marca anterior:
+ni nombre, ni logo, ni colores, ni textos. Todo el trabajo y la comunicación son en español.
 
 ## Ramas
 - `main`: código original entregado (no tocar).
@@ -26,9 +27,9 @@ Red social B2B para el sector inmobiliario. Se está refactorizando el código h
 - Botones: `variant="accent"` (ámbar, CTA principal), `default` (carbón), `outline-light` (secundario sobre fondo carbón).
 - Tono de voz: directo y sin humo, sobrio, entre pares. Voseo ("Ingresá"). Títulos en minúscula, nada de MAYÚSCULAS gritadas.
 
-## Correr la web contra el entorno de prueba (apiatest)
+## Correr la web contra un entorno de prueba
 - Copiar `apps/front/.env.test.example` como `apps/front/.env.local` y reiniciar `npm run dev`.
-- `API_PROXY_TARGET` activa el proxy de `next.config.mjs`: el navegador habla con localhost y Next reenvía a apiatest
+- `API_PROXY_TARGET` activa el proxy de `next.config.mjs`: el navegador habla con localhost y Next reenvía al servidor de prueba
   (evita CORS y deja las cookies SameSite=Strict en localhost). No hace falta backend local.
 - Las claves de chat y anuncios están en el `.env` del servidor de prueba: no se suben al repo.
 - Sin `API_PROXY_TARGET` la web usa `NEXT_PUBLIC_API_URL` directo (backend local en :3001).

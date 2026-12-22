@@ -1,8 +1,8 @@
 {
 	"info": {
 		"_postman_id": "6d0b6d26-3688-4802-ba7c-2291c6170313",
-		"name": "4. APIA - Microservice - Anuncios",
-		"description": "Sistema simplificado de anuncios APIA - Slot-based system con gestión de precios por super admin",
+		"name": "4. hive - Microservice - Anuncios",
+		"description": "Sistema simplificado de anuncios hive - Slot-based system con gestión de precios por super admin",
 		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
 		"_exporter_id": "46483562",
 		"_collection_link": "https://sistemas-6917646.postman.co/workspace/Sistemas's-Workspace~c6c55c4e-8a7c-4740-8dd8-6c144568d0d5/collection/46483562-6d0b6d26-3688-4802-ba7c-2291c6170313?action=share&source=collection_link&creator=46483562"
@@ -712,7 +712,7 @@
 			"value": "1"
 		},
 		{
-			"value": "https://ads.testapia.grupodelsud.com"
+			"value": "https://servidor-de-prueba"
 		},
 		{
 			"value": "http://localhost:3003"

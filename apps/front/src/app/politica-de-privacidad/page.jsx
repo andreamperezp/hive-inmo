@@ -9,7 +9,7 @@ export default function PoliticaPage() {
           
           <section className={styles.section}>
             <p className={styles.intro}>
-              La presente Política de Privacidad (la "Política") conforme se explica a continuación, es implementada por COMUNIDAD (en adelante, en forma indistinta el "Sitio" o "COMUNIDAD" o "COMUNIDADmasters.com" o "Plataforma") cuyo titular es BASVIL S.A.S., CUIT N° 30718886119, con domicilio legal en 37 N° 125, La Plata, República Argentina (en adelante, "COMUNIDAD") como titular del sitio web www.comunidad.apia.ar
+              La presente Política de Privacidad (la "Política") conforme se explica a continuación, es implementada por COMUNIDAD (en adelante, en forma indistinta el "Sitio" o "COMUNIDAD" o "Plataforma") cuyo titular es BASVIL S.A.S., CUIT N° 30718886119, con domicilio legal en 37 N° 125, La Plata, República Argentina (en adelante, "COMUNIDAD") como titular del sitio web de hive
             </p>
             <p className={styles.intro}>
               Quienes visiten, naveguen y/o ingresen en la Plataforma habiendo aceptado los términos y condiciones disponible en el sitio (en adelante el "Usuario" o, los "Usuarios" implica el conocimiento y plena aceptación con respecto a todas y cada una de las disposiciones contenidas en las presentes Políticas de Privacidad por parte de dicho Usuario. La Política de Privacidad se complementa íntegramente con los términos y condiciones.

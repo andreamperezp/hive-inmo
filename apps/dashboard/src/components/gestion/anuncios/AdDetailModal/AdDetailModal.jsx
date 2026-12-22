@@ -162,7 +162,7 @@ export default function AdDetailModal({
 
   const loadLogoAsBase64 = async () => {
     try {
-      const response = await fetch("/apia-logo.png");
+      const response = await fetch("/hive-logo.png");
       const blob = await response.blob();
       return new Promise((resolve, reject) => {
         const reader = new FileReader();

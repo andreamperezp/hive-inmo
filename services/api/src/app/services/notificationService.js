@@ -271,7 +271,7 @@ class NotificationService {
         return this.sendNotification({
             type: 'payment_subscription_approved',
             recipientId,
-            actorName: 'Sistema APIA',
+            actorName: 'hive',
             actorId: 'system',
             metadata: {
                 planName,
@@ -285,7 +285,7 @@ class NotificationService {
         return this.sendNotification({
             type: 'payment_subscription_upgrade',
             recipientId,
-            actorName: 'Sistema APIA',
+            actorName: 'hive',
             actorId: 'system',
             metadata: {
                 oldPlanName,
@@ -300,7 +300,7 @@ class NotificationService {
         return this.sendNotification({
             type: 'payment_subscription_downgrade',
             recipientId,
-            actorName: 'Sistema APIA',
+            actorName: 'hive',
             actorId: 'system',
             metadata: {
                 oldPlanName,
@@ -313,7 +313,7 @@ class NotificationService {
         return this.sendNotification({
             type: 'payment_ad_approved',
             recipientId,
-            actorName: 'Sistema APIA',
+            actorName: 'hive',
             actorId: 'system',
             metadata: {
                 adTitle,
@@ -327,7 +327,7 @@ class NotificationService {
         return this.sendNotification({
             type: 'payment_failed',
             recipientId,
-            actorName: 'Sistema APIA',
+            actorName: 'hive',
             actorId: 'system',
             metadata: {
                 paymentType,
@@ -340,7 +340,7 @@ class NotificationService {
         return this.sendNotification({
             type: 'payment_failed',
             recipientId,
-            actorName: 'Sistema APIA',
+            actorName: 'hive',
             actorId: 'system',
             metadata: {
                 paymentType: 'subscription',
@@ -353,7 +353,7 @@ class NotificationService {
         return this.sendNotification({
             type: 'payment_failed',
             recipientId,
-            actorName: 'Sistema APIA',
+            actorName: 'hive',
             actorId: 'system',
             metadata: {
                 paymentType: 'subscription',
@@ -366,7 +366,7 @@ class NotificationService {
         return this.sendNotification({
             type: 'payment_failed',
             recipientId,
-            actorName: 'Sistema APIA',
+            actorName: 'hive',
             actorId: 'system',
             metadata: {
                 paymentType: 'subscription',

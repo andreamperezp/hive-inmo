@@ -9,27 +9,27 @@ export default function PageSkeleton({
     switch (variant) {
       case "messages":
         return (
-          <div className={styles.apiaChatsMessages}>
+          <div className={styles.hiveChatsMessages}>
             <div
               className={
-                styles.apiaChatRoomsMessagesSection + " container-padding"
+                styles.hiveChatRoomsMessagesSection + " container-padding"
               }
             >
-              <div className={styles.apiaChatTitleHeader}>
+              <div className={styles.hiveChatTitleHeader}>
                 <Skeleton width="150px" height="24px" />
                 <Skeleton variant="circular" width="25px" height="25px" />
               </div>
 
-              <div className={styles.apiaChatRoomsMessagesFilesHolder}>
+              <div className={styles.hiveChatRoomsMessagesFilesHolder}>
                 {/* Chat Rooms */}
-                <div className={styles.apiaChatRooms}>
+                <div className={styles.hiveChatRooms}>
                   <div className={styles.roleGroupsTabButtons}>
                     <Skeleton width="80px" height="32px" />
                     <div className={styles.tabButtonsVerticalDivider}></div>
                     <Skeleton width="80px" height="32px" />
                   </div>
 
-                  <div className={styles.apiaChatRoomsList}>
+                  <div className={styles.hiveChatRoomsList}>
                     {Array.from({ length: 5 }).map((_, index) => (
                       <div key={index} className={styles.chatRoomButton}>
                         <div className={styles.roomAvatarUsername}>
@@ -57,7 +57,7 @@ export default function PageSkeleton({
                 </div>
 
                 {/* Messages Area */}
-                <div className={styles.apiaChatRoomMessages}>
+                <div className={styles.hiveChatRoomMessages}>
                   <div className={styles.roomMessagesBubble}>
                     <div className={styles.messagesBubbleHeader}>
                       <div className={styles.bubbleHeaderUser}>
@@ -92,7 +92,7 @@ export default function PageSkeleton({
                 </div>
 
                 {/* Files Section */}
-                <div className={styles.apiaChatRoomFiles}>
+                <div className={styles.hiveChatRoomFiles}>
                   <div className={styles.chatFilesHeader}>
                     <Skeleton width="100px" height="22px" />
                   </div>

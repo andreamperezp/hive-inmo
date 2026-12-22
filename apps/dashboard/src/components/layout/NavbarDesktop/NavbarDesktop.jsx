@@ -1,6 +1,6 @@
 import styles from "./NavbarDesktop.module.scss";
 // Optional: export route key from layout to place trigger elsewhere if needed
-import logoImage from "@/assets/apia-logo.png";
+import logoImage from "@/assets/brand/hive-horiz-negativo.svg";
 import SearchIcon from "@/assets/search.svg?react";
 import { MENU_ITEMS_ADMIN } from "@/constants/menuItems";
 import { Button, ProfileModal } from "@/components";
@@ -33,7 +33,7 @@ const NavbarDesktop = () => {
     <nav className={styles.navbar}>
       <div className={styles.leftSection}>
         <div className={styles.logoContainer}>
-          <img src={logoImage} alt="Logo APIA" className={styles.logo} />
+          <img src={logoImage} alt="hive" className={styles.logo} />
         </div>
       </div>
 

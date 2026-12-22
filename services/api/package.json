@@ -1,5 +1,5 @@
 {
-  "name": "apia-social-back",
+  "name": "hive-api",
   "version": "1.0.0",
   "type": "module",
   "main": "server.js",
@@ -55,16 +55,13 @@
     "version:minor": "node scripts/version-bump.js minor",
     "version:major": "node scripts/version-bump.js major",
     "version:tag": "node scripts/version-bump.js patch --tag",
-    "changelog": "echo 'Actualizar CHANGELOG.md manualmente'"
-  },
-  "repository": {
-    "type": "git",
-    "url": "git@srv674661.hstgr.cloud:delsud/apia/apia-social-back.git"
+    "changelog": "echo 'Actualizar CHANGELOG.md manualmente'",
+    "rebrand:db": "node scripts/rebrand-db.js"
   },
   "keywords": [],
   "author": "Delsud",
   "license": "ISC",
-  "description": "API de APIA",
+  "description": "API de hive",
   "dependencies": {
     "@aws-sdk/client-s3": "^3.850.0",
     "@sendgrid/mail": "^8.1.5",

@@ -1,4 +1,4 @@
-# Sistema de Pagos APIA - Documentación Completa
+# Sistema de Pagos hive - Documentación Completa
 
 ## 📋 Índice
 1. [Arquitectura General](#arquitectura-general)
@@ -397,7 +397,7 @@ async _notifyAdsService(adPayment) {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json',
-            'X-Internal-API-Key': 'apia-ads-secret-key-2024'
+            'X-Internal-API-Key': 'cambiar-esta-clave'
         },
         body: JSON.stringify({
             external_reference: `ad_${adPayment.adsServiceId}_${adPayment.id}`,

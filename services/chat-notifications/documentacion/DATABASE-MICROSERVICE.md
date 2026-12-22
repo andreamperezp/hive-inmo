@@ -1,4 +1,4 @@
-# APIA Social - Base de Datos del Microservicio
+# hive - Base de Datos del Microservicio
 
 ## 🗄️ Esquema de Base de Datos
 
@@ -562,7 +562,7 @@ export default {
     development: {
         username: process.env.DB_USER || 'postgres',
         password: process.env.DB_PASSWORD || 'password',
-        database: process.env.DB_NAME || 'apia_microservice_dev',
+        database: process.env.DB_NAME || 'hive_microservice_dev',
         host: process.env.DB_HOST || 'localhost',
         port: process.env.DB_PORT || 5432,
         dialect: 'postgres',
@@ -577,7 +577,7 @@ export default {
     test: {
         username: process.env.DB_USER || 'postgres',
         password: process.env.DB_PASSWORD || 'password',
-        database: process.env.DB_NAME || 'apia_microservice_test',
+        database: process.env.DB_NAME || 'hive_microservice_test',
         host: process.env.DB_HOST || 'localhost',
         port: process.env.DB_PORT || 5432,
         dialect: 'postgres',
@@ -650,4 +650,4 @@ FROM pg_stat_user_tables
 WHERE schemaname = 'public';
 ```
 
-Esta configuración de base de datos garantiza performance óptima y escalabilidad para el microservicio de Chat y Notificaciones de APIA Social.
+Esta configuración de base de datos garantiza performance óptima y escalabilidad para el microservicio de Chat y Notificaciones de hive.

@@ -1,7 +1,7 @@
 {
 	"info": {
 		"_postman_id": "c757f298-db03-4c34-a418-2061a4446a09",
-		"name": "2. APIA Social Backend (Super Admin)",
+		"name": "2. hive Backend (Super Admin)",
 		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
 		"_exporter_id": "46483562",
 		"_collection_link": "https://sistemas-6917646.postman.co/workspace/Sistemas's-Workspace~c6c55c4e-8a7c-4740-8dd8-6c144568d0d5/collection/46483562-c757f298-db03-4c34-a418-2061a4446a09?action=share&source=collection_link&creator=46483562"
@@ -98,7 +98,7 @@
 					"response": []
 				}
 			],
-			"description": "Sistema de autenticación completo con JWT y refresh tokens para APIA Social Platform.\n\n**📝 Registro de Usuarios:**\n• POST /register - Registro diferenciado por roles (persona/empresa/parque_industrial). Requiere email, password, roleKey y campos específicos según rol. Respuesta 201 con datos de usuario o 422 para errores de validación.\n\n**🔑 Autenticación:**\n• POST /login - Login con email/password. Respuesta 200 con tokens JWT en cookies httpOnly y datos de usuario.\n• POST /google - Login con Google OAuth. Requiere token de Google. Respuesta 200 con sesión creada.\n• GET /verify - Verificar token actual. Requiere Bearer token. Respuesta 200 con datos de usuario o 401 si inválido.\n• POST /refresh - Renovar tokens usando refresh token en cookies. Respuesta 200 con nuevos tokens.\n• POST /logout - Cerrar sesión y revocar tokens. Requiere autenticación. Respuesta 200 con confirmación.\n\n**✉️ Verificación de Email:**\n• POST /verify-email - Verificar email con token enviado por correo. Requiere token. Respuesta 200 con confirmación.\n• POST /resend-verification - Reenviar email de verificación. Respuesta 200 con confirmación de envío.\n\n**Seguridad:** Tokens JWT con expiración (15min access, 7días refresh), cookies httpOnly, rate limiting en endpoints críticos."
+			"description": "Sistema de autenticación completo con JWT y refresh tokens para hive.\n\n**📝 Registro de Usuarios:**\n• POST /register - Registro diferenciado por roles (persona/empresa/parque_industrial). Requiere email, password, roleKey y campos específicos según rol. Respuesta 201 con datos de usuario o 422 para errores de validación.\n\n**🔑 Autenticación:**\n• POST /login - Login con email/password. Respuesta 200 con tokens JWT en cookies httpOnly y datos de usuario.\n• POST /google - Login con Google OAuth. Requiere token de Google. Respuesta 200 con sesión creada.\n• GET /verify - Verificar token actual. Requiere Bearer token. Respuesta 200 con datos de usuario o 401 si inválido.\n• POST /refresh - Renovar tokens usando refresh token en cookies. Respuesta 200 con nuevos tokens.\n• POST /logout - Cerrar sesión y revocar tokens. Requiere autenticación. Respuesta 200 con confirmación.\n\n**✉️ Verificación de Email:**\n• POST /verify-email - Verificar email con token enviado por correo. Requiere token. Respuesta 200 con confirmación.\n• POST /resend-verification - Reenviar email de verificación. Respuesta 200 con confirmación de envío.\n\n**Seguridad:** Tokens JWT con expiración (15min access, 7días refresh), cookies httpOnly, rate limiting en endpoints críticos."
 		},
 		{
 			"name": "👑 Super Admin",
@@ -1558,7 +1558,7 @@
 		},
 		{
 			"key": "testEmailSuperAdmin",
-			"value": "admin@apia.com"
+			"value": "admin@hive.test"
 		},
 		{
 			"key": "testPassword",
@@ -1588,7 +1588,7 @@
 			"value": "http://localhost:3001"
 		},
 		{
-			"value": "https://testapia.grupodelsud.com"
+			"value": "https://servidor-de-prueba"
 		},
 		{
 			"key": "id_payment",

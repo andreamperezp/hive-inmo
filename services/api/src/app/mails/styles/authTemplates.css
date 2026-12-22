@@ -21,7 +21,7 @@ body {
 
 .content {
     padding: 24px 16px;
-    background-color: #E6F3F9;
+    background-color: #FDF1DA;
     min-height: calc(100vh - 200px);
 }
 
@@ -42,9 +42,9 @@ body {
     text-align: center;
     font-size: 18px;
     font-weight: bold;
-    color: #013951;
+    color: #15181B;
     margin-bottom: 8px;
-    border-bottom: 3px solid #0288C2;
+    border-bottom: 3px solid #22262A;
     padding-bottom: 8px;
 }
 
@@ -63,7 +63,7 @@ body {
 }
 
 .hashtag {
-    color: #0288C2;
+    color: #22262A;
     font-weight: 600;
 }
 
@@ -82,7 +82,7 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #013951;
+    color: #15181B;
     font-weight: bold;
     font-size: 20px;
 }
@@ -139,7 +139,7 @@ body {
     text-align: center;
     text-decoration: none;
     display: block;
-    background-color: #0288C2;
+    background-color: #22262A;
     color: #FFFFFF;
     margin: 20px 0;
 }
@@ -152,7 +152,7 @@ body {
 }
 
 .footer {
-    background-color: #0C161D;
+    background-color: #22262A;
     padding: 32px 16px;
     text-align: center;
     margin-top: auto;

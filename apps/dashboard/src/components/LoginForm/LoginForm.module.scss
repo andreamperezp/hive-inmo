@@ -19,7 +19,7 @@
   background: linear-gradient(
     180deg,
     $white-50 0%,
-    rgba(2, 136, 194, 0.12) 100%
+    rgba(245, 166, 35, 0.12) 100%
   );
 
   @media (max-width: 1024px) {
@@ -183,6 +183,15 @@
   align-items: center;
   flex-direction: column;
   gap: 16px;
+
+  // CTA ámbar con texto carbón (el fondo del formulario es carbón)
+  button[type="submit"] {
+    background-color: #F5A623 !important;
+    color: #22262A !important;
+    border-color: #F5A623 !important;
+    border-radius: 14px;
+    font-weight: 600;
+  }
 }
 
 // General error message styles

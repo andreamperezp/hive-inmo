@@ -1,4 +1,4 @@
-# 📝 APIA Social - Flujos de Usuario: Posts
+# 📝 hive - Flujos de Usuario: Posts
 
 ## 📋 Índice de Flujos
 

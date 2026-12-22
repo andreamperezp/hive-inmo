@@ -1,8 +1,9 @@
 import { asyncHandler } from '../utils/asyncHandler.js';
 import { formatAllPositionsResponse } from '../utils/responseFormatter.js';
 import databaseManager from '../../database/manager.js';
+import { HOUSE_AD_DEFAULT_CONFIG } from '../config/houseAdDefaults.js';
 
-const { AdPackage, AdPosition, ApiaAd, MinuteSlot } = databaseManager.models;
+const { AdPackage, AdPosition, HouseAd, MinuteSlot } = databaseManager.models;
 
 class AdAllPositionsController {
     /**
@@ -49,44 +50,44 @@ class AdAllPositionsController {
                 return {
                     position, ad_id: activePackage.id, asset_url: activePackage.assetUrl,
                     click_url: activePackage.clickUrl || null, duration: 60, remaining_seconds: remainingSeconds,
-                    position_name: positionData.name, dimensions: positionData.dimensions, is_apia: false,
+                    position_name: positionData.name, dimensions: positionData.dimensions, is_house: false,
                     package_title: activePackage.title, minute_of_day: minuteOfDay,
                     time_slot: this._getTimeSlotForMinute(minuteOfDay)
                 };
             } else {
-                // Obtener todos los anuncios APIA y aplicar rotación por posición
-                const apiaAds = await ApiaAd.findAll({ where: { isActive: true } });
-                const rotationIndex = (minuteOfDay + position - 1) % (apiaAds.length || 1);
-                const selectedAd = apiaAds && apiaAds.length > 0 ? apiaAds[rotationIndex] : null;
+                // Obtener todos los anuncio propio de hive y aplicar rotación por posición
+                const houseAds = await HouseAd.findAll({ where: { isActive: true } });
+                const rotationIndex = (minuteOfDay + position - 1) % (houseAds.length || 1);
+                const selectedAd = houseAds && houseAds.length > 0 ? houseAds[rotationIndex] : null;
                 const assetUrl = this._selectAssetByDimensions(selectedAd, positionData.dimensions);
 
                 return {
-                    position, ad_id: selectedAd?.id || 'apia-default',
-                    asset_url: assetUrl || 'https://apia-ads-bucket.s3.amazonaws.com/apia-default.jpg',
-                    click_url: selectedAd?.clickUrl || 'https://apia.grupodelsud.com', duration: 60,
+                    position, ad_id: selectedAd?.id || 'hive-default',
+                    asset_url: assetUrl || HOUSE_AD_DEFAULT_CONFIG.assetUrl257x257,
+                    click_url: selectedAd?.clickUrl || HOUSE_AD_DEFAULT_CONFIG.defaultClickUrl, duration: 60,
                     remaining_seconds: remainingSeconds, position_name: positionData.name,
-                    dimensions: positionData.dimensions, is_apia: true, package_title: 'APIA Institucional',
+                    dimensions: positionData.dimensions, is_house: true, package_title: 'hive',
                     minute_of_day: minuteOfDay, time_slot: this._getTimeSlotForMinute(minuteOfDay)
                 };
             }
         } catch (error) {
             return {
-                position, ad_id: 'apia-error', asset_url: 'https://apia-ads-bucket.s3.amazonaws.com/apia-default.jpg',
-                click_url: 'https://apia.grupodelsud.com', duration: 60, remaining_seconds: remainingSeconds,
-                position_name: `Posición ${position}`, dimensions: '257x257', is_apia: true,
-                package_title: 'APIA Institucional', minute_of_day: minuteOfDay,
+                position, ad_id: 'hive-error', asset_url: HOUSE_AD_DEFAULT_CONFIG.assetUrl257x257,
+                click_url: HOUSE_AD_DEFAULT_CONFIG.defaultClickUrl, duration: 60, remaining_seconds: remainingSeconds,
+                position_name: `Posición ${position}`, dimensions: '257x257', is_house: true,
+                package_title: 'hive', minute_of_day: minuteOfDay,
                 time_slot: this._getTimeSlotForMinute(minuteOfDay)
             };
         }
     }
 
-    _selectAssetByDimensions(apiaAd, dimensions) {
-        if (!apiaAd) return null;
+    _selectAssetByDimensions(houseAd, dimensions) {
+        if (!houseAd) return null;
         switch (dimensions) {
-            case '257x257': return apiaAd.assetUrl257x257;
-            case '393x524': return apiaAd.assetUrl393x524;
-            case '600x126': return apiaAd.assetUrl600x126;
-            default: return apiaAd.assetUrl257x257;
+            case '257x257': return houseAd.assetUrl257x257;
+            case '393x524': return houseAd.assetUrl393x524;
+            case '600x126': return houseAd.assetUrl600x126;
+            default: return houseAd.assetUrl257x257;
         }
     }
 

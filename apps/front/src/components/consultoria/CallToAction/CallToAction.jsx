@@ -2,7 +2,7 @@ import { AnimatedDiv } from "@/components/ui";
 import { ConsultButton } from "@/components/consultoria";
 import styles from "./CallToAction.module.scss";
 import Image from "next/image";
-import LogoRounded from "@/assets/logo-rounded.svg?url";
+import LogoRounded from "@/assets/logo.svg?url";
 
 export default function CallToAction() {
   const toTitleCase = (text = "") =>
@@ -109,7 +109,7 @@ export default function CallToAction() {
                       borderBottom:
                         index === empresasItems.length - 1
                           ? "none"
-                          : "1px solid #B1DAEC",
+                          : "1px solid #FBE2B3",
                     }}
                   >
                     <strong className={styles.itemTitle}>
@@ -154,7 +154,7 @@ export default function CallToAction() {
                       borderBottom:
                         index === parquesItems.length - 1
                           ? "none"
-                          : "1px solid #B1DAEC",
+                          : "1px solid #FBE2B3",
                     }}
                   >
                     <strong className={styles.itemTitle}>

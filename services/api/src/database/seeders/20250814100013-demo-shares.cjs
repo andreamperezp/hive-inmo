@@ -40,7 +40,7 @@ module.exports = {
         id: '110e8400-e29b-41d4-a716-446655440003',
         user_id: '550e8400-e29b-41d4-a716-446655440003', // Parque
         post_id: 'bb0e8400-e29b-41d4-a716-446655440005', // Post del Admin
-        content: 'Totalmente de acuerdo! APIA Social Platform está revolucionando la forma en que nos conectamos en el sector industrial. ¡Gracias por esta increíble herramienta! 💪',
+        content: 'Totalmente de acuerdo! hive está cambiando la forma en que nos conectamos en el sector inmobiliario. ¡Gracias por esta increíble herramienta! 💪',
         visibility: 'public',
         created_at: new Date(Date.now() - 4 * 24 * 60 * 60 * 1000),
         updated_at: new Date(Date.now() - 4 * 24 * 60 * 60 * 1000)

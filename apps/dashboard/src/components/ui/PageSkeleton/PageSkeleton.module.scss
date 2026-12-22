@@ -184,7 +184,7 @@
 }
 
 // Messages skeleton styles
-.apiaChatsMessages {
+.hiveChatsMessages {
   padding: 0 105px;
   min-height: calc(100dvh - 131px);
 
@@ -201,7 +201,7 @@
   }
 }
 
-.apiaChatRoomsMessagesSection {
+.hiveChatRoomsMessagesSection {
   max-width: 1710px;
   min-height: inherit;
   background-color: #fafafa;
@@ -224,14 +224,14 @@
   }
 }
 
-.apiaChatTitleHeader {
+.hiveChatTitleHeader {
   display: flex;
   align-items: center;
   gap: 19px;
   margin-bottom: 21px;
 }
 
-.apiaChatRoomsMessagesFilesHolder {
+.hiveChatRoomsMessagesFilesHolder {
   display: flex;
   align-items: flex-start;
   gap: 20px;
@@ -246,7 +246,7 @@
 }
 
 // Chat Rooms
-.apiaChatRooms {
+.hiveChatRooms {
   width: 100%;
   max-width: 330px;
   margin-top: 4px;
@@ -280,7 +280,7 @@
   background-color: #66666666;
 }
 
-.apiaChatRoomsList {
+.hiveChatRoomsList {
   max-height: 600px;
   overflow: hidden auto;
 
@@ -322,7 +322,7 @@
 }
 
 // Messages Area
-.apiaChatRoomMessages {
+.hiveChatRoomMessages {
   width: 100%;
   max-width: 1000px;
 
@@ -341,7 +341,7 @@
 
 .roomMessagesBubble {
   height: 530px;
-  border: 1px solid #1a365d;
+  border: 1px solid #22262A;
   border-radius: 10px;
   overflow: hidden;
 
@@ -404,7 +404,7 @@
   @media (max-width: 1200px) {
     margin: 0 12.5px;
     padding-top: 8px;
-    border-top: 1px solid #3b82f6;
+    border-top: 1px solid #C47B10;
   }
 }
 
@@ -426,7 +426,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  border: 1px solid #1a365d;
+  border: 1px solid #22262A;
   border-radius: 10px;
   overflow: hidden;
 
@@ -438,7 +438,7 @@
 }
 
 // Files Section
-.apiaChatRoomFiles {
+.hiveChatRoomFiles {
   width: 100%;
   max-width: 257px;
 

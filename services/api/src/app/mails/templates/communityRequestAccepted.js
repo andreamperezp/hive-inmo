@@ -15,7 +15,7 @@ export const communityRequestAcceptedTemplate = (
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Solicitud aceptada — APIA</title>
+    <title>Solicitud aceptada — hive</title>
     <style>
         ${loadTemplateCSS("communityRequestAccepted.css")}
     </style>
@@ -30,7 +30,7 @@ export const communityRequestAcceptedTemplate = (
                 <div class="intro">
                     ¡Excelente noticia!
                     <strong>Tu solicitud para unirte a ${communityName} fue aceptada</strong>
-                    por ${adminName} en la plataforma de APIA
+                    por ${adminName} en hive
                 </div>
                 
                 ${userBanner({
@@ -41,13 +41,13 @@ export const communityRequestAcceptedTemplate = (
                 
                 <div class="actions">
                     <a href="${
-                      process.env.FRONTEND_URL || "https://apia.com"
+                      process.env.FRONTEND_URL || "http://localhost:3000"
                     }/comunidades/mis-comunidades" class="btn btn-accept">Ver Mis Comunidades</a>
                 </div>
                 
                 <div class="note">
                     Saludos,<br />
-                    Equipo de APIA
+                    Equipo de hive
                 </div>
             </div>
             </div>

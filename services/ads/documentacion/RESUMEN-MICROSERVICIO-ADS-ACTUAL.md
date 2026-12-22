@@ -1,14 +1,14 @@
-# 📊 APIA Ads Microservice - Documentación Completa
+# 📊 hive Ads Microservice - Documentación Completa
 
-## 🌟 Bienvenido al Sistema APIA Ads
+## 🌟 Bienvenido al Sistema hive Ads
 
-Esta es la documentación técnica completa del **Microservicio APIA Ads**, un sistema publicitario revolucionario que gestiona anuncios por minutos individuales con un modelo de **slots granulares** y **precios dinámicos configurables por super admin**.
+Esta es la documentación técnica completa del **Microservicio hive Ads**, un sistema publicitario revolucionario que gestiona anuncios por minutos individuales con un modelo de **slots granulares** y **precios dinámicos configurables por super admin**.
 
 ---
 
 ## 🎯 Visión General
 
-El **Microservicio APIA Ads Simplificado** es un sistema publicitario revolucionario que gestiona anuncios por minutos individuales con un modelo de **slots granulares** y **precios dinámicos configurables por super admin**.
+El **Microservicio hive Ads Simplificado** es un sistema publicitario revolucionario que gestiona anuncios por minutos individuales con un modelo de **slots granulares** y **precios dinámicos configurables por super admin**.
 
 ## 🏗️ Arquitectura Actual
 
@@ -134,7 +134,7 @@ Buscar MinuteSlot para posición/minuto/fecha actual
     ↓
 Si tiene packageId → Devolver anuncio del cliente
     ↓
-Si packageId es null → Devolver anuncio APIA
+Si packageId es null → Devolver anuncio hive
 ```
 
 ## 🎯 Componentes Clave Actuales
@@ -143,7 +143,7 @@ Si packageId es null → Devolver anuncio APIA
 - **AdPackage**: Anuncios de clientes con posición única (integer)
 - **MinuteSlot**: Slots individuales por minuto/posición/fecha
 - **AdPosition**: Configuración de las 4 posiciones con precios dinámicos
-- **ApiaAd**: Anuncio institucional APIA
+- **HouseAd**: Anuncio institucional hive
 - **ClientCredit**: Sistema de créditos por cancelaciones
 
 ### Services Principales
@@ -312,7 +312,7 @@ for (let position = 1; position <= 4; position++) {
             minuteOfDay: minute,
             timeSlot: calculateTimeSlot(minute), // 1-4
             slotDate: today,
-            packageId: null // Disponible para APIA
+            packageId: null // Disponible para hive
         });
     }
 }
@@ -391,10 +391,10 @@ GET /api/v1/admin/:adminId/dashboard
 ✅ **Sistema de créditos**: Compensación automática por cancelaciones  
 ✅ **Estadísticas precisas**: Minutos exactos por franja horaria  
 
-### Para APIA
+### Para hive
 ✅ **Monetización máxima**: Aprovechamiento del 100% del tiempo disponible  
 ✅ **Precios dinámicos**: Configuración flexible por super admin  
-✅ **Contenido siempre presente**: Anuncios APIA cuando no hay clientes  
+✅ **Contenido siempre presente**: Anuncios hive cuando no hay clientes  
 ✅ **Sistema escalable**: Arquitectura de microservicio independiente  
 ✅ **Control granular**: Gestión por minuto individual  
 ✅ **Ingresos predecibles**: Modelo de slots garantiza ocupación  
@@ -463,7 +463,7 @@ API_VERSION=1
 # Base de Datos PostgreSQL
 DB_HOST=localhost
 DB_PORT=5432
-DB_NAME=apia_ads_simplified
+DB_NAME=hive_ads_simplified
 DB_USER=postgres
 DB_PASSWORD=password
 
@@ -471,7 +471,7 @@ DB_PASSWORD=password
 AWS_REGION=us-east-1
 AWS_ACCESS_KEY_ID=your-access-key
 AWS_SECRET_ACCESS_KEY=your-secret-key
-AWS_BUCKET_NAME=apia-ads-bucket
+AWS_BUCKET_NAME=hive-ads-bucket
 
 # Integración con Backend Principal
 BACKEND_URL=http://localhost:3000
@@ -555,7 +555,7 @@ Sistema de integración segura para confirmación automática de pagos via webho
 
 ## 📋 Resumen Ejecutivo
 
-El **Microservicio APIA Ads v1.0.2** representa una **revolución en publicidad digital** con sistemas avanzados:
+El **Microservicio hive Ads v1.0.2** representa una **revolución en publicidad digital** con sistemas avanzados:
 
 ### 🎯 **Características Core**
 - ✅ **Sistema de slots granular**: Control por minuto individual
@@ -583,7 +583,7 @@ El **Microservicio APIA Ads v1.0.2** representa una **revolución en publicidad 
 ### 🛠️ **Tecnología**
 **Node.js + PostgreSQL + AWS S3 + Socket.IO** con **SQL directo optimizado**
 
-Este sistema garantiza **monetización máxima**, **performance crítica**, **experiencia de usuario superior**, **sistemas avanzados automatizados** y **escalabilidad futura** para la plataforma APIA Social.
+Este sistema garantiza **monetización máxima**, **performance crítica**, **experiencia de usuario superior**, **sistemas avanzados automatizados** y **escalabilidad futura** para la plataforma hive.
 
 ---
 

@@ -19,7 +19,7 @@ const VolverButton = ({ className, variant = "light-blue" }) => {
       <Button
         variant={variant}
         onClick={handleVolver}
-        icon={<ArrowLeftIcon width={16} height={13} color="#0288C2" />}
+        icon={<ArrowLeftIcon width={16} height={13} color="#22262A" />}
       >
         Volver
       </Button>

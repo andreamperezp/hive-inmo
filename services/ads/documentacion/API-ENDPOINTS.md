@@ -1,4 +1,4 @@
-# APIA Ads Microservice - API Endpoints
+# hive Ads Microservice - API Endpoints
 
 ## 📋 Resumen de Endpoints
 
@@ -405,11 +405,11 @@ GET /api/v1/ads/all-positions/now
       "clientId": "uuid"
     },
     "4": {
-      "id": "apia-ad",
-      "title": "APIA Institucional",
-      "assetUrl": "https://bucket.s3.amazonaws.com/apia/institutional.jpg",
-      "clickUrl": "https://apia.com",
-      "clientId": "apia"
+      "id": "hive-ad",
+      "title": "hive Institucional",
+      "assetUrl": "https://bucket.s3.amazonaws.com/hive/institutional.jpg",
+      "clickUrl": "http://localhost:3000/",
+      "clientId": "hive"
     }
   }
 }

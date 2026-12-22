@@ -1,4 +1,4 @@
-# APIA Social Backend - Endpoints Documentation
+# hive Backend - Endpoints Documentation
 
 ## 🔐 Autenticación
 

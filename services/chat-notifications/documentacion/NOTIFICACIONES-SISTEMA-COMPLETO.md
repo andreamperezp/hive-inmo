@@ -1,4 +1,4 @@
-# APIA Social - Sistema de Notificaciones Completo
+# hive - Sistema de Notificaciones Completo
 
 ## 🔔 Funcionalidades de Notificaciones
 
@@ -828,4 +828,4 @@ export const useNotifications = () => {
 };
 ```
 
-Este sistema de notificaciones proporciona una experiencia completa y personalizable para mantener a los usuarios informados sobre toda la actividad relevante en la plataforma APIA Social.
+Este sistema de notificaciones proporciona una experiencia completa y personalizable para mantener a los usuarios informados sobre toda la actividad relevante en la plataforma hive.

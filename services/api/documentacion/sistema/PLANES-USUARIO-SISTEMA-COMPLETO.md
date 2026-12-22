@@ -1,4 +1,4 @@
-# APIA Backend - Sistema de Planes de Usuario Completo
+# hive Backend - Sistema de Planes de Usuario Completo
 
 ## 🎯 **Descripción General**
 

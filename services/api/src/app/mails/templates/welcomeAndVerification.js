@@ -8,7 +8,7 @@ import {
 } from "../components/index.js";
 
 export const welcomeAndVerificationSubject = (userName) =>
-  `¡Bienvenido a APIA, ${userName}! - Confirma tu cuenta`;
+  `¡Bienvenido a hive, ${userName}! - Confirma tu cuenta`;
 
 export const welcomeAndVerificationTemplate = (verificationUrl) => {
   return `
@@ -17,7 +17,7 @@ export const welcomeAndVerificationTemplate = (verificationUrl) => {
         <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width,initial-scale=1" />
-        <title>Bienvenido a APIA — Confirma tu cuenta</title>
+        <title>Bienvenido a hive — Confirma tu cuenta</title>
         <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;600;700&display=swap" rel="stylesheet">
         <style>
             ${loadTemplateCSS("welcomeAndVerification.css")}
@@ -39,7 +39,7 @@ export const welcomeAndVerificationTemplate = (verificationUrl) => {
                 <h2 class="title-blue">CONFIRMACIÓN DE CUENTA</h2>
                 <hr class="divider border-dark" />
                 <p class="confirm-text">
-                    ¡Estás a sólo un paso de ser parte de APIA, para confirmar tu suscripción, haz click a continuación!
+                    ¡Estás a sólo un paso de ser parte de hive, para confirmar tu suscripción, haz click a continuación!
                 </p>
                 <div class="note">
                     <a href="${verificationUrl}" class="btn btn-accept margin-button"
@@ -51,31 +51,6 @@ export const welcomeAndVerificationTemplate = (verificationUrl) => {
                 </p>
                 </div>
 
-                <!-- GALERÍA DE IMÁGENES -->
-                <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="margin:20px 0;">
-                    <tr>
-                        <!-- Imagen 1 -->
-                        <td width="50%" align="center" valign="top" style="padding:2px;">
-                        <img src="${
-                          EMAIL_ASSETS.IMG2
-                        }" alt="Evento APIA 1" width="100%" style="display:block; border-radius:6px;" />
-                        </td>
-                        <!-- Imagen 2 -->
-                        <td width="50%" align="center" valign="top" style="padding:2px;">
-                        <img src="${
-                          EMAIL_ASSETS.IMG3
-                        }" alt="Evento APIA 2" width="100%" style="display:block; border-radius:6px;" />
-                        </td>
-                    </tr>
-                    <tr>
-                        <!-- Imagen grande ocupa toda la fila -->
-                        <td colspan="2" align="center" valign="top" style="padding:2px;">
-                        <img src="${
-                          EMAIL_ASSETS.IMG1
-                        }" alt="Parque Industrial" width="100%" style="display:block; border-radius:6px;" />
-                        </td>
-                    </tr>
-                </table>
 
                 ${contactInfo()}
 

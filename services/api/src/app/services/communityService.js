@@ -1898,7 +1898,7 @@ class CommunityService {
         if (firstName) nameParts.push(firstName);
         if (lastName) nameParts.push(lastName);
 
-        return nameParts.length > 0 ? nameParts.join(' ') : 'Usuario APIA';
+        return nameParts.length > 0 ? nameParts.join(' ') : 'Usuario de hive';
     }
 
     async _processFileUpload(fileData, folder, fileName) {
@@ -1974,12 +1974,12 @@ class CommunityService {
 
     _buildUserDisplayName(user) {
         if (!user || !user.role) {
-            return user?.firstName || 'Usuario APIA';
+            return user?.firstName || 'Usuario de hive';
         }
         if (user.role.key === 'persona') {
             return `${user.firstName} ${user.lastName}`.trim();
         }
-        return user.businessProfile?.representative || user.firstName || 'Usuario APIA';
+        return user.businessProfile?.representative || user.firstName || 'Usuario de hive';
     }
 
     _getRoleDisplayName(roleKey) {

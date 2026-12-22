@@ -7,7 +7,7 @@ import {
 } from "../components/index.js";
 
 export const contactRequestSubject = (senderName) =>
-  `${senderName} quiere conectar contigo en APIA`;
+  `${senderName} quiere conectar contigo en hive`;
 
 export const contactRequestTemplate = (
   senderName,
@@ -34,7 +34,7 @@ export const contactRequestTemplate = (
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Solicitud de contacto — APIA</title>
+    <title>Solicitud de contacto — hive</title>
     <style>
         ${loadTemplateCSS("contactRequest.css")}
         ${userBannerStyles({
@@ -55,7 +55,7 @@ export const contactRequestTemplate = (
                 <div class="intro">
                     ¡Hola!
                     <strong>${senderName} ha solicitado formar parte de tu red</strong>
-                    en la plataforma de APIA
+                    en hive
                 </div>
                 
                 ${userBanner({
@@ -68,17 +68,17 @@ export const contactRequestTemplate = (
                 
                 <div class="actions">
                     <a href="${
-                      process.env.FRONTEND_URL || "https://apia.com"
+                      process.env.FRONTEND_URL || "http://localhost:3000"
                     }/red/solicitudes" class="btn btn-accept btn-accept-request">Aceptar solicitud</a>
                     <a href="${
-                      process.env.FRONTEND_URL || "https://apia.com"
+                      process.env.FRONTEND_URL || "http://localhost:3000"
                     }/red/solicitudes" class="btn btn-reject">Rechazar solicitud</a>
                 </div>
                 
                 <div class="note">
                     Esta invitación expirará en  días.<br />
                     Saludos,<br />
-                    Equipo de APIA
+                    Equipo de hive
                 </div>
             </div>
             </div>

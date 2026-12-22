@@ -1,4 +1,4 @@
-# APIA - Flujos de Usuarios y Permisos por Sección
+# hive - Flujos de Usuarios y Permisos por Sección
 
 ## 👥 **Roles de Usuario**
 
@@ -353,4 +353,4 @@ Buscar Usuarios → Enviar Solicitudes → Conectar → Interactuar → Colabora
 Descubrir → Solicitar Unirse → Participar → Crear Contenido → Moderar (si es admin) → Crecer Red
 ```
 
-Esta documentación establece claramente qué puede hacer cada tipo de usuario en cada sección de APIA, facilitando el desarrollo y la experiencia de usuario.
+Esta documentación establece claramente qué puede hacer cada tipo de usuario en cada sección de hive, facilitando el desarrollo y la experiencia de usuario.

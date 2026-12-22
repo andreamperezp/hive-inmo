@@ -29,7 +29,7 @@ module.exports = {
         linkedin_url: 'https://linkedin.com/company/innovacion-industrial',
         industrial_sectors: JSON.stringify(['Manufactura', 'Tecnología Industrial', 'Automatización']),
         bio: 'Empresa líder en soluciones industriales innovadoras con más de 20 años de experiencia',
-        statute_url: 'https://apia-bucket.s3.amazonaws.com/statutes/empresa-statute.pdf',
+        statute_url: 'http://localhost:3000/images/email/imagen-generica.png',
         created_at: new Date(),
         updated_at: new Date()
       },
@@ -47,7 +47,7 @@ module.exports = {
         linkedin_url: 'https://linkedin.com/company/parque-tecnologico',
         industrial_sectors: JSON.stringify(['Parques Industriales', 'Tecnología', 'Logística']),
         bio: 'Parque industrial moderno con infraestructura de última generación para empresas tecnológicas',
-        statute_url: 'https://apia-bucket.s3.amazonaws.com/statutes/parque-statute.pdf',
+        statute_url: 'http://localhost:3000/images/email/imagen-generica.png',
         created_at: new Date(),
         updated_at: new Date()
       }

@@ -1,4 +1,4 @@
-# 🤝 APIA - Sistema Completo de Red de Contactos
+# 🤝 hive - Sistema Completo de Red de Contactos
 
 ## 📋 **Índice**
 - [Arquitectura del Sistema](#-arquitectura-del-sistema)
@@ -17,7 +17,7 @@
 ## 🏗️ **Arquitectura del Sistema**
 
 ### **Concepto General**
-El sistema de Red de Contactos de APIA permite a los usuarios construir su red profesional mediante:
+El sistema de Red de Contactos de hive permite a los usuarios construir su red profesional mediante:
 - Envío y recepción de solicitudes de contacto
 - Gestión de conexiones establecidas
 - Descubrimiento de usuarios relevantes

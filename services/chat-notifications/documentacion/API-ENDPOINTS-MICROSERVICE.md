@@ -1,4 +1,4 @@
-# APIA Social - API Endpoints del Microservicio
+# hive - API Endpoints del Microservicio
 
 ## 🎯 Estructura de Endpoints
 
@@ -554,7 +554,7 @@ Crear múltiples notificaciones.
             "userId": "user1-uuid",
             "type": "new_post",
             "title": "Nuevo post en tu comunidad",
-            "message": "Se publicó un nuevo post en Desarrolladores APIA",
+            "message": "Se publicó un nuevo post en Desarrolladores hive",
             "data": {
                 "postId": "post-uuid",
                 "communityId": "community-uuid",
@@ -565,7 +565,7 @@ Crear múltiples notificaciones.
             "userId": "user2-uuid",
             "type": "new_post",
             "title": "Nuevo post en tu comunidad",
-            "message": "Se publicó un nuevo post en Desarrolladores APIA",
+            "message": "Se publicó un nuevo post en Desarrolladores hive",
             "data": {
                 "postId": "post-uuid",
                 "communityId": "community-uuid",
@@ -741,4 +741,4 @@ Content-Type: application/json
 }
 ```
 
-Esta documentación cubre todos los endpoints disponibles en el microservicio de Chat y Notificaciones de APIA Social.
+Esta documentación cubre todos los endpoints disponibles en el microservicio de Chat y Notificaciones de hive.

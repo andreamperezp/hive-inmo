@@ -17,9 +17,9 @@ class Mailer {
     //         to,
     //         from: {
     //             email: this.#emailSender,
-    //             name: 'APIA'
+    //             name: 'hive'
     //         },
-    //         subject: `Correo ejemplo - APIA`,
+    //         subject: `Correo ejemplo - hive`,
     //         html: messagesUnreadHtml(),
     //     };
 

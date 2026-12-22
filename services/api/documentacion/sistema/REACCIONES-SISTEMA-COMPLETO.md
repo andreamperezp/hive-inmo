@@ -1,4 +1,4 @@
-# 😍 Sistema de Reacciones - APIA Social Platform
+# 😍 Sistema de Reacciones - hive
 
 ## 📋 Índice
 1. [Visión General](#visión-general)
@@ -17,7 +17,7 @@
 ## 🎯 Visión General
 
 ### Propósito
-El sistema de reacciones de APIA permite a los usuarios expresar emociones y opiniones sobre contenido (posts y replies) mediante 5 tipos de reacciones emocionales, fomentando la interacción social y el engagement en la plataforma.
+El sistema de reacciones de hive permite a los usuarios expresar emociones y opiniones sobre contenido (posts y replies) mediante 5 tipos de reacciones emocionales, fomentando la interacción social y el engagement en la plataforma.
 
 ### Características Principales
 - **5 tipos de reacciones**: like, love, laugh, angry, sad
@@ -1597,7 +1597,7 @@ users (1) ←→ (N) reactions (N) ←→ (1) posts
 # .env.development
 DB_HOST=localhost
 DB_PORT=5432
-DB_NAME=apia_development
+DB_NAME=hive_development
 DB_USER=postgres
 DB_PASSWORD=password
 
@@ -1777,4 +1777,4 @@ recalculatePostReactions().catch(console.error);
 
 ---
 
-Esta documentación completa del sistema de reacciones proporciona toda la información necesaria para entender, desarrollar, mantener y escalar el sistema de reacciones de APIA Social Platform.
+Esta documentación completa del sistema de reacciones proporciona toda la información necesaria para entender, desarrollar, mantener y escalar el sistema de reacciones de hive.

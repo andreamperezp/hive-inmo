@@ -1,4 +1,4 @@
-# Diagrama ER - APIA Social Backend
+# Diagrama ER - hive Backend
 
 [Ver diagrama ER en Lucidchart](https://lucid.app/lucidchart/b1eb06bf-8e75-47a4-b9d4-d1f198856243/edit?viewport_loc=523%2C3513%2C5479%2C2681%2C0_0&invitationId=inv_5538dfa1-0963-4a8f-9d79-32dd6c7f49e3)
 

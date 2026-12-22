@@ -1,6 +1,6 @@
-# APIA — Monorepo (refactor inmobiliario)
+# hive — Monorepo (refactor inmobiliario)
 
-Código original de APIA Social, consolidado en un solo repositorio.
+Código original de hive, consolidado en un solo repositorio.
 La rama `main` parte del código **tal como fue entregado** (commit base).
 
 ## Estructura

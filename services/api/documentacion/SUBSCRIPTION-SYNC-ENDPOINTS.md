@@ -1,4 +1,4 @@
-# APIA Backend - Subscription Sync Endpoints
+# hive Backend - Subscription Sync Endpoints
 
 ## 🔄 Sistema de Sincronización con MercadoPago
 

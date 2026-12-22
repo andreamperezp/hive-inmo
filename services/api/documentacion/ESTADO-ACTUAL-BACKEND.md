@@ -1,4 +1,4 @@
-# 📊 Estado Actual del Backend APIA - Enero 2026
+# 📊 Estado Actual del Backend hive - Enero 2026
 
 ## 🎯 Resumen Ejecutivo
 
@@ -420,7 +420,7 @@ src/app/validators/
 - **ADS Service**: Sistema de anuncios publicitarios
   - Endpoint específico: POST /ads/payments/create
   - Notificación automática tras pago aprobado
-  - API Key: apia-ads-secret-key-2024
+  - API Key: cambiar-esta-clave
 - **Chat & Notification Service**: Mensajería y notificaciones en tiempo real
   - Validación de acceso a chat
   - Notificaciones push automáticas

@@ -383,7 +383,7 @@ class EmailService {
   _buildEmailMessage(to, subject, html) {
     return {
       to,
-      from: process.env.FROM_EMAIL || "noreply@apia.com",
+      from: process.env.FROM_EMAIL || "noreply@localhost",
       subject,
       html,
     };

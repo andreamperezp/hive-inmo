@@ -1,4 +1,4 @@
-# Apia Social - IA Microservice
+# hive - IA Microservice
 
 
 
@@ -15,14 +15,14 @@ Already a pro? Just edit this README.md and make it your own. Want to make it ea
 
 ```
 cd existing_repo
-git remote add origin http://srv674661.hstgr.cloud/delsud/apia/apia-social-ia-microservice.git
+git remote add origin <repositorio>
 git branch -M main
 git push -uf origin main
 ```
 
 ## Integrate with your tools
 
-- [ ] [Set up project integrations](http://srv674661.hstgr.cloud/delsud/apia/apia-social-ia-microservice/-/settings/integrations)
+- [ ] [Set up project integrations](<repositorio>)
 
 ## Collaborate with your team
 

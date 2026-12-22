@@ -1,8 +1,8 @@
-# APIA Ads Microservice - Sistema de Integración de Pagos Completo
+# hive Ads Microservice - Sistema de Integración de Pagos Completo
 
 ## 🎯 **Descripción General**
 
-Sistema completo de integración de pagos entre el microservicio ADS y el backend principal de APIA, con confirmación automática via webhooks y procesamiento seguro.
+Sistema completo de integración de pagos entre el microservicio ADS y el backend principal de hive, con confirmación automática via webhooks y procesamiento seguro.
 
 ## 🔄 **Arquitectura de Integración**
 
@@ -77,7 +77,7 @@ Crear Ad → Crear Preferencia → Procesar Pago → Confirmar → Notificar →
 // middlewares/internalAuth.js
 export const internalAuth = (req, res, next) => {
   const providedKey = req.headers['x-api-key'];
-  const expectedKey = process.env.API_KEY; // apia-ads-secret-key-2024
+  const expectedKey = process.env.API_KEY; // cambiar-esta-clave
   
   if (!providedKey) {
     return res.status(401).json({
@@ -102,7 +102,7 @@ export const internalAuth = (req, res, next) => {
 ### **Configuración de Seguridad**
 ```javascript
 // Variables de entorno requeridas
-API_KEY=apia-ads-secret-key-2024
+API_KEY=cambiar-esta-clave
 BACKEND_URL=http://localhost:3000
 INTERNAL_ENDPOINTS_ENABLED=true
 ```
@@ -192,7 +192,7 @@ class InternalController {
       success: true,
       message: 'Endpoints internos funcionando correctamente',
       timestamp: new Date().toISOString(),
-      service: 'APIA Ads Microservice',
+      service: 'hive Ads Microservice',
       version: '1.0.2'
     });
   });
@@ -280,7 +280,7 @@ const notifyAdsService = async (paymentData) => {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'x-api-key': process.env.ADS_SERVICE_API_KEY // apia-ads-secret-key-2024
+        'x-api-key': process.env.ADS_SERVICE_API_KEY // cambiar-esta-clave
       },
       body: JSON.stringify({
         adId: paymentData.referenceId,

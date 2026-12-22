@@ -1,8 +1,8 @@
-# APIA Ads Microservice - Optimizaciones de Performance
+# hive Ads Microservice - Optimizaciones de Performance
 
 ## 🚀 **Mejoras Críticas de Performance (Enero 2025)**
 
-El microservicio APIA Ads ha sido **completamente optimizado** logrando mejoras del **80-90%** en operaciones críticas, especialmente en la creación de anuncios y asignación de slots.
+El microservicio hive Ads ha sido **completamente optimizado** logrando mejoras del **80-90%** en operaciones críticas, especialmente en la creación de anuncios y asignación de slots.
 
 ---
 
@@ -434,7 +434,7 @@ Las optimizaciones implementadas han logrado:
 - ✅ **Escalabilidad** preparada para crecimiento exponencial
 - ✅ **Confiabilidad** y estabilidad del sistema
 
-El microservicio APIA Ads ahora opera con **performance crítica** y está preparado para manejar **alto volumen** de operaciones concurrentes sin degradación de performance.
+El microservicio hive Ads ahora opera con **performance crítica** y está preparado para manejar **alto volumen** de operaciones concurrentes sin degradación de performance.
 
 ---
 

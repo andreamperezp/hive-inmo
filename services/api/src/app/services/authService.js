@@ -233,7 +233,7 @@ class AuthService {
         if (roleKey === 'persona') {
             return `${user.firstName} ${user.lastName}`.trim();
         }
-        return user.firstName || 'Usuario APIA';
+        return user.firstName || 'Usuario de hive';
     }
 
     async _createAdminChatRoom(userId) {

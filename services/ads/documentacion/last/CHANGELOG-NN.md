@@ -1,4 +1,4 @@
-# Changelog - APIA Ads Simplified Microservice
+# Changelog - hive Ads Simplified Microservice
 
 ## [Unreleased]
 
@@ -145,7 +145,7 @@
 - **Precios simplificados**: Tarifas fijas sin multiplicadores complejos [12-11-2025]
 
 ### Changed - Postman Collection
-- **Nueva collection**: APIA_Ads_Simplified.postman_collection.json con 23 endpoints [12-11-2025]
+- **Nueva collection**: hive_Ads_Simplified.postman_collection.json con 23 endpoints [12-11-2025]
 - **Organización por categorías**: User Ads, Admin Ads, System endpoints [12-11-2025]
 - **Ejemplos actualizados**: Requests con nuevo formato de fechas específicas [12-11-2025]
 - **Variables simplificadas**: Menos variables de entorno requeridas [12-11-2025]
@@ -153,7 +153,7 @@
 ### Removed - Limpieza de Código Legacy
 - **Sistema de bloques**: Eliminado AdBlock, AdBlockItem, BlockConfig [12-11-2025]
 - **Posiciones dinámicas**: Eliminado AdPosition, ahora 4 posiciones fijas [12-11-2025]
-- **Configuraciones complejas**: Eliminado ApiaConfig y configuraciones variables [12-11-2025]
+- **Configuraciones complejas**: Eliminado HouseAdConfig y configuraciones variables [12-11-2025]
 - **Cron jobs**: Eliminado GenerateBlocks y CleanupExpired [12-11-2025]
 - **WebSocket**: Eliminado Socket.IO y notificaciones en tiempo real [12-11-2025]
 - **Endpoints legacy**: Eliminados todos los endpoints del sistema anterior [12-11-2025]

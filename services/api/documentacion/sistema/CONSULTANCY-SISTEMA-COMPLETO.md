@@ -1,4 +1,4 @@
-# 💼 APIA - Sistema Completo de Consultorías Empresariales
+# 💼 hive - Sistema Completo de Consultorías Empresariales
 
 ## 📋 **Índice**
 - [Arquitectura del Sistema](#-arquitectura-del-sistema)
@@ -16,7 +16,7 @@
 ## 🏗️ **Arquitectura del Sistema**
 
 ### **Concepto General**
-El sistema de consultorías de APIA permite a empresas y parques industriales ofrecer servicios de consultoría especializada, mientras que personas y otras empresas pueden solicitar estos servicios a través de una plataforma integrada de mensajería.
+El sistema de consultorías de hive permite a empresas y parques industriales ofrecer servicios de consultoría especializada, mientras que personas y otras empresas pueden solicitar estos servicios a través de una plataforma integrada de mensajería.
 
 ### **Roles del Sistema**
 - **Proveedor**: Empresa/Parque que ofrece consultorías (control total de sus ofertas)

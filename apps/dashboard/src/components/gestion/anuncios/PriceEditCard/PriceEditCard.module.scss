@@ -85,7 +85,7 @@
   font-weight: 600;
   font-style: SemiBold;
   font-size: 14px;
-  color: #0c161d;
+  color: #22262A;
   line-height: 100%;
   letter-spacing: 0%;
   vertical-align: middle;
@@ -115,13 +115,13 @@
       border-radius: 5px;
       font-size: 16px;
       font-weight: 400;
-      color: #0c161d;
+      color: #22262A;
       transition: all 0.2s ease;
 
       &:focus {
         outline: none;
-        border-color: #0288c2;
-        box-shadow: 0 0 0 2px rgba(2, 136, 194, 0.2);
+        border-color: #22262A;
+        box-shadow: 0 0 0 2px rgba(245, 166, 35, 0.35);
       }
     }
   }
@@ -159,7 +159,7 @@
   :global {
     .input {
       background-color: #eeeeee;
-      color: #0c161d;
+      color: #22262A;
       cursor: default;
       padding-right: 40px;
     }
@@ -170,7 +170,7 @@
   :global {
     .input {
       background-color: #ffffff;
-      border-color: #0288c2;
+      border-color: #22262A;
       padding-right: 60px;
     }
   }
@@ -231,7 +231,7 @@
   right: auto;
 
   svg {
-    color: #0c161d;
+    color: #22262A;
   }
 }
 
@@ -240,6 +240,6 @@
   right: auto;
 
   svg {
-    color: #0c161d;
+    color: #22262A;
   }
 }

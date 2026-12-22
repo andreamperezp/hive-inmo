@@ -6,7 +6,7 @@ import { emailFooter, emailLogo } from "../components/index.js";
  * Warning notification email template
  */
 export const warningNotificationSubject = (warningType) =>
-  `Advertencia del Sistema - ${warningType} - APIA`;
+  `Advertencia del Sistema - ${warningType} - hive`;
 
 export const warningNotificationTemplate = (
   userName,
@@ -21,7 +21,7 @@ export const warningNotificationTemplate = (
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Advertencia del Sistema — APIA</title>
+    <title>Advertencia del Sistema — hive</title>
     <style>
         ${loadTemplateCSS("baseTemplate.css")}
         ${loadTemplateCSS("warningNotification.css")}

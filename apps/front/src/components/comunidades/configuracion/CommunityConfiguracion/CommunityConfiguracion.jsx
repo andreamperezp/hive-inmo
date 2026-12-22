@@ -15,6 +15,7 @@ import { canAddUsersToCommuni } from "../../../../constants/communityPermissions
 import { useProfile } from "@/contexts/ProfileContext";
 import { canCreatePrivateCommunity } from "@/constants/communityLimits";
 import HelpVIsivility from "../HelpVIsivility/HelpVIsivility";
+import { SUPPORT_EMAIL } from "@/constants/features";
 
 /**
  * Community configuration component
@@ -407,15 +408,17 @@ export default function CommunityConfiguracion({ community, isOwner = false }) {
             isOwner={isOwner}
           />
           <div className={styles.supportBox}>
-            <p className={styles.supportText}>
-              Si tenés inconvenientes comunicate a{" "}
-              <a
-                href="mailto:mailsoporte@apia.com.ar"
-                className={styles.supportLink}
-              >
-                mailsoporte@apia.com.ar
-              </a>
-            </p>
+            {SUPPORT_EMAIL && (
+              <p className={styles.supportText}>
+                Si tenés inconvenientes comunicate a{" "}
+                <a
+                  href={`mailto:${SUPPORT_EMAIL}`}
+                  className={styles.supportLink}
+                >
+                  {SUPPORT_EMAIL}
+                </a>
+              </p>
+            )}
           </div>
           {isOwner === true && <button
             type="button"

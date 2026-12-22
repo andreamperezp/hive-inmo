@@ -9,7 +9,7 @@ import PaymentInfoCard from "../cards/PaymentInfoCard/PaymentInfoCard";
 import CancelSubscriptionModal from "@/components/settings/CancelSubscriptionModal/CancelSubscriptionModal";
 import { clientApi } from "@/lib/api";
 import { useToast } from "@/contexts";
-import { PAYMENTS_ENABLED } from "@/constants/features";
+import { PAYMENTS_ENABLED, SUPPORT_EMAIL } from "@/constants/features";
 
 /**
  * @param {{
@@ -135,10 +135,10 @@ export default function SettingsClient({ profile }) {
             <p className={styles.supportText}>
               Si tenés inconvenientes con la suscripción o el pago comunicate a{" "}
               <a
-                href="mailto:mailsoporte@apia.com.ar"
+                href={`mailto:${SUPPORT_EMAIL}`}
                 className={styles.supportLink}
               >
-                mailsoporte@apia.com.ar
+                {SUPPORT_EMAIL}
               </a>
             </p>
           </div>

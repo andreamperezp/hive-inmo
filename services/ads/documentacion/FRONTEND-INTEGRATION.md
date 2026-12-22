@@ -1,4 +1,4 @@
-# APIA Ads Microservice - Integración Frontend
+# hive Ads Microservice - Integración Frontend
 
 ## 🌐 Visión General
 
@@ -725,7 +725,7 @@ const AdPlayer = ({ position }) => {
                 ) : (
                     <div className="no-ad">
                         <p>No hay anuncio programado</p>
-                        <small>Mostrando contenido APIA</small>
+                        <small>Mostrando contenido hive</small>
                     </div>
                 )}
             </div>
@@ -1197,4 +1197,4 @@ const App = () => {
 };
 ```
 
-Esta guía de integración frontend proporciona todo lo necesario para implementar una interfaz completa y robusta con el microservicio APIA Ads simplificado.
+Esta guía de integración frontend proporciona todo lo necesario para implementar una interfaz completa y robusta con el microservicio hive Ads simplificado.

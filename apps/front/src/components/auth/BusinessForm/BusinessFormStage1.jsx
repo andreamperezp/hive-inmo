@@ -26,7 +26,7 @@ export default function BusinessFormStage1({
               placeholder={
                 formData.accountType === "industrial"
                   ? "Nombre del parque industrial"
-                  : "Delsud"
+                  : "Nombre de la empresa"
               }
               required
               error={errors.nombre}

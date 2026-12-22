@@ -411,7 +411,7 @@ class CommunityController {
         );
         res.setHeader(
             'Content-Disposition',
-            'attachment; filename=plantilla_importacion_apia.xlsx'
+            'attachment; filename=plantilla_importacion_hive.xlsx'
         );
 
         res.send(buffer);

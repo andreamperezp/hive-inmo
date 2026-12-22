@@ -1,4 +1,4 @@
-// Proxy opcional hacia un backend remoto (ej. entorno de prueba apiatest).
+// Proxy opcional hacia un backend remoto (ej. el entorno de prueba).
 // Si API_PROXY_TARGET está definido, el navegador llama a /api/v1 en el mismo
 // origen (localhost) y Next.js reenvía al backend. Así se evitan CORS y las
 // cookies SameSite=Strict quedan en localhost.
@@ -30,7 +30,7 @@ const nextConfig = {
     remotePatterns: [
       {
         protocol: 'https',
-        hostname: 'apia-plataform.s3.sa-east-1.amazonaws.com',
+        hostname: '**.amazonaws.com',
         pathname: '/**',
       },
       // Entorno de prueba: archivos en Cloudflare R2 e imágenes demo de Unsplash

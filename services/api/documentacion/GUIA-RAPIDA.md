@@ -1,4 +1,4 @@
-# 🚀 Guía Rápida de Inicio - APIA Backend
+# 🚀 Guía Rápida de Inicio - hive Backend
 
 ## 👋 Bienvenido al Equipo
 
@@ -26,8 +26,8 @@ Esta guía te ayudará a configurar tu entorno de desarrollo y entender la estru
 
 ### 1. Clonar el Repositorio
 ```bash
-git clone git@srv674661.hstgr.cloud:delsud/apia/apia-social-back.git
-cd apia-social-back
+git clone <repositorio>
+cd hive-social-back
 ```
 
 ### 2. Instalar Dependencias
@@ -47,7 +47,7 @@ nano .env
 #### Variables Obligatorias
 ```env
 # Base de datos
-DB_NAME=apia_social
+DB_NAME=hive_social
 DB_USER=postgres
 DB_PASSWORD=tu_password
 DB_HOST=localhost
@@ -64,7 +64,7 @@ AWS_BUCKET_NAME=tu_bucket
 
 # SendGrid
 SENDGRID_API_KEY=tu_api_key
-SENDGRID_FROM_EMAIL=noreply@apia.com
+SENDGRID_FROM_EMAIL=noreply@hive.test
 
 # MercadoPago
 MP_ACCESS_TOKEN=tu_access_token
@@ -84,7 +84,7 @@ GOOGLE_CLIENT_SECRET=tu_client_secret
 psql -U postgres
 
 # Crear base de datos
-CREATE DATABASE apia_social;
+CREATE DATABASE hive_social;
 
 # Salir
 \q
@@ -117,7 +117,7 @@ El servidor estará disponible en `http://localhost:3001`
 
 ### Carpetas Principales
 ```
-apia-social-back/
+hive-social-back/
 ├── src/
 │   ├── app/                    # Código de la aplicación
 │   │   ├── config/            # Configuraciones
@@ -361,8 +361,8 @@ npm run version:major    # Incrementar major (1.0.0 → 2.0.0)
 - **comunidades.md** - Comunidades
 
 ### Postman Collections
-- `1. APIA Social Backend.postman_collection.json`
-- `2. APIA Social Backend (Super Admin).postman_collection.json`
+- `1. hive Backend.postman_collection.json`
+- `2. hive Backend (Super Admin).postman_collection.json`
 
 ---
 

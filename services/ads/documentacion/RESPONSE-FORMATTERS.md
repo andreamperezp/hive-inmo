@@ -1,8 +1,8 @@
-# APIA Ads Microservice - Response Formatters
+# hive Ads Microservice - Response Formatters
 
 ## 🎯 **Sistema de Formatters Centralizados**
 
-El microservicio APIA Ads implementa un **sistema centralizado de Response Formatters** que garantiza consistencia, mantenibilidad y escalabilidad en todas las respuestas de la API.
+El microservicio hive Ads implementa un **sistema centralizado de Response Formatters** que garantiza consistencia, mantenibilidad y escalabilidad en todas las respuestas de la API.
 
 ### ✅ **Beneficios del Sistema**
 - **Consistencia**: Estructura uniforme en todas las respuestas
@@ -189,8 +189,8 @@ export const formatPositionAdResponse = (adData) => {
         position: adData.position,
         position_name: adData.position_name,
         dimensions: adData.dimensions,
-        is_apia: adData.is_apia,
-        package_title: adData.package_title || 'APIA Institucional',
+        is_house: adData.is_house,
+        package_title: adData.package_title || 'hive Institucional',
         minute_of_day: adData.minute_of_day,
         time_slot: adData.time_slot
     };
@@ -426,4 +426,4 @@ return formatAdResponse(ad);
 }
 ```
 
-Este sistema de Response Formatters garantiza **consistencia total**, **mantenibilidad extrema** y **performance optimizada** en todas las respuestas del microservicio APIA Ads.
+Este sistema de Response Formatters garantiza **consistencia total**, **mantenibilidad extrema** y **performance optimizada** en todas las respuestas del microservicio hive Ads.

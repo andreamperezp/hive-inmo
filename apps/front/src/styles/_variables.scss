@@ -23,7 +23,7 @@ $font-datos: var(--font-mono), "JetBrains Mono", monospace;
 $radius-card: 14px;
 $ease-hive: cubic-bezier(0.22, 1, 0.36, 1);
 
-// ═══════════════ ALIAS HEREDADOS (APIA) ═══════════════
+// ═══════════════ ALIAS HEREDADOS (nombres de variables anteriores) ═══════════════
 // Los componentes todavía usan estos nombres. Apuntan a los tokens Hive
 // para que el cambio de marca se propague sin tocar cada archivo.
 // Ir migrando a los nombres $hive-* en el refactor.

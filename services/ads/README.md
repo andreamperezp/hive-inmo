@@ -1,8 +1,8 @@
-# 🚀 APIA Ads Microservice - Sistema Publicitario Avanzado
+# 🚀 hive Ads Microservice - Sistema Publicitario Avanzado
 
 ## 🌟 Descripción General
 
-**APIA Ads Microservice** es un sistema publicitario revolucionario que gestiona anuncios por minutos individuales con slots granulares, precios dinámicos y sistemas avanzados de tiempo real.
+**hive Ads Microservice** es un sistema publicitario revolucionario que gestiona anuncios por minutos individuales con slots granulares, precios dinámicos y sistemas avanzados de tiempo real.
 
 ## ⚡ Características Principales
 
@@ -43,7 +43,7 @@ AWS S3 (Assets) + Cron Jobs + Socket.IO
 ```bash
 # Clonar repositorio
 git clone <repository-url>
-cd apia-social-ads-microservice
+cd hive-social-ads-microservice
 
 # Instalar dependencias
 npm install
@@ -71,7 +71,7 @@ NODE_ENV=development
 # Base de Datos
 DB_HOST=localhost
 DB_PORT=5432
-DB_NAME=apia_ads_simplified
+DB_NAME=hive_ads_simplified
 DB_USER=postgres
 DB_PASSWORD=password
 
@@ -79,11 +79,11 @@ DB_PASSWORD=password
 AWS_REGION=us-east-1
 AWS_ACCESS_KEY_ID=your-access-key
 AWS_SECRET_ACCESS_KEY=your-secret-key
-AWS_BUCKET_NAME=apia-ads-bucket
+AWS_BUCKET_NAME=hive-ads-bucket
 
 # Integración
 BACKEND_URL=http://localhost:3000
-API_KEY=apia-ads-secret-key-2024
+API_KEY=cambiar-esta-clave
 ```
 
 ## 📋 Endpoints Principales
@@ -174,7 +174,7 @@ GET    /api/v1/internal/health             # Health check interno
 ## 📚 Documentación
 
 ### Documentación Principal
-- [📊 Resumen Completo](./documentacion/RESUMEN-MICROSERVICIO-APIA-ADS-ACTUAL.md)
+- [📊 Resumen Completo](./documentacion/RESUMEN-MICROSERVICIO-ADS-ACTUAL.md)
 - [📋 API Endpoints](./documentacion/API-ENDPOINTS.md)
 - [🏗️ Arquitectura](./documentacion/ARCHITECTURE.md)
 - [🗄️ Database Schema](./documentacion/DATABASE-SCHEMA.md)
@@ -219,7 +219,7 @@ npm run db:reset     # Reset completo de BD
 ### Base de Datos
 ```bash
 # Crear base de datos
-createdb apia_ads_simplified
+createdb hive_ads_simplified
 
 # Ejecutar migraciones
 npm run db:migrate
@@ -254,8 +254,8 @@ NODE_ENV=production npm start
 NODE_ENV=production
 PORT=3003
 DB_SSL=true
-CORS_ORIGIN=https://apia.social
-WEBSOCKET_CORS_ORIGIN=https://apia.social
+CORS_ORIGIN=http://localhost:3000/
+WEBSOCKET_CORS_ORIGIN=http://localhost:3000/
 ```
 
 ## 📊 Monitoreo
@@ -281,13 +281,13 @@ WEBSOCKET_CORS_ORIGIN=https://apia.social
 
 ## 📄 Licencia
 
-Este proyecto es propiedad de APIA Social Platform.
+Este proyecto es propiedad de hive.
 
 ## 📞 Soporte
 
 Para dudas técnicas o contribuciones:
-- 📧 **Email**: dev@apia.com
-- 📱 **Slack**: #apia-ads-microservice
+- 📧 **Email**: dev@hive.test
+- 📱 **Slack**: #hive-ads-microservice
 - 🐛 **Issues**: GitHub Issues
 
 ---

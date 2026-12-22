@@ -1,4 +1,4 @@
-# APIA Ads Microservice - Sistema de Créditos Completo
+# hive Ads Microservice - Sistema de Créditos Completo
 
 ## 🎯 **Descripción General**
 
@@ -461,7 +461,7 @@ const priceCalculation = {
 - ✅ Transparencia total en créditos disponibles
 - ✅ Flexibilidad para cambiar estrategias publicitarias
 
-### **Para APIA**
+### **Para hive**
 - ✅ Retención de clientes insatisfechos
 - ✅ Incentivo para reinversión en publicidad
 - ✅ Reducción de solicitudes de reembolso

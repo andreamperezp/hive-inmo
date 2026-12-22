@@ -90,7 +90,7 @@ grep -c "^### " documentacion/API-ENDPOINTS.md
 
 ### 4.1 Iniciar Servidor
 ```bash
-cd apia-social-ads-microservice
+cd hive-social-ads-microservice
 npm install
 npm run dev
 ```
@@ -134,7 +134,7 @@ curl -X GET "http://localhost:3003/api/v1/user/ads/credits?clientId=550e8400-e29
 
 ### 5.1 Abrir Postman Collection
 ```bash
-# Archivo: 4. APIA - Microservice - Anuncios.postman_collection.json
+# Archivo: 4. hive - Microservice - Anuncios.postman_collection.json
 ```
 
 ### 5.2 Cambios Necesarios
@@ -158,7 +158,7 @@ curl -X GET "http://localhost:3003/api/v1/user/ads/credits?clientId=550e8400-e29
 ```bash
 # Guardar cambios en Postman
 # Exportar como JSON
-# Reemplazar archivo: 4. APIA - Microservice - Anuncios.postman_collection.json
+# Reemplazar archivo: 4. hive - Microservice - Anuncios.postman_collection.json
 ```
 
 ---

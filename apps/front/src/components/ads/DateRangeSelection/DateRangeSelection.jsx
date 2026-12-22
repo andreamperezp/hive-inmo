@@ -418,7 +418,7 @@ export default function DateRangeSelection({ pricingData }) {
             label="Valor del anuncio"
             value={displayPriceValue}
             readOnly
-            style={{ backgroundColor: "#E6F3F9", color: "#15181B", opacity: 1 }}
+            style={{ backgroundColor: "#FDF1DA", color: "#15181B", opacity: 1 }}
             aria-live="polite"
             error={priceError}
           />

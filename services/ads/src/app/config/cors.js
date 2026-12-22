@@ -6,12 +6,8 @@ export const allowedOrigins = [
     'http://localhost:2125',
     'http://localhost:5173',
     'http://127.0.0.1:3000',
-    'https://apia.grupodelsud.com',
-    'https://testapia.grupodelsud.com',
-    'https://testpanelapia.grupodelsud.com',
-    'https://ads.testapia.grupodelsud.com',
-    'https://panelapia.grupodelsud.com',
-    'https://bannerservicio.apia.grupodelsud.com'
+    // Dominios extra (web y panel publicados), separados por coma
+    ...(process.env.ALLOWED_ORIGINS || '').split(',').map((o) => o.trim()).filter(Boolean)
 ];
 
 // Configuración CORS para Express

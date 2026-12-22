@@ -1,4 +1,4 @@
-# 🏢 APIA - Sistema Completo de Comunidades
+# 🏢 hive - Sistema Completo de Comunidades
 
 ## 📋 **Índice**
 - [Arquitectura del Sistema](#-arquitectura-del-sistema)
@@ -16,7 +16,7 @@
 ## 🏗️ **Arquitectura del Sistema**
 
 ### **Concepto General**
-El sistema de comunidades de APIA permite a empresas y parques industriales crear espacios colaborativos donde pueden:
+El sistema de comunidades de hive permite a empresas y parques industriales crear espacios colaborativos donde pueden:
 - Conectar con profesionales y otras empresas
 - Compartir contenido especializado
 - Gestionar miembros y administradores
@@ -1388,7 +1388,7 @@ await logCommunityAction('MEMBER_APPROVED', adminId, communityId, {
 
 ## 🔗 **DOCUMENTACIÓN RELACIONADA**
 
-- **[Permisos por Rol y Plan](../APIA-PERMISOS-DOCUMENTO.txt)** - Matriz completa de permisos
+- **[Permisos por Rol y Plan](../PERMISOS-DOCUMENTO.txt)** - Matriz completa de permisos
 - **[Control de Acceso por Planes](./PLANES-CONTROL-ACCESO.md)** - Implementación técnica de middlewares
 - **[Sistema de Roles](./ROLES-SISTEMA-COMPLETO.md)** - Roles y permisos por tipo de usuario
 

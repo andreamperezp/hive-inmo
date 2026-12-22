@@ -1,4 +1,4 @@
-# 🌱 APIA - Sistema Completo de Seeders
+# 🌱 hive - Sistema Completo de Seeders
 
 ## 📋 **Índice**
 - [Arquitectura de Seeders](#-arquitectura-de-seeders)
@@ -15,7 +15,7 @@
 ## 🏗️ **Arquitectura de Seeders**
 
 ### **Concepto General**
-Los seeders de APIA proporcionan datos de demostración realistas y seguros para:
+Los seeders de hive proporcionan datos de demostración realistas y seguros para:
 - **Desarrollo local**: Datos consistentes para todos los desarrolladores
 - **Testing**: Datos predecibles para pruebas automatizadas
 - **Demos**: Escenarios completos para presentaciones
@@ -134,7 +134,7 @@ communities → community_admins
 
 ### **1. Roles Base (20250814100001)**
 ```javascript
-// 4 roles del sistema APIA
+// 4 roles del sistema hive
 const roles = [
     { id: 1, key: 'persona', name: 'Persona', description: 'Usuario individual' },
     { id: 2, key: 'empresa', name: 'Empresa', description: 'Entidad comercial' },
@@ -209,7 +209,7 @@ const posts = [
         id: '550e8400-e29b-41d4-a716-446655440203',
         user_id: '550e8400-e29b-41d4-a716-446655440002', // María González
         content: 'Nueva línea de producción instalada en nuestra planta. #Industria40',
-        media_url: 'https://apia-bucket.s3.amazonaws.com/posts/demo-factory.jpg',
+        media_url: 'https://hive-bucket.s3.amazonaws.com/posts/demo-factory.jpg',
         visibility: 'public'
     }
     // ... más posts
@@ -539,12 +539,12 @@ npm run db:seed:undo:specific 20250902000003-demo-community-invitations.cjs
 sequelize-cli db:seed:status
 
 # Verificar datos en BD
-psql -d apia_development -c "SELECT COUNT(*) FROM users;"
-psql -d apia_development -c "SELECT COUNT(*) FROM posts;"
-psql -d apia_development -c "SELECT COUNT(*) FROM communities;"
+psql -d hive_development -c "SELECT COUNT(*) FROM users;"
+psql -d hive_development -c "SELECT COUNT(*) FROM posts;"
+psql -d hive_development -c "SELECT COUNT(*) FROM communities;"
 
 # Verificar integridad referencial
-psql -d apia_development -c "
+psql -d hive_development -c "
 SELECT 
     p.id, p.content, u.email 
 FROM posts p 
@@ -614,4 +614,4 @@ logSeederExecution('demo-users', 'up', duration, users.length);
 
 ---
 
-**Total del Sistema:** 16 seeders, 100+ registros, datos realistas para desarrollo, testing y demos completos del ecosistema APIA.
+**Total del Sistema:** 16 seeders, 100+ registros, datos realistas para desarrollo, testing y demos completos del ecosistema hive.

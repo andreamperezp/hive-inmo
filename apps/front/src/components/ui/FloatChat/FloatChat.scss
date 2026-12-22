@@ -48,7 +48,7 @@
           font-family: $font-roboto;
           font-size: 17px;
           font-weight: 400;
-          color: #0c161d;
+          color: #22262A;
         }
 
         .unread-indicator {
@@ -140,7 +140,7 @@
         }
       }
 
-      .apia-chat-rooms-list {
+      .hive-chat-rooms-list {
         max-height: 82%;
         overflow: hidden auto;
 
@@ -209,7 +209,7 @@
             p {
               font-size: 12px;
               font-weight: 400;
-              color: #5f78b1;
+              color: #6E747A;
               text-transform: capitalize;
             }
 
@@ -783,7 +783,7 @@
       display: flex;
       flex-direction: column;
 
-      .apia-chat-rooms-list {
+      .hive-chat-rooms-list {
         flex: 1;
         padding: 0;
         gap: 0;

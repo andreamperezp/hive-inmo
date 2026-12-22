@@ -1,4 +1,4 @@
-# APIA Ads Microservice - Sistema WebSocket Completo
+# hive Ads Microservice - Sistema WebSocket Completo
 
 ## 🎯 **Descripción General**
 
@@ -51,11 +51,11 @@ Cron Job (cada minuto) → adBroadcastService → Socket.IO → Frontend
       "currentMinute": 630,
       "timeSlot": 2,
       "ad": {
-        "id": "apia-default",
-        "title": "APIA Social Platform",
-        "assetUrl": "https://bucket.s3.amazonaws.com/apia-default.jpg",
-        "clickUrl": "https://apia.social",
-        "type": "apia"
+        "id": "hive-default",
+        "title": "hive",
+        "assetUrl": "https://bucket.s3.amazonaws.com/hive-default.jpg",
+        "clickUrl": "http://localhost:3000/",
+        "type": "hive"
       }
     },
     {
@@ -75,11 +75,11 @@ Cron Job (cada minuto) → adBroadcastService → Socket.IO → Frontend
       "currentMinute": 630,
       "timeSlot": 2,
       "ad": {
-        "id": "apia-default",
-        "title": "APIA Social Platform",
-        "assetUrl": "https://bucket.s3.amazonaws.com/apia-default.jpg",
-        "clickUrl": "https://apia.social",
-        "type": "apia"
+        "id": "hive-default",
+        "title": "hive",
+        "assetUrl": "https://bucket.s3.amazonaws.com/hive-default.jpg",
+        "clickUrl": "http://localhost:3000/",
+        "type": "hive"
       }
     }
   ]
@@ -190,7 +190,7 @@ export const configureSocket = (server) => {
     
     // Enviar datos inmediatamente al conectar
     socket.emit('welcome', {
-      message: 'Conectado al sistema de anuncios APIA',
+      message: 'Conectado al sistema de anuncios hive',
       timestamp: new Date().toISOString()
     });
 
@@ -224,7 +224,7 @@ export const configureSocket = (server) => {
         "title": "Título del anuncio",
         "assetUrl": "https://...",
         "clickUrl": "https://...",
-        "type": "client|apia"
+        "type": "client|hive"
       }
     }
   ]
@@ -237,7 +237,7 @@ export const configureSocket = (server) => {
 **Payload:**
 ```json
 {
-  "message": "Conectado al sistema de anuncios APIA",
+  "message": "Conectado al sistema de anuncios hive",
   "timestamp": "2025-01-28T10:30:45.123Z"
 }
 ```
@@ -368,10 +368,10 @@ socket.on('allAdsUpdate', (data) => {
       `;
       adContainer.onclick = () => window.open(position.ad.clickUrl);
     } else {
-      // Mostrar anuncio APIA por defecto
+      // Mostrar anuncio hive por defecto
       adContainer.innerHTML = `
-        <img src="${position.ad.assetUrl}" alt="APIA Social">
-        <h3>APIA Social Platform</h3>
+        <img src="${position.ad.assetUrl}" alt="hive">
+        <h3>hive</h3>
       `;
     }
   });
@@ -392,7 +392,7 @@ socket.on('allAdsUpdate', (data) => {
 
 ### **Configuración CORS**
 - **Desarrollo**: `origin: true` (permite cualquier origen)
-- **Producción**: `origin: ['https://apia.social', 'https://admin.apia.social']`
+- **Producción**: `origin: ['http://localhost:3000/', 'http://localhost:3000/']`
 
 ### **Rate Limiting**
 ```javascript
@@ -432,4 +432,4 @@ io.use((socket, next) => {
 - ✅ Sincronización mejorada entre posiciones
 - ✅ Escalabilidad para múltiples clientes
 
-Este sistema WebSocket proporciona una experiencia de anuncios en tiempo real optimizada y eficiente para la plataforma APIA.
+Este sistema WebSocket proporciona una experiencia de anuncios en tiempo real optimizada y eficiente para la plataforma hive.

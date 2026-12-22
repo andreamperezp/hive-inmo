@@ -164,7 +164,7 @@ const ChatMessagesSection = React.memo(
   }) => {
     return (
       <article
-        className={`apia-chat-room-messages ${chatSelected ? "show-chat" : ""}`}
+        className={`hive-chat-room-messages ${chatSelected ? "show-chat" : ""}`}
       >
         {chatSelected ? (
           <>
@@ -1424,19 +1424,19 @@ const ChatRoomsMessageSection = () => {
   ]);
 
   return (
-    <section className="apia-chat-rooms-messages-section container-padding">
-      <div className="apia-chat-title-header">
+    <section className="hive-chat-rooms-messages-section container-padding">
+      <div className="hive-chat-title-header">
         <h1>Mensajes</h1>
         {totalUnreadMessages > 0 && (
-          <div className="apia-chat-title-unread-messages">
+          <div className="hive-chat-title-unread-messages">
             {totalUnreadMessages}
           </div>
         )}
       </div>
 
-      <div className="apia-chat-rooms-messages-files-holder">
+      <div className="hive-chat-rooms-messages-files-holder">
         {/* CHAT ROOMS */}
-        <article className="apia-chat-rooms">
+        <article className="hive-chat-rooms">
           <ChatRoomsToolbar
             query={roomsQuery}
             onQueryChange={setRoomsQuery}
@@ -1444,7 +1444,7 @@ const ChatRoomsMessageSection = () => {
             onOnlyUnreadChange={setOnlyUnreadRooms}
           />
 
-          <div ref={roomListRef} className="apia-chat-rooms-list">
+          <div ref={roomListRef} className="hive-chat-rooms-list">
             {chatRoomsMemoized}
           </div>
 
@@ -1490,7 +1490,7 @@ const ChatRoomsMessageSection = () => {
         {/* CHAT FILES */}
         {chatSelected && (
           <article
-            className={`apia-chat-room-files ${
+            className={`hive-chat-room-files ${
               openChatFiles ? "show-chat-files" : ""
             }`}
           >

@@ -1,8 +1,8 @@
-# APIA Backend - Sistema de Debug Completo
+# hive Backend - Sistema de Debug Completo
 
 ## 🎯 **Descripción General**
 
-Sistema completo de debugging y monitoreo avanzado para desarrollo y diagnóstico del backend APIA Social Platform.
+Sistema completo de debugging y monitoreo avanzado para desarrollo y diagnóstico del backend hive.
 
 ## 🔧 **Endpoints de Debug**
 
@@ -31,7 +31,7 @@ Sistema completo de debugging y monitoreo avanzado para desarrollo y diagnóstic
   "database": {
     "status": "connected",
     "host": "localhost:5432",
-    "database": "apia_social_dev",
+    "database": "hive_social_dev",
     "pool": {
       "total": 20,
       "idle": 15,
@@ -65,7 +65,7 @@ Sistema completo de debugging y monitoreo avanzado para desarrollo y diagnóstic
     "status": "healthy",
     "host": "localhost",
     "port": 5432,
-    "database": "apia_social_dev",
+    "database": "hive_social_dev",
     "ssl": false
   },
   "pool": {
@@ -414,4 +414,4 @@ if (process.env.NODE_ENV === 'development') {
 - ✅ Análisis de logs centralizados
 - ✅ Métricas de sistema
 
-Este sistema de debug proporciona herramientas completas para el desarrollo y mantenimiento del backend APIA.
+Este sistema de debug proporciona herramientas completas para el desarrollo y mantenimiento del backend hive.

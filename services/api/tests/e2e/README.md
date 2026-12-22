@@ -1,4 +1,4 @@
-# E2E Tests - APIA Backend
+# E2E Tests - hive Backend
 
 ## 🎯 Propósito
 
@@ -65,7 +65,7 @@ Los E2E tests usan `.env.test` con:
 
 ```env
 NODE_ENV=test
-DB_NAME=apia_test
+DB_NAME=hive_test
 DB_USER=postgres
 DB_PASSWORD=password
 DB_HOST=localhost
@@ -148,4 +148,4 @@ tests/e2e/
 └── files-flow.test.js     # 📋 Planificado
 ```
 
-Esta configuración garantiza tests E2E robustos y mantenibles para validar la funcionalidad completa del backend APIA.
+Esta configuración garantiza tests E2E robustos y mantenibles para validar la funcionalidad completa del backend hive.

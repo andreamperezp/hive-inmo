@@ -1,8 +1,8 @@
 {
 	"info": {
 		"_postman_id": "6e4d7672-be06-4628-a77c-c9e1df046c21",
-		"name": "1. APIA Social Backend",
-		"description": "Colección completa de la API APIA Social Backend con autenticación JWT, sistema social completo, perfiles diferenciados, gestión de archivos, comentarios, replies, reacciones, comunidades y red de contactos.",
+		"name": "1. hive Backend",
+		"description": "Colección completa de la API hive Backend con autenticación JWT, sistema social completo, perfiles diferenciados, gestión de archivos, comentarios, replies, reacciones, comunidades y red de contactos.",
 		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
 		"_exporter_id": "46483562",
 		"_collection_link": "https://sistemas-6917646.postman.co/workspace/Sistemas's-Workspace~c6c55c4e-8a7c-4740-8dd8-6c144568d0d5/collection/46483562-6e4d7672-be06-4628-a77c-c9e1df046c21?action=share&source=collection_link&creator=46483562"
@@ -436,7 +436,7 @@
 					"response": []
 				}
 			],
-			"description": "Sistema de autenticación completo con JWT y refresh tokens para APIA Social Platform.\n\n**📝 Registro de Usuarios:**\n• POST /register - Registro diferenciado por roles (persona/empresa/parque_industrial). Requiere email, password, roleKey y campos específicos según rol. Respuesta 201 con datos de usuario o 422 para errores de validación.\n\n**🔑 Autenticación:**\n• POST /login - Login con email/password. Respuesta 200 con tokens JWT en cookies httpOnly y datos de usuario.\n• POST /google - Login con Google OAuth. Requiere token de Google. Respuesta 200 con sesión creada.\n• GET /verify - Verificar token actual. Requiere Bearer token. Respuesta 200 con datos de usuario o 401 si inválido.\n• POST /refresh - Renovar tokens usando refresh token en cookies. Respuesta 200 con nuevos tokens.\n• POST /logout - Cerrar sesión y revocar tokens. Requiere autenticación. Respuesta 200 con confirmación.\n\n**✉️ Verificación de Email:**\n• POST /verify-email - Verificar email con token enviado por correo. Requiere token. Respuesta 200 con confirmación.\n• POST /resend-verification - Reenviar email de verificación. Respuesta 200 con confirmación de envío.\n\n**Seguridad:** Tokens JWT con expiración (15min access, 7días refresh), cookies httpOnly, rate limiting en endpoints críticos."
+			"description": "Sistema de autenticación completo con JWT y refresh tokens para hive.\n\n**📝 Registro de Usuarios:**\n• POST /register - Registro diferenciado por roles (persona/empresa/parque_industrial). Requiere email, password, roleKey y campos específicos según rol. Respuesta 201 con datos de usuario o 422 para errores de validación.\n\n**🔑 Autenticación:**\n• POST /login - Login con email/password. Respuesta 200 con tokens JWT en cookies httpOnly y datos de usuario.\n• POST /google - Login con Google OAuth. Requiere token de Google. Respuesta 200 con sesión creada.\n• GET /verify - Verificar token actual. Requiere Bearer token. Respuesta 200 con datos de usuario o 401 si inválido.\n• POST /refresh - Renovar tokens usando refresh token en cookies. Respuesta 200 con nuevos tokens.\n• POST /logout - Cerrar sesión y revocar tokens. Requiere autenticación. Respuesta 200 con confirmación.\n\n**✉️ Verificación de Email:**\n• POST /verify-email - Verificar email con token enviado por correo. Requiere token. Respuesta 200 con confirmación.\n• POST /resend-verification - Reenviar email de verificación. Respuesta 200 con confirmación de envío.\n\n**Seguridad:** Tokens JWT con expiración (15min access, 7días refresh), cookies httpOnly, rate limiting en endpoints críticos."
 		},
 		{
 			"name": "🔑 Recuperación de Contraseña",
@@ -1133,7 +1133,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n  \"content\": \"¡Hola mundo! Este es mi primer post en APIA 🚀\",\n  \"visibility\": \"public\",\n  \"linkPreview\": {\n    \"url\": \"https://ejemplo.com/articulo\",\n    \"title\": \"Título del artículo interesante\",\n    \"description\": \"Esta es una descripción breve del contenido del artículo\",\n    \"image\": \"https://ejemplo.com/images/articulo-preview.jpg\",\n    \"favicon\": \"https://ejemplo.com/favicon.ico\",\n    \"domain\": \"ejemplo.com\"\n  },\n  \"mediaFile\": \"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD...\"\n}"
+							"raw": "{\n  \"content\": \"¡Hola mundo! Este es mi primer post en hive 🚀\",\n  \"visibility\": \"public\",\n  \"linkPreview\": {\n    \"url\": \"https://ejemplo.com/articulo\",\n    \"title\": \"Título del artículo interesante\",\n    \"description\": \"Esta es una descripción breve del contenido del artículo\",\n    \"image\": \"https://ejemplo.com/images/articulo-preview.jpg\",\n    \"favicon\": \"https://ejemplo.com/favicon.ico\",\n    \"domain\": \"ejemplo.com\"\n  },\n  \"mediaFile\": \"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD...\"\n}"
 						},
 						"url": {
 							"raw": "{{base_url}}/api/{{version}}/posts",
@@ -1385,7 +1385,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n  \"content\": \"¡Hola mundo! Este es mi primer post en APIA 🚀\",\n  \"visibility\": \"public\",\n  \"mediaFile\": \"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD...\",\n  \"communityId\": \"{{community_id}}\"\n}"
+							"raw": "{\n  \"content\": \"¡Hola mundo! Este es mi primer post en hive 🚀\",\n  \"visibility\": \"public\",\n  \"mediaFile\": \"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD...\",\n  \"communityId\": \"{{community_id}}\"\n}"
 						},
 						"url": {
 							"raw": "{{base_url}}/api/{{version}}/posts",
@@ -1504,7 +1504,7 @@
 					"response": []
 				}
 			],
-			"description": "Sistema de publicaciones con contenido multimedia y control de visibilidad para la red social APIA.\n\n**✍️ Creación y Edición:**\n• POST /posts - Crear nuevo post. Requiere content o mediaFile (base64). Visibilidad: public/private/connections. Respuesta 201 con post creado.\n• PATCH /posts/:id - Editar post propio. Solo content y visibility modificables. Respuesta 200 con post actualizado o 403 si no es propietario.\n• DELETE /posts/:id - Eliminar post (soft delete). Solo propietario. Respuesta 200 con confirmación.\n\n**📄 Consulta de Posts:**\n• GET /posts - Listar posts del feed privado con paginación. Requiere autenticación. Respuesta 200 con array de posts y metadatos.\n• GET /posts/:id - Obtener post específico con detalles completos. Respuesta 200 con post y autor o 404 si no existe.\n\n**Características:** Upload de imágenes a AWS S3, contenido hasta 5000 caracteres, soft delete, filtros de visibilidad, paginación optimizada."
+			"description": "Sistema de publicaciones con contenido multimedia y control de visibilidad para la red social hive.\n\n**✍️ Creación y Edición:**\n• POST /posts - Crear nuevo post. Requiere content o mediaFile (base64). Visibilidad: public/private/connections. Respuesta 201 con post creado.\n• PATCH /posts/:id - Editar post propio. Solo content y visibility modificables. Respuesta 200 con post actualizado o 403 si no es propietario.\n• DELETE /posts/:id - Eliminar post (soft delete). Solo propietario. Respuesta 200 con confirmación.\n\n**📄 Consulta de Posts:**\n• GET /posts - Listar posts del feed privado con paginación. Requiere autenticación. Respuesta 200 con array de posts y metadatos.\n• GET /posts/:id - Obtener post específico con detalles completos. Respuesta 200 con post y autor o 404 si no existe.\n\n**Características:** Upload de imágenes a AWS S3, contenido hasta 5000 caracteres, soft delete, filtros de visibilidad, paginación optimizada."
 		},
 		{
 			"name": "💬 Comentarios",
@@ -1703,7 +1703,7 @@
 					"response": []
 				}
 			],
-			"description": "Sistema de comentarios jerárquico con replies y gestión completa para posts de APIA Social.\n\n**📝 Gestión de Comentarios:**\n• GET /posts/:id/comments - Obtener comentarios de un post con paginación. Respuesta 200 con array de comentarios y autores.\n• POST /posts/:id/comments - Crear comentario en post. Requiere content (1-1000 chars). Respuesta 201 con comentario creado.\n• PATCH /comments/:id - Editar comentario propio. Solo content modificable. Respuesta 200 con comentario actualizado.\n• DELETE /comments/:id - Eliminar comentario (soft delete). Solo propietario. Respuesta 200 con confirmación.\n\n**🔄 Sistema de Replies:**\n• GET /comments/:id/replies - Obtener respuestas a un comentario con paginación. Respuesta 200 con replies anidados.\n• POST /comments/:id/replies - Crear respuesta a comentario. Requiere content. Respuesta 201 con reply creado.\n\n**Características:** Comentarios jerárquicos, soft delete, validación de contenido, notificaciones automáticas, paginación optimizada."
+			"description": "Sistema de comentarios jerárquico con replies y gestión completa para posts de hive.\n\n**📝 Gestión de Comentarios:**\n• GET /posts/:id/comments - Obtener comentarios de un post con paginación. Respuesta 200 con array de comentarios y autores.\n• POST /posts/:id/comments - Crear comentario en post. Requiere content (1-1000 chars). Respuesta 201 con comentario creado.\n• PATCH /comments/:id - Editar comentario propio. Solo content modificable. Respuesta 200 con comentario actualizado.\n• DELETE /comments/:id - Eliminar comentario (soft delete). Solo propietario. Respuesta 200 con confirmación.\n\n**🔄 Sistema de Replies:**\n• GET /comments/:id/replies - Obtener respuestas a un comentario con paginación. Respuesta 200 con replies anidados.\n• POST /comments/:id/replies - Crear respuesta a comentario. Requiere content. Respuesta 201 con reply creado.\n\n**Características:** Comentarios jerárquicos, soft delete, validación de contenido, notificaciones automáticas, paginación optimizada."
 		},
 		{
 			"name": "💬 Replies (Respuestas)",
@@ -2170,7 +2170,7 @@
 					"response": []
 				}
 			],
-			"description": "Sistema completo de compartir posts con comentarios opcionales y gestión de visibilidad para APIA Social Platform.\n\n**📤 Compartir Posts:**\n• POST /posts/:id/share - Compartir post de otro usuario con comentario opcional. Requiere postId válido, comment opcional (máx 1000 chars) y visibility (public/private/connections). Respuesta 201 con share creado. Validaciones: no compartir posts propios, no duplicar shares.\n\n**📋 Gestión de Shares:**\n• GET /users/:id/shares - Ver posts compartidos por usuario específico con paginación. Respuesta 200 con array de shares y datos completos del post original y autor.\n• GET /profile/me/shares - Ver mis posts compartidos con paginación. Requiere autenticación. Respuesta 200 con shares propios.\n• GET /shares/:id - Obtener share específico con detalles completos. Respuesta 200 con share, usuario que compartió y post original.\n• DELETE /shares/:id - Eliminar share propio (soft delete). Solo el usuario que compartió puede eliminar. Respuesta 200 con confirmación.\n\n**🌍 Integración con Feed:**\nLos shares aparecen automáticamente mezclados con posts originales en GET /feed, ordenados cronológicamente. Cada share incluye comentario del usuario, datos del post original y autor original.\n\n**Características:** Comentarios opcionales al compartir, control de visibilidad, soft delete, validación de duplicados, integración completa con el feed social."
+			"description": "Sistema completo de compartir posts con comentarios opcionales y gestión de visibilidad para hive.\n\n**📤 Compartir Posts:**\n• POST /posts/:id/share - Compartir post de otro usuario con comentario opcional. Requiere postId válido, comment opcional (máx 1000 chars) y visibility (public/private/connections). Respuesta 201 con share creado. Validaciones: no compartir posts propios, no duplicar shares.\n\n**📋 Gestión de Shares:**\n• GET /users/:id/shares - Ver posts compartidos por usuario específico con paginación. Respuesta 200 con array de shares y datos completos del post original y autor.\n• GET /profile/me/shares - Ver mis posts compartidos con paginación. Requiere autenticación. Respuesta 200 con shares propios.\n• GET /shares/:id - Obtener share específico con detalles completos. Respuesta 200 con share, usuario que compartió y post original.\n• DELETE /shares/:id - Eliminar share propio (soft delete). Solo el usuario que compartió puede eliminar. Respuesta 200 con confirmación.\n\n**🌍 Integración con Feed:**\nLos shares aparecen automáticamente mezclados con posts originales en GET /feed, ordenados cronológicamente. Cada share incluye comentario del usuario, datos del post original y autor original.\n\n**Características:** Comentarios opcionales al compartir, control de visibilidad, soft delete, validación de duplicados, integración completa con el feed social."
 		},
 		{
 			"name": "😍 Reacciones",
@@ -3132,7 +3132,7 @@
 					"response": []
 				}
 			],
-			"description": "Sistema completo de red de contactos entre usuarios de APIA Social Platform.\n\n**📨 Solicitudes de Contacto:**\n• POST /requests - Enviar solicitud (requiere receiverId y mensaje opcional). Respuesta 201 con datos de solicitud creada o 400/409 para errores.\n• GET /requests/received - Listar solicitudes recibidas con filtros de estado y paginación. Respuesta 200 con array de solicitudes.\n• GET /requests/sent - Listar solicitudes enviadas para gestionar cancelaciones. Respuesta 200 con array de solicitudes.\n• PATCH /requests/:id - Aceptar/rechazar solicitudes (solo receptor). Requiere status: 'accepted'/'rejected'. Respuesta 200 con solicitud actualizada.\n• DELETE /requests/:id - Cancelar solicitud enviada (solo emisor). Respuesta 200 con confirmación.\n\n**👥 Gestión de Contactos:**\n• GET /contacts - Listar contactos confirmados con paginación. Respuesta 200 con array de contactos y datos de perfil.\n• DELETE /contacts/:id - Eliminar contacto existente (bidireccional). Respuesta 200 con confirmación.\n\n**🔍 Descubrimiento:**\n• GET /status/:userId - Ver estado de conexión con usuario específico. Respuesta 200 con status: 'connected'/'pending'/'none'.\n• GET /suggestions - Sugerencias personalizadas excluyendo contactos existentes. Respuesta 200 con usuarios sugeridos.\n• GET /available - Usuarios disponibles para conectar con paginación. Respuesta 200 con lista de usuarios.\n\n**Autenticación:** Todos los endpoints requieren Bearer token. **Validaciones:** UUIDs válidos, paginación 1-100, no auto-solicitudes."
+			"description": "Sistema completo de red de contactos entre usuarios de hive.\n\n**📨 Solicitudes de Contacto:**\n• POST /requests - Enviar solicitud (requiere receiverId y mensaje opcional). Respuesta 201 con datos de solicitud creada o 400/409 para errores.\n• GET /requests/received - Listar solicitudes recibidas con filtros de estado y paginación. Respuesta 200 con array de solicitudes.\n• GET /requests/sent - Listar solicitudes enviadas para gestionar cancelaciones. Respuesta 200 con array de solicitudes.\n• PATCH /requests/:id - Aceptar/rechazar solicitudes (solo receptor). Requiere status: 'accepted'/'rejected'. Respuesta 200 con solicitud actualizada.\n• DELETE /requests/:id - Cancelar solicitud enviada (solo emisor). Respuesta 200 con confirmación.\n\n**👥 Gestión de Contactos:**\n• GET /contacts - Listar contactos confirmados con paginación. Respuesta 200 con array de contactos y datos de perfil.\n• DELETE /contacts/:id - Eliminar contacto existente (bidireccional). Respuesta 200 con confirmación.\n\n**🔍 Descubrimiento:**\n• GET /status/:userId - Ver estado de conexión con usuario específico. Respuesta 200 con status: 'connected'/'pending'/'none'.\n• GET /suggestions - Sugerencias personalizadas excluyendo contactos existentes. Respuesta 200 con usuarios sugeridos.\n• GET /available - Usuarios disponibles para conectar con paginación. Respuesta 200 con lista de usuarios.\n\n**Autenticación:** Todos los endpoints requieren Bearer token. **Validaciones:** UUIDs válidos, paginación 1-100, no auto-solicitudes."
 		},
 		{
 			"name": "🏢 Comunidades",
@@ -4919,7 +4919,7 @@
 		},
 		{
 			"key": "test_url",
-			"value": "testapia.grupodelsud.com"
+			"value": "servidor-de-prueba"
 		},
 		{
 			"key": "version",

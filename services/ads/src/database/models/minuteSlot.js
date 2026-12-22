@@ -32,7 +32,7 @@ const MinuteSlotModel = (sequelize) => {
         // Paquete asignado a este minuto
         packageId: {
             type: DataTypes.UUID,
-            allowNull: true // null = minuto disponible para APIA
+            allowNull: true // null = minuto disponible para el anuncio propio de hive
         },
         // Fecha para la cual es válido este slot
         slotDate: {

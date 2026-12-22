@@ -477,7 +477,7 @@ class AdSimpleService {
         try {
             const backendUrl = process.env.BACKEND_URL || 'http://localhost:3000';
             const apiVersion = process.env.VERSION || '1';
-            const security = process.env.SECURITY_KEY || 'apia-microservice-secret';
+            const security = process.env.SECURITY_KEY;
             
             const url = `${backendUrl}/api/v${apiVersion}/users/get-users-chat?security=${security}&id=${clientId}`;
             const response = await fetch(url);

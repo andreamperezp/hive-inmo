@@ -93,18 +93,18 @@
   font-weight: 600;
 }
 
-.delsudLogo {
+.devLogo {
   display: flex;
   align-items: center;
   gap: 0.25rem;
 }
 
-.delsudSymbol {
+.devSymbol {
   font-size: 1rem;
   color: $dark-blue;
 }
 
-.delsudText {
+.devText {
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -121,7 +121,7 @@
   max-height: 30px;
 }
 
-.apiaText {
+.brandText {
   display: block;
   font-size: 1.5rem;
   font-weight: 700;
@@ -144,8 +144,8 @@
   }
 }
 
-/* Force APiA logo to render in black regardless of inline SVG fills */
-.apiaIcon {
+/* Force brand logo to render in black regardless of inline SVG fills */
+.brandIcon {
   display: inline-block;
   max-height: 38px;
   path {

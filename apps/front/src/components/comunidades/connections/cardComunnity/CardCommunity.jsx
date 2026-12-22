@@ -235,7 +235,7 @@ export const CardComunnity = ({
                   textOverflow: "ellipsis",
                   whiteSpace: "nowrap",
                   overflow: "hidden",
-                  color: "#0c161d",
+                  color: "#22262A",
                 }}
               >
                 <SettingLineIcon />

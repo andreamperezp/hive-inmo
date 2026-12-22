@@ -1,11 +1,11 @@
-# APIA Ads Microservice - Database Schema
+# hive Ads Microservice - Database Schema
 
 ## 🗄️ Visión General
 
 Base de datos **completamente simplificada** con 4 modelos principales que manejan el sistema de slots por minuto.
 
 ### 📊 Métricas de Optimización
-- **Modelos**: 5 modelos optimizados (AdPackage, MinuteSlot, AdPosition, ApiaAd, ClientCredit)
+- **Modelos**: 5 modelos optimizados (AdPackage, MinuteSlot, AdPosition, HouseAd, ClientCredit)
 - **Tablas**: 5 tablas principales con índices críticos
 - **Queries**: SQL directo para operaciones masivas
 - **Performance**: 80-90% mejora en creación de anuncios
@@ -88,7 +88,7 @@ CREATE INDEX idx_minute_slots_position_date ON minute_slots (position, slot_date
 - `position`: Posición del anuncio (1-4)
 - `minute_of_day`: Minuto específico del día (0-1439)
 - `time_slot`: Franja horaria (1=Madrugada, 2=Mañana, 3=Tarde, 4=Noche)
-- `package_id`: Anuncio asignado (NULL = disponible para APIA)
+- `package_id`: Anuncio asignado (NULL = disponible para hive)
 - `slot_date`: Fecha específica del slot
 - `distribution_type`: Tipo de distribución (premium/standard)
 
@@ -114,15 +114,15 @@ INSERT INTO ad_positions (position, name, price_per_minute, description) VALUES
 (4, 'Básica', 6.67, 'Posición básica con visibilidad estándar');
 ```
 
-### 4. **ApiaAd** - Anuncio Institucional
-Anuncio de APIA para llenar slots vacíos.
+### 4. **HouseAd** - Anuncio Institucional
+Anuncio de hive para llenar slots vacíos.
 
 ```sql
-CREATE TABLE apia_ads (
+CREATE TABLE hive_ads (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    title VARCHAR(255) NOT NULL DEFAULT 'APIA - Plataforma Industrial',
+    title VARCHAR(255) NOT NULL DEFAULT 'hive - Plataforma Industrial',
     asset_url VARCHAR(512) NOT NULL,
-    click_url VARCHAR(512) DEFAULT 'https://apia.com',
+    click_url VARCHAR(512) DEFAULT 'http://localhost:3000/',
     is_active BOOLEAN NOT NULL DEFAULT true,
     description TEXT,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
@@ -207,7 +207,7 @@ CREATE INDEX idx_client_credits_is_used ON client_credits (is_used);
 └─────────────────────────────────────┘
 
 ┌─────────────────────────────────────┐
-│              ApiaAd                 │
+│              HouseAd                 │
 ├─────────────────────────────────────┤
 │ id (UUID) [PK]                      │
 │ title (VARCHAR 255)                 │
@@ -234,7 +234,7 @@ CREATE INDEX idx_client_credits_is_used ON client_credits (is_used);
    - Tabla de configuración sin relaciones FK
    - Referenciada por `position` en AdPackage y MinuteSlot
 
-3. **ApiaAd** (Independiente)
+3. **HouseAd** (Independiente)
    - Anuncio institucional sin relaciones FK
    - Usado cuando `package_id` es NULL en MinuteSlot
 
@@ -343,9 +343,9 @@ ORDER BY position, time_slot;
 
 5. **20250128100005-simplify-ad-system.cjs**
    ```javascript
-   // Crear ad_positions y apia_ads
+   // Crear ad_positions y hive_ads
    await queryInterface.createTable('ad_positions', { /* ... */ });
-   await queryInterface.createTable('apia_ads', { /* ... */ });
+   await queryInterface.createTable('hive_ads', { /* ... */ });
    ```
 
 6. **20250128100006-single-position-per-ad.cjs**
@@ -556,7 +556,7 @@ ALTER TABLE ad_packages SET (autovacuum_analyze_scale_factor = 0.05);
 - Tamaño total: ~500 KB
 
 **AdPosition**: 4 registros fijos (~2 KB)
-**ApiaAd**: 1-5 registros (~5 KB)
+**HouseAd**: 1-5 registros (~5 KB)
 
 ### Crecimiento Proyectado
 - **Año 1**: ~320 MB
@@ -571,11 +571,11 @@ ALTER TABLE ad_packages SET (autovacuum_analyze_scale_factor = 0.05);
 ### Estrategia de Backup
 ```sql
 -- Backup completo diario
-pg_dump -h localhost -U postgres -d apia_ads_simplified > backup_$(date +%Y%m%d).sql
+pg_dump -h localhost -U postgres -d hive_ads_simplified > backup_$(date +%Y%m%d).sql
 
 -- Backup incremental por tabla crítica
-pg_dump -h localhost -U postgres -d apia_ads_simplified -t minute_slots > slots_backup.sql
-pg_dump -h localhost -U postgres -d apia_ads_simplified -t ad_packages > packages_backup.sql
+pg_dump -h localhost -U postgres -d hive_ads_simplified -t minute_slots > slots_backup.sql
+pg_dump -h localhost -U postgres -d hive_ads_simplified -t ad_packages > packages_backup.sql
 ```
 
 ### Recovery Point Objective (RPO)
@@ -588,4 +588,4 @@ pg_dump -h localhost -U postgres -d apia_ads_simplified -t ad_packages > package
 - **Solo lectura**: 5 minutos máximo
 - **Funcionalidad básica**: 15 minutos máximo
 
-Esta estructura de base de datos optimizada garantiza performance crítica, escalabilidad y mantenibilidad óptima para el sistema de anuncios APIA con mejoras del 80-90% en operaciones críticas.
+Esta estructura de base de datos optimizada garantiza performance crítica, escalabilidad y mantenibilidad óptima para el sistema de anuncios hive con mejoras del 80-90% en operaciones críticas.

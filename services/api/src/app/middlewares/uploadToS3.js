@@ -146,7 +146,7 @@ const uploadToS3 = async (subFolderName, base64File, name) => {
     // S3 upload parameters
     const params = {
       Bucket: process.env.AWS_BUCKET_NAME,
-      Key: `apia/${subFolderName}/${name}-${Date.now()}.${extension}`,
+      Key: `hive/${subFolderName}/${name}-${Date.now()}.${extension}`,
       Body: fileBuffer,
       ContentType: contentType,
     };

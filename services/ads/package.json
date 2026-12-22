@@ -1,7 +1,7 @@
 {
-  "name": "apia-social-ads-microservice",
+  "name": "hive-ads",
   "version": "1.0.0",
-  "description": "APIA Social Ads Management Microservice",
+  "description": "Microservicio de anuncios de hive",
   "type": "module",
   "main": "server.js",
   "scripts": {
@@ -56,12 +56,11 @@
     "jest": "^29.7.0"
   },
   "keywords": [
-    "apia",
     "ads",
     "microservice",
     "nodejs",
     "express"
   ],
-  "author": "APIA Team",
+  "author": "hive",
   "license": "MIT"
 }

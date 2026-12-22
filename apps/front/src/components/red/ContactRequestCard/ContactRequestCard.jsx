@@ -38,7 +38,7 @@ export default function ContactRequestCard({
   bannerUrl,
   description = "Emmelie is a traditional book-worm and has always been from a young age. She is a housekeeper mom with two kids and she has a lot of time to read and relax.\n\nEmmelie tends to casually browse books in a bookstore but she usually has a hard time finding the right one and spends a lot of time browsing.",
   phone = "+54 9 221 123 45 85",
-  email = "contacto1@apia.com.ar",
+  email = "",
   data1 = "ejemplodato1",
   data2 = "ejemplootrodato",
   message,

@@ -1,4 +1,4 @@
-# 🤝 APIA Social - Flujos de Usuario: Red de Contactos
+# 🤝 hive - Flujos de Usuario: Red de Contactos
 
 ## 📋 Índice de Flujos
 
@@ -362,4 +362,4 @@ Usuario → GET /api/v1/contacts/status/:userId
 - Manejo de estados optimistas
 - Rollback en caso de errores
 
-Este documento proporciona una guía completa de todos los flujos de usuario para el sistema de red de contactos del backend de APIA Social.
+Este documento proporciona una guía completa de todos los flujos de usuario para el sistema de red de contactos del backend de hive.

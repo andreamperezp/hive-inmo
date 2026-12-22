@@ -1,4 +1,4 @@
-# Changelog - APIA Ads Microservice
+# Changelog - hive Ads Microservice
 
 ## [Unreleased]
 
@@ -8,7 +8,7 @@
 
 ### Added
 - Sistema de anuncios por defecto con rotación automática [12-12-2024]
-- Configuración centralizada de anuncios en apiaDefaults.js (APIA, HUS, ELEMENTOS, ELEMENTAL, DESARROLLOS) [12-12-2024]
+- Configuración centralizada de anuncios en houseAdDefaults.js (hive, HUS, ELEMENTOS, ELEMENTAL, DESARROLLOS) [12-12-2024]
 - Seeders individuales por empresa para mejor gestión granular [12-12-2024]
 - Rotación inteligente basada en minuto del día para distribución equitativa [12-12-2024]
 - DatabaseManager actualizado para crear múltiples anuncios por defecto automáticamente [12-12-2024]
@@ -31,7 +31,7 @@
 - Función formatPaymentResponse() para manejo inteligente de initPoint según entorno [28-01-2025]
 
 ### Changed
-- Implementar rotación de anuncios APIA y mejorar lógica de selección en el servicio de reproducción [12-12-2024]
+- Implementar rotación de anuncios hive y mejorar lógica de selección en el servicio de reproducción [12-12-2024]
 - Lógica de estados: Ahora se calculan dinámicamente basado en startDate, endDate y fecha actual [28-01-2025]
 - Endpoint GET /admin/:adminId: Filtro por estado ahora usa estados dinámicos [28-01-2025]
 - Endpoint GET /user/ads: Filtro por estado ahora usa estados dinámicos [28-01-2025]
@@ -55,7 +55,7 @@
 - Actualización automática de paymentStatus tras confirmación de pago [26-11-2025]
 - Asignación automática de slots cuando pago es aprobado [26-11-2025]
 - Controlador internalController para manejo de webhooks internos [26-11-2025]
-- Rutas internas protegidas con API Key existente (apia-ads-secret-key-2024) [26-11-2025]
+- Rutas internas protegidas con API Key existente (cambiar-esta-clave) [26-11-2025]
 - Sistema de Response Formatters: 10 formatters centralizados para consistencia total [28-01-2025]
 - Modelo ClientCredit: Sistema de créditos por cancelaciones de anuncios pagados [28-01-2025]
 - Endpoint GET /api/v1/user/ads/credits: Consultar créditos disponibles [28-01-2025]
@@ -204,7 +204,7 @@
 ## [1.0.0] - 17-11-2025
 
 ### Added - Sistema Completo de Anuncios
-- **Microservicio de anuncios**: Sistema completo para gestión de publicidad en plataforma APIA Social [17-11-2025]
+- **Microservicio de anuncios**: Sistema completo para gestión de publicidad en plataforma hive [17-11-2025]
 - **Sistema de slots por minuto**: 1440 slots individuales por día y posición para máxima granularidad [17-11-2025]
 - **4 posiciones publicitarias**: Posiciones fijas 1, 2, 3, 4 con precios diferenciados [17-11-2025]
 - **Minutos múltiplos de 80**: Sistema optimizado para 80, 160, 240, 320, 400 minutos diarios [17-11-2025]
@@ -317,4 +317,4 @@
 
 ---
 
-**APIA Ads Microservice v1.0.0** - Sistema completo de gestión publicitaria para plataforma APIA Social con optimizaciones de performance, validaciones robustas y arquitectura escalable.
+**hive Ads Microservice v1.0.0** - Sistema completo de gestión publicitaria para plataforma hive con optimizaciones de performance, validaciones robustas y arquitectura escalable.

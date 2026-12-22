@@ -1,4 +1,4 @@
-# APIA Ads Microservice - Sistema de Estados Dinámicos Completo
+# hive Ads Microservice - Sistema de Estados Dinámicos Completo
 
 ## 🎯 **Descripción General**
 
@@ -498,8 +498,8 @@ async getCurrentAdForPosition(position) {
     return formatAdForPlayback(slot.adPackage);
   }
   
-  // Devolver anuncio APIA por defecto
-  return getDefaultApiaAd(position);
+  // Devolver anuncio hive por defecto
+  return getDefaultHouseAd(position);
 }
 ```
 

@@ -1,4 +1,4 @@
-# Changelog - APIA Chat & Notification Microservice
+# Changelog - hive Chat & Notification Microservice
 
 ## [Unreleased]
 
@@ -110,4 +110,4 @@
 
 ---
 
-**Versión inicial del microservicio de chat y notificaciones APIA con todas las funcionalidades core implementadas.**
+**Versión inicial del microservicio de chat y notificaciones hive con todas las funcionalidades core implementadas.**

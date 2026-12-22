@@ -19,7 +19,7 @@ module.exports = {
       {
         id: 'bb0e8400-e29b-41d4-a716-446655440001',
         user_id: '550e8400-e29b-41d4-a716-446655440001', // Persona
-        content: '¡Hola comunidad APIA! 👋 Soy desarrollador Full Stack y estoy emocionado de formar parte de esta plataforma. Espero conectar con empresas innovadoras y compartir conocimientos sobre tecnología.',
+        content: '¡Hola comunidad hive! 👋 Soy desarrollador Full Stack y estoy emocionado de formar parte de esta plataforma. Espero conectar con empresas innovadoras y compartir conocimientos sobre tecnología.',
         visibility: 'public',
         created_at: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000), // 3 días atrás
         updated_at: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000)
@@ -28,7 +28,7 @@ module.exports = {
         id: 'bb0e8400-e29b-41d4-a716-446655440002',
         user_id: '550e8400-e29b-41d4-a716-446655440002', // Empresa
         content: 'Innovación Industrial SA está buscando nuevos talentos en tecnología! 🚀 Ofrecemos un ambiente de trabajo colaborativo y proyectos desafiantes. ¿Te interesa formar parte de nuestro equipo?',
-        media_url: 'https://apia-plataform.s3.sa-east-1.amazonaws.com/apia/avatars/23011cd4-f36d-4b29-bbc3-e929dba3c677-avatar-1759336219696.png',
+        media_url: 'http://localhost:3000/images/email/imagen-generica.png',
         visibility: 'public',
         created_at: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000), // 2 días atrás
         updated_at: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000)
@@ -48,7 +48,7 @@ module.exports = {
         user_id: '550e8400-e29b-41d4-a716-446655440003', // Parque
         community_id: '770e8400-e29b-41d4-a716-446655440002', // Su propia comunidad
         content: '🌟 El Parque Tecnológico Rosario inaugura nuevas instalaciones! Contamos con espacios modernos, laboratorios equipados y una ubicación estratégica. ¡Únete a nuestra comunidad de innovadores!',
-        media_url: 'https://apia-plataform.s3.sa-east-1.amazonaws.com/apia/avatars/23011cd4-f36d-4b29-bbc3-e929dba3c677-avatar-1759336219696.png',
+        media_url: 'http://localhost:3000/images/email/imagen-generica.png',
         visibility: 'public',
         created_at: new Date(Date.now() - 1 * 24 * 60 * 60 * 1000), // 1 día atrás
         updated_at: new Date(Date.now() - 1 * 24 * 60 * 60 * 1000)
@@ -57,7 +57,7 @@ module.exports = {
       {
         id: 'bb0e8400-e29b-41d4-a716-446655440005',
         user_id: '550e8400-e29b-41d4-a716-446655440000', // Admin
-        content: '📢 ¡Bienvenidos a APIA Social Platform! Esta plataforma conecta personas, empresas y parques industriales para fomentar la colaboración y el crecimiento del sector. ¡Exploren, conecten y crezcan juntos!',
+        content: '📢 ¡Bienvenidos a hive! Esta plataforma conecta profesionales, inmobiliarias, constructoras y desarrolladoras para fomentar la colaboración y el crecimiento del sector. ¡Exploren, conecten y crezcan juntos!',
         visibility: 'public',
         created_at: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000), // 5 días atrás
         updated_at: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000)

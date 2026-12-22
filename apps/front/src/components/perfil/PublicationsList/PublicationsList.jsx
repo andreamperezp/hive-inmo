@@ -58,19 +58,6 @@ export default function PublicationsList({
             {posts.map((post, index) => (
               <div key={post.id}>
                 <PostCard post={post} />
-                {/* Add ad image every 2 posts (after post 1, 3, 5, etc.) */}
-                {/* {(index + 1) % 2 === 0 && index < posts.length - 1 && (
-                  <>
-                    <span className={styles.adTitle}>Anuncio</span>
-                    <div className={styles.adImageContainer}>
-                      <img
-                        src="/images/ad-delsud.webp"
-                        alt="Anuncio"
-                        className={styles.adImage}
-                      />
-                    </div>
-                  </>
-                )} */}
               </div>
             ))}
 

@@ -1,8 +1,8 @@
-# 🎭 APIA Backend - Sistema Completo de Roles
+# 🎭 hive Backend - Sistema Completo de Roles
 
 ## 🎯 **RESUMEN EJECUTIVO**
 
-El sistema de roles de APIA es la base fundamental que define los diferentes tipos de usuarios y sus capacidades dentro de la plataforma. Cada rol tiene características específicas, campos obligatorios diferentes y funcionalidades particulares que se adaptan a las necesidades del ecosistema empresarial.
+El sistema de roles de hive es la base fundamental que define los diferentes tipos de usuarios y sus capacidades dentro de la plataforma. Cada rol tiene características específicas, campos obligatorios diferentes y funcionalidades particulares que se adaptan a las necesidades del ecosistema empresarial.
 
 ### **📊 Roles Implementados**
 - **👤 Persona** - Profesionales individuales
@@ -604,17 +604,17 @@ if (roleKey === 'parque_industrial') {
 ```json
 {
     "id": "uuid",
-    "email": "admin@apia.com",
+    "email": "admin@hive.test",
     "firstName": "Admin",
     "lastName": "Sistema",
     "phone": null,
     "avatarUrl": null,
     "bannerUrl": null,
-    "bio": "Administrador del sistema APIA",
+    "bio": "Administrador del sistema hive",
     "province": null,
     "city": null,
     "industry": "Administración",
-    "company": "APIA",
+    "company": "hive",
     "industrialSectors": [],
     "emailVerified": true,
     "isActive": true,
@@ -1198,7 +1198,7 @@ describe('Role Permissions', () => {
 
 ### **✅ COMPLETAMENTE IMPLEMENTADO**
 
-El sistema de roles de APIA está **100% FUNCIONAL** con:
+El sistema de roles de hive está **100% FUNCIONAL** con:
 
 - **4 roles diferenciados** con características específicas
 - **Validaciones robustas** por tipo de usuario
@@ -1227,5 +1227,5 @@ El sistema de roles de APIA está **100% FUNCIONAL** con:
 **🎯 SISTEMA DE ROLES Y PLANES - COMPLETAMENTE OPERATIVO Y LISTO PARA PRODUCCIÓN**
 
 ### **🔗 DOCUMENTACIÓN RELACIONADA**
-- **[Permisos por Rol y Plan](../APIA-PERMISOS-DOCUMENTO.txt)** - Matriz completa de permisos
+- **[Permisos por Rol y Plan](../PERMISOS-DOCUMENTO.txt)** - Matriz completa de permisos
 - **[Control de Acceso por Planes](./PLANES-CONTROL-ACCESO.md)** - Implementación técnica de middlewares

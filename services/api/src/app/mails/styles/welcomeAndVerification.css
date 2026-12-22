@@ -34,13 +34,13 @@
   letter-spacing: 0%;
   text-align: center;
   margin: 12px 0;
-  color: #101F2A;
+  color: #22262A;
 }
 /* Introducción */
 .intro-welcome {
   text-align: center;
   font-size: 13px;
-  color: #101f2a;
+  color: #22262A;
   line-height: 1.35;
   margin-bottom: 20px;
   font-family: 'Epilogue', sans-serif;
@@ -54,7 +54,7 @@
 }
 
 .strong-welcome {
-  color: #0288c2;
+  color: #22262A;
   display: block;
   margin-top: -6px;
   font-size: 14px;

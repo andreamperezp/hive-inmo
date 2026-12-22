@@ -21,13 +21,15 @@ const config = dbConfig[env];
 const db = require('../database/models');
 const sequelize = db.sequelize;
 
-// Configuración CORS según reglas APIA
+// Orígenes permitidos: localhost + los que se agreguen en ALLOWED_ORIGINS
+// (separados por coma), por ejemplo los dominios de la web y del panel.
 const allowedOrigins = [
     'http://localhost:3000',
     'http://localhost:5173',
-    'https://apia.grupodelsud.com',
-    'https://testapia.grupodelsud.com',
-    'https://testpanelapia.grupodelsud.com'
+    ...(process.env.ALLOWED_ORIGINS || '')
+        .split(',')
+        .map((o) => o.trim())
+        .filter(Boolean),
 ];
 
 const corsOptions = {

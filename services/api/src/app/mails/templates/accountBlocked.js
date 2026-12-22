@@ -1,7 +1,7 @@
 import { loadTemplateCSS } from "../utils/cssLoader.js";
 import { emailFooter, emailLogo } from "../components/index.js";
 
-export const accountBlockedSubject = "Cuenta Suspendida - APIA";
+export const accountBlockedSubject = "Cuenta Suspendida - hive";
 
 export const accountBlockedTemplate = (userName) => {
   return `
@@ -10,7 +10,7 @@ export const accountBlockedTemplate = (userName) => {
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Cuenta Bloqueada — APIA</title>
+    <title>Cuenta Bloqueada — hive</title>
     <style>
         ${loadTemplateCSS("baseTemplate.css")}
     </style>
@@ -37,7 +37,7 @@ export const accountBlockedTemplate = (userName) => {
                 <div class="note">
                     Si crees que se trata de un error comunicate con soporte.<br>
                     Saludos,<br>
-                    Equipo de APIA
+                    Equipo de hive
                 </div>
             </div>
             </div>

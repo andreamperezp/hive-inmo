@@ -1,8 +1,8 @@
-# APIA Social Backend - Arquitectura
+# hive Backend - Arquitectura
 
 ## 🏗️ Visión General
 
-El backend APIA Social es una plataforma robusta y escalable diseñada para conectar el ecosistema industrial argentino a través de una red social especializada.
+El backend hive es una plataforma robusta y escalable diseñada para conectar el ecosistema industrial argentino a través de una red social especializada.
 
 ### 📊 Métricas del Sistema
 - **Modelos**: 15+ modelos principales
@@ -39,7 +39,7 @@ El backend APIA Social es una plataforma robusta y escalable diseñada para cone
 ## 📁 Estructura de Directorios
 
 ```
-apia-social-back/
+hive-social-back/
 ├── src/
 │   ├── app/
 │   │   ├── config/
@@ -717,4 +717,4 @@ app.get('/api/v1/users/:id/validate', (req, res) => {
 - [ ] API GraphQL
 - [ ] Microservicios adicionales
 
-Esta arquitectura garantiza escalabilidad, mantenibilidad y performance óptima para la plataforma social industrial APIA.
+Esta arquitectura garantiza escalabilidad, mantenibilidad y performance óptima para la plataforma social industrial hive.

@@ -58,7 +58,7 @@ module.exports = {
       `SELECT COUNT(*) as count FROM users 
        WHERE email NOT LIKE '%@persona.com' 
        AND email NOT LIKE '%@empresa.com'
-       AND email NOT LIKE '%@apia.com';`,
+       AND email NOT LIKE '%@hive.test';`,
       { type: Sequelize.QueryTypes.SELECT }
     );
 

@@ -48,7 +48,7 @@ app.use(`/api/v${apiVersion}`, routes(io));
 app.get('/health', (req, res) => {
     res.status(200).json({
         status: 'healthy',
-        service: 'apia-ads-microservice',
+        service: 'hive-ads',
         version: apiVersion,
         timestamp: new Date().toISOString(),
         uptime: process.uptime(),
@@ -186,7 +186,7 @@ if (process.env.NODE_ENV !== 'test') {
             .then(async () => {
                 console.log(`🔄 Models synchronized (force: false)`);
                 await databaseManager.initializePositions();
-                await databaseManager.initializeApiaAd();
+                await databaseManager.initializeHouseAd();
                 await databaseManager.generateInitialSlots();
                 cleanupExpiredJob.start();
                 generateDailySlotsJob.start();
@@ -210,7 +210,7 @@ if (process.env.NODE_ENV !== 'test') {
                 console.log(`🔄 Models synchronized (force: false)`);
                 console.log(`🔧 Logging enabled (development)`);
                 await databaseManager.initializePositions();
-                await databaseManager.initializeApiaAd();
+                await databaseManager.initializeHouseAd();
                 await databaseManager.generateInitialSlots();
                 cleanupExpiredJob.start();
                 generateDailySlotsJob.start();
@@ -235,7 +235,7 @@ if (process.env.NODE_ENV !== 'test') {
             console.log(`🔄 Models synchronized (force: true) - Tablas recreadas`);
             console.log(`🔧 Logging enabled (test mode)`);
             await databaseManager.initializePositions();
-            await databaseManager.initializeApiaAd();
+            await databaseManager.initializeHouseAd();
             await databaseManager.generateInitialSlots();
             cleanupExpiredJob.start();
             generateDailySlotsJob.start();

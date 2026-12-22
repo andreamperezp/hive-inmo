@@ -34,16 +34,16 @@
   letter-spacing: 0%;
   text-align: center;
   margin: 12px 0;
-  color: #101f2a;
+  color: #22262A;
 }
 /* Introducción */
 .intro-bulk {
   text-align: center;
   font-size: 13px;
-  color: #101f2a;
+  color: #22262A;
   line-height: 1.35;
   margin-bottom: 20px;
-  font-family: "Epilogue", sans-serif;
+  font-family: "Plus Jakarta Sans", sans-serif;
   font-weight: 700;
   font-style: Bold;
   font-size: 32px;
@@ -54,7 +54,7 @@
 }
 
 .strong-bulk {
-  color: #0288c2;
+  color: #22262A;
   display: block;
   margin-top: -6px;
   font-size: 14px;
@@ -62,7 +62,7 @@
   font-size: 13px;
   line-height: 1.35;
   margin-bottom: 20px;
-  font-family: "Epilogue", sans-serif;
+  font-family: "Plus Jakarta Sans", sans-serif;
   font-weight: 700;
   font-style: Bold;
   font-size: 32px;
@@ -108,7 +108,7 @@
 }
 
 .credential-value {
-  color: #101f2a;
+  color: #22262A;
   font-weight: 600;
   font-family: monospace;
   background: #fff;
@@ -130,7 +130,7 @@
 }
 
 .community-name {
-  color: #0288c2;
+  color: #22262A;
   font-weight: 600;
 }
 

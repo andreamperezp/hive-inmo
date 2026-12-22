@@ -25,7 +25,7 @@ const ChangeSubscriptionModal = ({
         fontSize: 37,
         lineHeight: "120%",
         textAlign: "center",
-        color: "#0C161D",
+        color: "#22262A",
         textTransform: "uppercase",
         marginBottom: 8,
       }}

@@ -1,8 +1,8 @@
-# APIA Backend - Sistema Super Admin Completo
+# hive Backend - Sistema Super Admin Completo
 
 ## 🎯 **RESUMEN EJECUTIVO**
 
-El sistema de **Super Admin** de APIA es una plataforma completa de administración que permite gestionar todos los aspectos de la red social empresarial. Incluye dashboard en tiempo real, gestión de usuarios, moderación de contenido, auditoría completa y exportación de datos.
+El sistema de **Super Admin** de hive es una plataforma completa de administración que permite gestionar todos los aspectos de la red social empresarial. Incluye dashboard en tiempo real, gestión de usuarios, moderación de contenido, auditoría completa y exportación de datos.
 
 ### **📊 Métricas del Sistema**
 - **14 endpoints** completamente funcionales
@@ -581,7 +581,7 @@ Historial completo de acciones administrativas con auditoría.
             "reason": "Contenido inapropiado que viola políticas",
             "admin": {
                 "id": "550e8400-e29b-41d4-a716-446655440003",
-                "email": "admin@apia.com",
+                "email": "admin@hive.test",
                 "firstName": "Admin",
                 "lastName": "Sistema"
             },
@@ -706,7 +706,7 @@ GET /api/v1/admin/export/users?format=csv&role=empresa&status=active
 **Response 200 (CSV):**
 ```http
 Content-Type: text/csv
-Content-Disposition: attachment; filename="apia-users-export-1705312200000.csv"
+Content-Disposition: attachment; filename="hive-users-export-1705312200000.csv"
 
 ID,Email,Nombre,Apellido,Rol,Estado,Verificado,Fecha Registro
 550e8400-e29b-41d4-a716-446655440001,empresa@example.com,Empresa,Demo SA,empresa,Activo,Sí,2024-01-15T10:30:00Z
@@ -1033,7 +1033,7 @@ El sistema de **Super Admin** está **100% FUNCIONAL** con:
 
 - **14 endpoints** cubriendo todas las necesidades administrativas
 - **Seguridad robusta** con autenticación JWT y autorización por roles
-- **Arquitectura escalable** siguiendo patrones APIA establecidos
+- **Arquitectura escalable** siguiendo patrones hive establecidos
 - **Validaciones completas** para entrada de datos segura
 - **Auditoría total** de acciones administrativas
 - **Exportación flexible** para análisis externos

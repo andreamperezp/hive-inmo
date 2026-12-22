@@ -6,7 +6,7 @@ import { EMAIL_ASSETS } from "../../config/assets.js";
 export const emailLogo = () => {
   return `
         <div class="logo">
-            <img src="${EMAIL_ASSETS.LOGO}" alt="Logo APIA" />
+            <img src="${EMAIL_ASSETS.LOGO}" alt="hive" />
         </div>
     `;
 };

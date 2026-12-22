@@ -1,4 +1,4 @@
-# 💬 APIA Social - Flujos de Usuario: Comentarios y Respuestas
+# 💬 hive - Flujos de Usuario: Comentarios y Respuestas
 
 ## 📋 Índice de Flujos
 

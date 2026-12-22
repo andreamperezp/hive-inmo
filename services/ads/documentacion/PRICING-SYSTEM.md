@@ -1,4 +1,4 @@
-# APIA Ads Microservice - Sistema de Precios
+# hive Ads Microservice - Sistema de Precios
 
 ## 💰 Visión General
 
@@ -511,7 +511,7 @@ Total anual: $16,380,744
 ### Competitividad
 - **Google Ads**: $1-2 por click (CPM variable)
 - **Facebook Ads**: $0.50-3.00 por click
-- **APIA Ads**: $6.67-10.00 por minuto garantizado
+- **hive Ads**: $6.67-10.00 por minuto garantizado
 
 ### Ventajas Competitivas
 1. **Tiempo garantizado**: Minutos específicos asegurados
@@ -526,4 +526,4 @@ Total anual: $16,380,744
 3. **Mes 7-12**: Optimización basada en datos
 4. **Año 2+**: Pricing dinámico inteligente
 
-Este sistema de precios simplificado garantiza transparencia, facilidad de uso y escalabilidad comercial para APIA Ads.
+Este sistema de precios simplificado garantiza transparencia, facilidad de uso y escalabilidad comercial para hive Ads.

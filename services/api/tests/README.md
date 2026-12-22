@@ -1,4 +1,4 @@
-# APIA Backend - Estructura de Tests
+# hive Backend - Estructura de Tests
 
 ## 📁 Estructura Actual
 
@@ -312,7 +312,7 @@ Integration:    12 archivos, 345 tests
 Asegúrate de tener configurado `.env.test` con:
 ```env
 NODE_ENV=test
-DB_NAME=apia_test
+DB_NAME=hive_test
 DB_USER=tu_usuario
 DB_PASSWORD=tu_password
 DB_HOST=localhost
@@ -416,4 +416,4 @@ npm test -- --testTimeout=60000
 - Estadísticas del sistema
 - Exportación de datos
 
-Esta estructura proporciona una **cobertura completa del 88%** para testing del backend APIA con **830 tests** que cubren tanto funcionalidad unitaria como integración end-to-end, garantizando robustez y confiabilidad del sistema.
+Esta estructura proporciona una **cobertura completa del 88%** para testing del backend hive con **830 tests** que cubren tanto funcionalidad unitaria como integración end-to-end, garantizando robustez y confiabilidad del sistema.

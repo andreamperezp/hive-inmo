@@ -32,7 +32,7 @@ export const communityInvitationTemplate = (
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Invitación a comunidad — APIA</title>
+    <title>Invitación a comunidad — hive</title>
     <style>
         ${loadTemplateCSS("communityInvitation.css")}
         ${userBannerStyles({ avatar: communityAvatar, type: "community" })}
@@ -48,7 +48,7 @@ export const communityInvitationTemplate = (
                 <div class="intro">
                     ¡Hola!
                     <strong>${inviterName} te ha invitado a unirte a ${communityName}</strong>
-                    en la plataforma de APIA
+                    en hive
                 </div>
                 
                 ${userBanner({
@@ -66,7 +66,7 @@ export const communityInvitationTemplate = (
                 <div class="note">
                     Esta invitación expirará en 7 días.<br />
                     Saludos,<br />
-                    Equipo de APIA
+                    Equipo de hive
                 </div>
             </div>
             </div>

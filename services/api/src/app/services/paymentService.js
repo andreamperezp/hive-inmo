@@ -1310,7 +1310,7 @@ class PaymentService {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
-                    'X-Internal-API-Key': 'apia-ads-secret-key-2024'
+                    'X-Internal-API-Key': process.env.ADS_INTERNAL_API_KEY
                 },
                 body: JSON.stringify({
                     external_reference: `ad_${adPayment.adsServiceId}_${adPayment.id}`,

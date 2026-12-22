@@ -5,14 +5,14 @@ import "@/styles/pages/mensajes.scss";
 import ChatRoomsMessageSection from "./ChatRoomsMessageSection";
 
 export const metadata = {
-  title: "Mensajes - APIA",
-  description: "Descripcion mensajes chat Apia",
+  title: "Mensajes · hive",
+  description: "Tus conversaciones en hive",
 };
 
 export default function Mensajes() {
   
   return (
-    <main className="apia-chats-messages">
+    <main className="hive-chats-messages">
       {/* <NoChatRoomsSection /> */}
       <ChatRoomsMessageSection />
     </main>

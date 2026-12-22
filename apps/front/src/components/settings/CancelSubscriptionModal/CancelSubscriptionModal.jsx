@@ -24,7 +24,7 @@ const CancelSubscriptionModal = ({
         fontSize: 24,
         lineHeight: "120%",
         textAlign: "center",
-        color: "#0C161D",
+        color: "#22262A",
       }}
     >
       <div className={styles.wrapper}>

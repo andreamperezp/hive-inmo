@@ -178,7 +178,7 @@
   font-family: $font-roboto;
   font-size: 14px;
   font-weight: 500;
-  color: #374151;
+  color: #2F343A;
   margin-bottom: 8px;
 }
 
@@ -230,7 +230,7 @@
 .fileName {
   font-family: $font-roboto;
   font-size: 14px;
-  color: #374151;
+  color: #2F343A;
   font-weight: 500;
   flex: 1;
   overflow: hidden;
@@ -268,15 +268,15 @@
   border-radius: 8px;
   font-family: $font-roboto;
   font-size: 14px;
-  color: #374151;
+  color: #2F343A;
   background-color: $gray-medium;
   resize: vertical;
   transition: border-color 0.2s ease;
 
   &:focus {
     outline: none;
-    border-color: #3b82f6;
-    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+    border-color: #C47B10;
+    box-shadow: 0 0 0 3px rgba(245, 166, 35, 0.1);
   }
 
   &::placeholder {
@@ -300,7 +300,7 @@
   cursor: pointer;
   font-family: $font-roboto;
   font-size: 14px;
-  color: #374151;
+  color: #2F343A;
   line-height: 1.5;
 
   span {
@@ -313,7 +313,7 @@
   height: 18px;
   margin-top: 2px;
   cursor: pointer;
-  accent-color: #3b82f6;
+  accent-color: #C47B10;
 }
 
 .checkboxText {
@@ -399,13 +399,13 @@
 // Google info message styles
 .googleInfo {
   background-color: #eff6ff;
-  border: 1px solid #bfdbfe;
+  border: 1px solid #FBE2B3;
   border-radius: 8px;
   padding: 12px 16px;
   margin: 16px 0;
 
   p {
-    color: #1d4ed8;
+    color: #C47B10;
     font-family: $font-roboto;
     font-size: 14px;
     font-weight: 500;

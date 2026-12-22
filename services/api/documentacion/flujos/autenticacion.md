@@ -1,4 +1,4 @@
-# 🔐 APIA Social - Flujos de Usuario: Autenticación
+# 🔐 hive - Flujos de Usuario: Autenticación
 
 ## 📋 Índice de Flujos
 

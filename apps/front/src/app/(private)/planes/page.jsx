@@ -22,7 +22,7 @@ export default async function PlanesPage() {
       <Suspense fallback={null}>
         <MercadoPagoRefresh />
       </Suspense>
-      <h1 className={styles.title}>SÚMATE A LA COMUNIDAD APIA</h1>
+      <h1 className={styles.title}>SUMATE A LA COMUNIDAD HIVE</h1>
       <p className={styles.description}>
         Tenemos un plan ideal para vos, suscribite y disfruta todos los
         beneficios de ser parte de nuestra comunidad

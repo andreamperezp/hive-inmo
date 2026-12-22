@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { Button } from "@/components";
 import styles from "./Error.module.scss";
 import Image from "next/image";
-import logoRoundedUrl from "@/assets/logo-rounded.svg?url";
+import logoRoundedUrl from "@/assets/logo.svg?url";
 
 /**
  * @param {{ error?: Error & { digest?: string }; reset?: () => void }} props
@@ -27,7 +27,7 @@ export default function ErrorView({ error, reset }) {
   return (
     <section className={styles.wrapper}>
       <div className={styles.logo}>
-        <Image src={logoRoundedUrl} alt="Logo APIA" width={200} height={70} />
+        <Image src={logoRoundedUrl} alt="hive" width={200} height={70} />
       </div>
 
       <div className={styles.content}>

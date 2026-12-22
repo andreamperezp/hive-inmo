@@ -1,4 +1,4 @@
-# 👤 APIA - Sistema Completo de Perfiles
+# 👤 hive - Sistema Completo de Perfiles
 
 ## 📋 **Índice**
 - [Arquitectura del Sistema](#-arquitectura-del-sistema)
@@ -16,7 +16,7 @@
 ## 🏗️ **Arquitectura del Sistema**
 
 ### **Concepto General**
-El sistema de perfiles de APIA maneja la información completa de usuarios con diferentes tipos:
+El sistema de perfiles de hive maneja la información completa de usuarios con diferentes tipos:
 - **Gestión multi-rol** (persona, empresa, parque industrial)
 - **Perfiles dinámicos** según tipo de usuario
 - **Upload de archivos** (avatar, banner, logo, estatutos)
@@ -1738,4 +1738,4 @@ WHERE is_deleted = false;
 
 ---
 
-Este documento proporciona una visión completa del sistema de perfiles de APIA, cubriendo desde la arquitectura hasta la implementación, testing y optimizaciones. El sistema está diseñado para ser flexible, seguro y escalable, adaptándose a los diferentes tipos de usuarios de la plataforma.
+Este documento proporciona una visión completa del sistema de perfiles de hive, cubriendo desde la arquitectura hasta la implementación, testing y optimizaciones. El sistema está diseñado para ser flexible, seguro y escalable, adaptándose a los diferentes tipos de usuarios de la plataforma.

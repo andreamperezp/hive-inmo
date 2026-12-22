@@ -1,5 +1,5 @@
 import styles from "./NavbarMobile.module.scss";
-import logoImage from "@/assets/apia-logo.png";
+import logoImage from "@/assets/brand/hive-horiz-negativo.svg";
 import HamburgerMenu from "./HamburgerMenu/HamburgerMenu";
 import { ProfileModal } from "@/components";
 import { useNavigate } from "react-router-dom";
@@ -15,7 +15,7 @@ const NavbarMobile = () => {
             className={styles.borderRight}
             onClick={() => navigate("/inicio")}
           >
-            <img src={logoImage} alt="Logo APIA" className={styles.logo} />
+            <img src={logoImage} alt="hive" className={styles.logo} />
           </div>
         </div>
       </div>

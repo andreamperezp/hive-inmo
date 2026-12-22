@@ -1,4 +1,4 @@
-# APIA Social - Chat & Notification Microservice - Documentación
+# hive - Chat & Notification Microservice - Documentación
 
 ## 📋 Índice de Documentación
 
@@ -39,7 +39,7 @@ El **Chat & Notification Microservice** es un servicio independiente responsable
 
 ### 🔔 **Sistema de Notificaciones Avanzado**
 - **Notificaciones en tiempo real** vía WebSocket
-- **10+ tipos de notificación** del ecosistema APIA:
+- **10+ tipos de notificación** del ecosistema hive:
   - `new_message` - Nuevos mensajes de chat
   - `new_post` - Nuevas publicaciones
   - `new_comment` - Nuevos comentarios
@@ -75,7 +75,7 @@ El **Chat & Notification Microservice** es un servicio independiente responsable
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
-│                    APIA Social Platform                     │
+│                    hive                     │
 ├─────────────────────────────────────────────────────────────┤
 │                      API Gateway                            │
 ├─────────────────────────────────────────────────────────────┤
@@ -300,7 +300,7 @@ PORT=3001
 NODE_ENV=production
 
 # Base de datos independiente
-DB_NAME=apia_microservice
+DB_NAME=hive_microservice
 DB_HOST=microservice-db-host
 
 # Integración con backend principal
@@ -360,7 +360,7 @@ CMD ["npm", "start"]
 - Updates del sistema en tiempo real
 - Configuración granular por usuario
 
-### **Integración con Ecosistema APIA**
+### **Integración con Ecosistema hive**
 - Sincronización con backend principal
 - Delegación de emails complejos
 - Mantenimiento de estado de usuarios
@@ -379,14 +379,14 @@ Cada documento en esta carpeta incluye:
 - **Troubleshooting** común
 
 ### **Recursos de Desarrollo**
-- [Postman Collection](../Apia%20-%20Microservice%20-%20Chat%20Notification.postman_collection.json)
-- [Backend Principal](../../../apia-social-back/documentacion/)
-- [Frontend Integration](../../../apia-social-front/)
-- [Dashboard Integration](../../../apia-social-dashboard/)
+- [Postman Collection](../hive%20-%20Microservice%20-%20Chat%20Notification.postman_collection.json)
+- [Backend Principal](../../../hive-social-back/documentacion/)
+- [Frontend Integration](../../../hive-social-front/)
+- [Dashboard Integration](../../../hive-social-dashboard/)
 
 ---
 
 **Última actualización**: Octubre 2025  
 **Versión**: 1.0.0  
 **Estado**: ✅ Producción Ready - Chat y Notificaciones en Tiempo Real  
-**Mantenido por**: Equipo APIA Social
+**Mantenido por**: Equipo hive

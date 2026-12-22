@@ -1,4 +1,4 @@
-# 📧 APIA - Sistema Completo de Emails
+# 📧 hive - Sistema Completo de Emails
 
 ## 📋 **Índice**
 - [Arquitectura del Sistema](#-arquitectura-del-sistema)
@@ -16,7 +16,7 @@
 ## 🏗️ **Arquitectura del Sistema**
 
 ### **Concepto General**
-El sistema de emails de APIA proporciona notificaciones automáticas y comunicación en tiempo real para:
+El sistema de emails de hive proporciona notificaciones automáticas y comunicación en tiempo real para:
 - **Autenticación**: Verificación de email y recuperación de contraseña
 - **Bienvenida**: Onboarding de nuevos usuarios
 - **Social**: Notificaciones de contactos, comentarios y reacciones
@@ -102,9 +102,9 @@ El sistema de emails de APIA proporciona notificaciones automáticas y comunicac
 ```bash
 # .env
 SENDGRID_API_KEY=SG.xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
-SENDGRID_FROM_EMAIL=noreply@apia.com.ar
-SENDGRID_FROM_NAME=APIA Platform
-FRONTEND_URL=https://app.apia.com.ar
+SENDGRID_FROM_EMAIL=noreply@hive.test
+SENDGRID_FROM_NAME=hive Platform
+FRONTEND_URL=http://localhost:3000/
 ```
 
 ### **Configuración del Cliente**
@@ -116,8 +116,8 @@ import sgMail from '@sendgrid/mail';
 sgMail.setApiKey(process.env.SENDGRID_API_KEY);
 
 export const EMAIL_CONFIG = {
-    FROM_EMAIL: process.env.SENDGRID_FROM_EMAIL || 'noreply@apia.com.ar',
-    FROM_NAME: process.env.SENDGRID_FROM_NAME || 'APIA Platform',
+    FROM_EMAIL: process.env.SENDGRID_FROM_EMAIL || 'noreply@hive.test',
+    FROM_NAME: process.env.SENDGRID_FROM_NAME || 'hive Platform',
     FRONTEND_URL: process.env.FRONTEND_URL || 'http://localhost:3000',
     
     // Templates IDs (si usas Dynamic Templates de SendGrid)
@@ -137,14 +137,14 @@ export const EMAIL_CONFIG = {
 ### **Configuración de Dominio**
 ```javascript
 // Configuración de autenticación de dominio en SendGrid
-// 1. Verificar dominio apia.com.ar
+// 1. Verificar dominio hive.com.ar
 // 2. Configurar DKIM y SPF records
 // 3. Configurar link branding para tracking
 // 4. Configurar IP dedicada (opcional para alto volumen)
 
 export const DOMAIN_CONFIG = {
-    domain: 'apia.com.ar',
-    subdomain: 'mail', // mail.apia.com.ar
+    domain: 'hive.com.ar',
+    subdomain: 'mail', // mail.hive.com.ar
     dkim: {
         selector: 'sg1',
         publicKey: 'MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQC...'
@@ -170,7 +170,7 @@ export const DOMAIN_CONFIG = {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{subject}} - APIA</title>
+    <title>{{subject}} - hive</title>
     <style>
         /* CSS Inline para compatibilidad con clientes de email */
         body {
@@ -246,7 +246,7 @@ export const DOMAIN_CONFIG = {
 <body>
     <div class="container">
         <div class="header">
-            <div class="logo">APIA</div>
+            <div class="logo">hive</div>
             <div>Plataforma de Conexión Industrial</div>
         </div>
         
@@ -256,12 +256,12 @@ export const DOMAIN_CONFIG = {
         
         <div class="footer">
             <div class="social-links">
-                <a href="https://linkedin.com/company/apia">LinkedIn</a>
-                <a href="https://twitter.com/apia">Twitter</a>
-                <a href="https://apia.com.ar">Sitio Web</a>
+                <a href="https://hive.example">LinkedIn</a>
+                <a href="https://hive.example">Twitter</a>
+                <a href="http://localhost:3000/">Sitio Web</a>
             </div>
             <p>
-                © 2025 APIA Platform. Todos los derechos reservados.<br>
+                © 2025 hive Platform. Todos los derechos reservados.<br>
                 Buenos Aires, Argentina
             </p>
             <p style="font-size: 12px;">
@@ -277,12 +277,12 @@ export const DOMAIN_CONFIG = {
 ### **Template de Bienvenida**
 ```html
 <!-- templates/welcome-email.html -->
-<h1>¡Bienvenido a APIA, {{firstName}}!</h1>
+<h1>¡Bienvenido a hive, {{firstName}}!</h1>
 
-<p>Nos alegra mucho tenerte como parte de nuestra comunidad industrial. APIA es la plataforma que conecta profesionales, empresas y parques industriales de toda Argentina.</p>
+<p>Nos alegra mucho tenerte como parte de nuestra comunidad industrial. hive es la plataforma que conecta profesionales, empresas y parques industriales de toda Argentina.</p>
 
 <div style="background-color: #f8f9fa; padding: 20px; border-radius: 6px; margin: 20px 0;">
-    <h3>🎯 ¿Qué puedes hacer en APIA?</h3>
+    <h3>🎯 ¿Qué puedes hacer en hive?</h3>
     <ul>
         <li><strong>Conectar</strong> con profesionales de tu sector</li>
         <li><strong>Compartir</strong> experiencias y conocimientos</li>
@@ -307,11 +307,11 @@ export const DOMAIN_CONFIG = {
 
 <p>Si tienes alguna pregunta, no dudes en contactarnos respondiendo a este email.</p>
 
-<p>¡Bienvenido a la comunidad APIA!</p>
+<p>¡Bienvenido a la comunidad hive!</p>
 
 <p>
     Saludos,<br>
-    <strong>El equipo de APIA</strong>
+    <strong>El equipo de hive</strong>
 </p>
 ```
 
@@ -322,7 +322,7 @@ export const DOMAIN_CONFIG = {
 
 <p>Hola {{receiverName}},</p>
 
-<p><strong>{{senderName}}</strong> quiere conectar contigo en APIA.</p>
+<p><strong>{{senderName}}</strong> quiere conectar contigo en hive.</p>
 
 <div style="background-color: #f8f9fa; padding: 20px; border-radius: 6px; margin: 20px 0;">
     <div style="display: flex; align-items: center; margin-bottom: 15px;">
@@ -356,7 +356,7 @@ export const DOMAIN_CONFIG = {
 
 <p>
     Saludos,<br>
-    <strong>El equipo de APIA</strong>
+    <strong>El equipo de hive</strong>
 </p>
 ```
 
@@ -367,7 +367,7 @@ export const DOMAIN_CONFIG = {
 
 <p>Hola {{inviteeName}},</p>
 
-<p><strong>{{inviterName}}</strong> te ha invitado a unirte a la comunidad <strong>{{communityName}}</strong> en APIA.</p>
+<p><strong>{{inviterName}}</strong> te ha invitado a unirte a la comunidad <strong>{{communityName}}</strong> en hive.</p>
 
 <div style="background-color: #f8f9fa; padding: 20px; border-radius: 6px; margin: 20px 0;">
     <div style="text-align: center; margin-bottom: 15px;">
@@ -410,7 +410,7 @@ export const DOMAIN_CONFIG = {
 
 <p>
     Saludos,<br>
-    <strong>El equipo de APIA</strong>
+    <strong>El equipo de hive</strong>
 </p>
 ```
 
@@ -567,7 +567,7 @@ class AuthEmailService {
         
         await emailService.sendEmailAsync({
             to: user.email,
-            subject: '¡Bienvenido a APIA! Verifica tu email',
+            subject: '¡Bienvenido a hive! Verifica tu email',
             templateName: 'welcome-email',
             templateData: {
                 firstName: user.firstName || user.firstName || 'Usuario',
@@ -584,7 +584,7 @@ class AuthEmailService {
         
         await emailService.sendEmailAsync({
             to: user.email,
-            subject: 'Verifica tu dirección de email - APIA',
+            subject: 'Verifica tu dirección de email - hive',
             templateName: 'email-verification',
             templateData: {
                 firstName: user.firstName || user.firstName || 'Usuario',
@@ -601,7 +601,7 @@ class AuthEmailService {
         
         await emailService.sendEmailAsync({
             to: user.email,
-            subject: 'Recuperar contraseña - APIA',
+            subject: 'Recuperar contraseña - hive',
             templateName: 'password-reset',
             templateData: {
                 firstName: user.firstName || user.firstName || 'Usuario',
@@ -631,7 +631,7 @@ class ContactEmailService {
 
         await emailService.sendEmailAsync({
             to: receiver.email,
-            subject: `${sender.firstName} quiere conectar contigo en APIA`,
+            subject: `${sender.firstName} quiere conectar contigo en hive`,
             templateName: 'contact-request',
             templateData: {
                 receiverName: receiver.firstName || receiver.firstName,
@@ -712,7 +712,7 @@ class CommunityEmailService {
 
         await emailService.sendEmailAsync({
             to: inviteeEmail,
-            subject: `Invitación a la comunidad ${community.name} - APIA`,
+            subject: `Invitación a la comunidad ${community.name} - hive`,
             templateName: 'community-invitation',
             templateData: {
                 inviteeName: 'Usuario', // No tenemos el nombre del invitado por email
@@ -1087,11 +1087,11 @@ describe('EmailService', () => {
     describe('template processing', () => {
         it('should replace template variables correctly', () => {
             const template = 'Hello {{name}}, welcome to {{platform}}!';
-            const variables = { name: 'Juan', platform: 'APIA' };
+            const variables = { name: 'Juan', platform: 'hive' };
 
             const result = emailService.replaceTemplateVariables(template, variables);
 
-            expect(result).toBe('Hello Juan, welcome to APIA!');
+            expect(result).toBe('Hello Juan, welcome to hive!');
         });
 
         it('should handle conditional blocks', () => {
@@ -1258,4 +1258,4 @@ if (process.env.DEBUG_EMAILS === 'true') {
 
 ---
 
-**Total del Sistema:** 8 tipos de emails, templates responsivos, integración completa con SendGrid, monitoreo avanzado y testing automatizado para comunicación efectiva en el ecosistema APIA.
+**Total del Sistema:** 8 tipos de emails, templates responsivos, integración completa con SendGrid, monitoreo avanzado y testing automatizado para comunicación efectiva en el ecosistema hive.

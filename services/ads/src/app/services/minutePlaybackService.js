@@ -1,7 +1,7 @@
 import databaseManager from '../../database/manager.js';
 import { formatMinuteScheduleResponse } from '../utils/responseFormatter.js';
 
-const { AdPackage, AdPosition, ApiaAd, MinuteSlot } = databaseManager.models;
+const { AdPackage, AdPosition, HouseAd, MinuteSlot } = databaseManager.models;
 
 class MinutePlaybackService {
     /**
@@ -46,8 +46,8 @@ class MinutePlaybackService {
             return this._buildClientAdData(activePackage, positionData, minuteOfDay, remainingSeconds);
         }
         
-        // Si no hay anuncio pagado, mostrar anuncio APIA por defecto
-        return await this._buildApiaAdData(positionData, minuteOfDay, remainingSeconds);
+        // Si no hay anuncio pagado, mostrar anuncio propio de hive por defecto
+        return await this._buildHouseAdData(positionData, minuteOfDay, remainingSeconds);
     }
 
     /**
@@ -142,7 +142,7 @@ class MinutePlaybackService {
             position: positionData.positionNumber,
             position_name: positionData.name,
             dimensions: positionData.dimensions,
-            is_apia: false,
+            is_house: false,
             package_title: activePackage.title,
             minute_of_day: minuteOfDay,
             time_slot: this.getTimeSlotForMinute(minuteOfDay)
@@ -150,16 +150,16 @@ class MinutePlaybackService {
     }
 
     /**
-     * Construir datos de anuncio APIA con rotación
+     * Construir datos de anuncio propio de hive con rotación
      */
-    async _buildApiaAdData(positionData, minuteOfDay, remainingSeconds) {
-        const apiaAds = await ApiaAd.findAll({ where: { isActive: true } });
-        if (!apiaAds || apiaAds.length === 0) {
-            throw new Error('APIA ads not found');
+    async _buildHouseAdData(positionData, minuteOfDay, remainingSeconds) {
+        const houseAds = await HouseAd.findAll({ where: { isActive: true } });
+        if (!houseAds || houseAds.length === 0) {
+            throw new Error('house ads not found');
         }
 
         // Rotación basada en minuto del día para distribución uniforme
-        const selectedAd = apiaAds[minuteOfDay % apiaAds.length];
+        const selectedAd = houseAds[minuteOfDay % houseAds.length];
         const assetUrl = this._selectAssetByDimensions(selectedAd, positionData.dimensions);
 
         return {
@@ -171,7 +171,7 @@ class MinutePlaybackService {
             position: positionData.positionNumber,
             position_name: positionData.name,
             dimensions: positionData.dimensions,
-            is_apia: true,
+            is_house: true,
             minute_of_day: minuteOfDay,
             time_slot: this.getTimeSlotForMinute(minuteOfDay)
         };
@@ -180,12 +180,12 @@ class MinutePlaybackService {
     /**
      * Seleccionar asset según dimensiones
      */
-    _selectAssetByDimensions(apiaAd, dimensions) {
+    _selectAssetByDimensions(houseAd, dimensions) {
         switch (dimensions) {
-            case '257x257': return apiaAd.assetUrl257x257;
-            case '393x524': return apiaAd.assetUrl393x524;
-            case '600x126': return apiaAd.assetUrl600x126;
-            default: return apiaAd.assetUrl257x257;
+            case '257x257': return houseAd.assetUrl257x257;
+            case '393x524': return houseAd.assetUrl393x524;
+            case '600x126': return houseAd.assetUrl600x126;
+            default: return houseAd.assetUrl257x257;
         }
     }
 
@@ -214,8 +214,8 @@ class MinutePlaybackService {
             position_name: position.name,
             dimensions: position.dimensions,
             has_active_package: !!activePackage,
-            is_apia: !activePackage,
-            package_title: activePackage?.title || 'APIA',
+            is_house: !activePackage,
+            package_title: activePackage?.title || 'hive',
             minute_of_day: minuteOfDay,
             time_slot: this.getTimeSlotForMinute(minuteOfDay)
         };

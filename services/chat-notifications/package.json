@@ -1,7 +1,7 @@
 {
-  "name": "apia-social-chat-and-notification-microservice",
+  "name": "hive-chat-notifications",
   "version": "1.0.0",
-  "description": "Microservicio APIA de chat y notificaciones usando socket io",
+  "description": "Microservicio de chat y notificaciones de hive (socket.io)",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
@@ -18,10 +18,6 @@
     "version:major": "node scripts/version-bump.js major",
     "version:tag": "node scripts/version-bump.js patch --tag",
     "changelog": "echo 'Actualizar CHANGELOG.md manualmente'"
-  },
-  "repository": {
-    "type": "git",
-    "url": "git@srv674661.hstgr.cloud:delsud/apia/apia-social-chat-and-notification-microservice.git"
   },
   "_moduleAliases": {
     "@": "src"

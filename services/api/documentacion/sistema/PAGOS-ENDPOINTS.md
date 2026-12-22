@@ -1,4 +1,4 @@
-# APIA Backend - Endpoints de Pagos
+# hive Backend - Endpoints de Pagos
 
 ## 📋 Índice
 - [Pagos por Transferencia](#pagos-por-transferencia)
@@ -83,7 +83,7 @@ Subir comprobante de transferencia.
 ```json
 {
   "message": "Proof uploaded successfully",
-  "proofUrl": "https://apia-bucket.s3.amazonaws.com/payment-proofs/user-payment-123.jpg"
+  "proofUrl": "https://hive-bucket.s3.amazonaws.com/payment-proofs/user-payment-123.jpg"
 }
 ```
 

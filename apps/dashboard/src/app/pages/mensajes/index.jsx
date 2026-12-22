@@ -3,7 +3,7 @@ import ChatRoomsMessageSectionWrapper from "./ChatRoomsMessageSectionWrapper";
 
 const MensajesPage = () => {
   return (
-    <main className="apia-chats-messages">
+    <main className="hive-chats-messages">
       <ChatRoomsMessageSectionWrapper />
     </main>
   );

@@ -35,7 +35,7 @@ export const communityJoinRequestTemplate = (
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Solicitud de ingreso — APIA</title>
+    <title>Solicitud de ingreso — hive</title>
     <style>
         ${loadTemplateCSS("communityJoinRequest.css")}
         ${userBannerStyles({
@@ -55,7 +55,7 @@ export const communityJoinRequestTemplate = (
                 <div class="intro">
                     ¡Hola!
                     <strong>${userName} ha solicitado unirse a ${communityName}</strong>
-                    en la plataforma de APIA
+                    en hive
                 </div>
                 
                 ${userBanner({
@@ -68,17 +68,17 @@ export const communityJoinRequestTemplate = (
                 
                 <div class="actions">
                     <a href="${
-                      process.env.FRONTEND_URL || "https://apia.com"
+                      process.env.FRONTEND_URL || "http://localhost:3000"
                     }/comunidades/administrar" class="btn btn-accept">Aceptar solicitud</a>
                     <a href="${
-                      process.env.FRONTEND_URL || "https://apia.com"
+                      process.env.FRONTEND_URL || "http://localhost:3000"
                     }/comunidades/administrar" class="btn btn-reject">Rechazar solicitud</a>
                 </div>
                 
                 <div class="note">
                     Esta invitación expirará en 7 días.<br />
                     Saludos,<br />
-                    Equipo de APIA
+                    Equipo de hive
                 </div>
             </div>
             </div>

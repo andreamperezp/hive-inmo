@@ -7,7 +7,7 @@ import {
 } from "../components/index.js";
 
 export const contactAcceptedSubject = (accepterName) =>
-  `${accepterName} aceptó tu solicitud de contacto en APIA`;
+  `${accepterName} aceptó tu solicitud de contacto en hive`;
 
 export const contactAcceptedTemplate = (
   accepterName,
@@ -34,7 +34,7 @@ export const contactAcceptedTemplate = (
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Solicitud aceptada — APIA</title>
+    <title>Solicitud aceptada — hive</title>
     <style>
         ${loadTemplateCSS("contactAccepted.css")}
         ${userBannerStyles({
@@ -54,7 +54,7 @@ export const contactAcceptedTemplate = (
                 <div class="intro">
                     ¡Hola!
                     <strong>${accepterName} ha aceptado tu solicitud, ahora eres parte de su red</strong>
-                    en la plataforma de APIA
+                    en hive
                 </div>
                 
                 ${userBanner({
@@ -67,14 +67,14 @@ export const contactAcceptedTemplate = (
                 
                 <div class="actions">
                     <a href="${
-                      process.env.FRONTEND_URL || "https://apia.com"
+                      process.env.FRONTEND_URL || "http://localhost:3000"
                     }/red/contactos" class="btn btn-accept">Ver Mis Contactos</a>
                 </div>
                 
                 <div class="note">
                     ¡Ya están conectados! Ahora pueden colaborar y expandir su red profesional.<br />
                     Saludos,<br />
-                    Equipo de APIA
+                    Equipo de hive
                 </div>
             </div>
             </div>

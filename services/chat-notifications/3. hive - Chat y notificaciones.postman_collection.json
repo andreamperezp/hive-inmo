@@ -1,7 +1,7 @@
 {
 	"info": {
 		"_postman_id": "1a6b4158-f967-4a3f-a4b0-e2ca0679384d",
-		"name": "3. APIA - Microservice - Chat Notification",
+		"name": "3. hive - Microservice - Chat Notification",
 		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
 		"_exporter_id": "46483562",
 		"_collection_link": "https://sistemas-6917646.postman.co/workspace/Sistemas's-Workspace~c6c55c4e-8a7c-4740-8dd8-6c144568d0d5/collection/46483562-1a6b4158-f967-4a3f-a4b0-e2ca0679384d?action=share&source=collection_link&creator=46483562"
@@ -999,7 +999,7 @@
 	"variable": [
 		{
 			"key": "ApiKey",
-			"value": "apiao6ROtleDymrX3PuGjCWR2DIR9qgsmJfSl02os2cPFs1SDukprjreqkawY4wphyWASDOc2yO1DqSgjH0pdMeLYpauV0j9mBBo48TZoXOFn9Z13Zo7f8CrILhVGHGdZD"
+			"value": ""
 		},
 		{
 			"key": "baseUrl",

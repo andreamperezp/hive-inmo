@@ -1,7 +1,7 @@
 import { loadTemplateCSS } from "../utils/cssLoader.js";
 import { emailFooter, emailLogo } from "../components/index.js";
 
-export const accountDeletedSubject = "Tu cuenta APIA ha sido eliminada";
+export const accountDeletedSubject = "Tu cuenta de hive ha sido eliminada";
 
 export const accountDeletedTemplate = (userName) => {
   return `
@@ -10,7 +10,7 @@ export const accountDeletedTemplate = (userName) => {
         <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width,initial-scale=1" />
-        <title>Cuenta Eliminada - APIA</title>
+        <title>Cuenta Eliminada - hive</title>
         <style>
             ${loadTemplateCSS("baseTemplate.css")}
         </style>
@@ -33,7 +33,7 @@ export const accountDeletedTemplate = (userName) => {
                     <div class="info-box">
                         <p>Si crees que se trata de un error<br> comunicate con soporte.</p>
                         <p>Saludos,<br>
-                        Equipo de APIA </p>
+                        Equipo de hive </p>
                     </div>
                 </div>        
                  ${emailFooter()}

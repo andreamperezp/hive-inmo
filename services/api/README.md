@@ -1,4 +1,4 @@
-# APIA Social Backend
+# hive Backend
 
 **Plataforma social empresarial** que conecta personas, empresas y parques industriales en un ecosistema colaborativo único.
 

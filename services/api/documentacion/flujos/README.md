@@ -1,8 +1,8 @@
-# 🔄 APIA Social - Flujos de Usuario del Backend
+# 🔄 hive - Flujos de Usuario del Backend
 
 ## 📋 Índice General de Flujos
 
-Esta carpeta contiene la documentación completa de todos los flujos de usuario implementados en el backend de APIA Social. Cada archivo describe los procesos paso a paso, validaciones, estados y casos de uso específicos.
+Esta carpeta contiene la documentación completa de todos los flujos de usuario implementados en el backend de hive. Cada archivo describe los procesos paso a paso, validaciones, estados y casos de uso específicos.
 
 ---
 

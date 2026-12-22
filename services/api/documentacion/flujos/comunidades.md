@@ -1,4 +1,4 @@
-# 🏘️ APIA Social - Flujos de Usuario: Comunidades
+# 🏘️ hive - Flujos de Usuario: Comunidades
 
 ## 📋 Índice de Flujos
 

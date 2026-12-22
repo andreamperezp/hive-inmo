@@ -1,4 +1,4 @@
-# APIA Social - Sistema de Chat Completo
+# hive - Sistema de Chat Completo
 
 ## 💬 Funcionalidades del Chat
 

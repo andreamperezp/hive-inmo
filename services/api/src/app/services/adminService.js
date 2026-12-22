@@ -1922,7 +1922,7 @@ class AdminService {
 
         return {
             content: csvContent,
-            filename: `apia-export-${Date.now()}.csv`,
+            filename: `hive-export-${Date.now()}.csv`,
             contentType: 'text/csv'
         };
     }

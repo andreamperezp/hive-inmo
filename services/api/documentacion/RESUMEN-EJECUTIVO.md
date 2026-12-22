@@ -1,4 +1,4 @@
-# 📊 Resumen Ejecutivo - APIA Backend
+# 📊 Resumen Ejecutivo - hive Backend
 
 ## 🎯 Estado Actual del Sistema
 
@@ -329,8 +329,8 @@ src/
 - **QA**: [Nombre]
 
 ### Canales de Comunicación
-- 📧 **Email**: dev@apia.com
-- 📱 **Slack**: #apia-backend
+- 📧 **Email**: dev@hive.test
+- 📱 **Slack**: #hive-backend
 - 🐛 **Issues**: GitHub Issues
 - 📖 **Wiki**: Confluence interno
 
@@ -338,7 +338,7 @@ src/
 
 ## 📝 Conclusión
 
-El backend de APIA Social Platform está **completamente funcional** y **listo para producción**. Todas las funcionalidades core están implementadas, testeadas y documentadas. El sistema cuenta con:
+El backend de hive está **completamente funcional** y **listo para producción**. Todas las funcionalidades core están implementadas, testeadas y documentadas. El sistema cuenta con:
 
 - ✅ **Arquitectura sólida** y escalable
 - ✅ **Código limpio** y mantenible

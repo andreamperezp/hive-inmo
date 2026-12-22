@@ -1,4 +1,4 @@
-# APIA Seeders - Datos de Demostración
+# hive Seeders - Datos de Demostración
 
 ## 📋 **Orden de Ejecución**
 
@@ -42,7 +42,7 @@ npm run db:seed  # Ejecuta todos en orden automáticamente
 ### **Usuarios Base**
 | Email | Rol | Plan | Nombre | ID |
 |-------|-----|------|--------|-----|
-| `admin@apia.com` | Super Admin | FULL | Admin APIA | `550e8400-e29b-41d4-a716-446655440000` |
+| `admin@hive.test` | Super Admin | FULL | Admin hive | `550e8400-e29b-41d4-a716-446655440000` |
 | `test@persona.com` | Persona | GRATUITO | Persona Test | `550e8400-e29b-41d4-a716-446655440001` |
 | `test@empresa.com` | Empresa | BÁSICO | Empresa Test | `550e8400-e29b-41d4-a716-446655440002` |
 | `test@parque.com` | Parque Industrial | FULL | Parque Test | `550e8400-e29b-41d4-a716-446655440003` |
@@ -105,7 +105,7 @@ npm run db:seed  # Ejecuta todos en orden automáticamente
 | Empresa | BÁSICO | Público + Media | Feed general | Búsqueda de talento |
 | Empresa | BÁSICO | Comunidad | Su comunidad | Bienvenida a comunidad |
 | Parque | FULL | Comunidad + Media | Su comunidad | Nuevas instalaciones |
-| Admin | FULL | Público | Feed general | Bienvenida a APIA |
+| Admin | FULL | Público | Feed general | Bienvenida a hive |
 | Persona | GRATUITO | Conexiones | Feed privado | Proyecto de automatización |
 
 ## 🔧 **Casos de Uso para Testing**
@@ -138,7 +138,7 @@ npm run db:seed  # Ejecuta todos en orden automáticamente
 
 ### **Cambiar Plan de Usuario (Solo Admin)**
 ```bash
-# 1. Login como admin@apia.com
+# 1. Login como admin@hive.test
 # 2. PATCH /plan/update con { "newPlan": "BASICO" }
 # 3. Verificar nuevas restricciones/permisos
 ```

@@ -13,7 +13,7 @@ const seedAdmin = async () => {
 
         // Verificar si ya existe admin
         const [adminResults] = await sequelize.query(
-            "SELECT COUNT(*) as count FROM users WHERE email = 'admin@apia.com'"
+            "SELECT COUNT(*) as count FROM users WHERE email = 'admin@hive.test'"
         );
         const adminCount = parseInt(adminResults[0].count);
         

@@ -1,4 +1,4 @@
-# APIA Social - Flujos Principales del Microservicio
+# hive - Flujos Principales del Microservicio
 
 ## 💬 Flujo de Chat Privado
 
@@ -366,4 +366,4 @@ sequenceDiagram
     M-->>S: Limpieza completada
 ```
 
-Estos flujos representan los procesos principales del microservicio de Chat y Notificaciones, mostrando la interacción entre todos los componentes del sistema APIA Social.
+Estos flujos representan los procesos principales del microservicio de Chat y Notificaciones, mostrando la interacción entre todos los componentes del sistema hive.

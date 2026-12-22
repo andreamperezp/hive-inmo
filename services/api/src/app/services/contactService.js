@@ -723,7 +723,7 @@ class ContactService {
         if (user.role.key === 'persona') {
             return `${user.firstName} ${user.lastName}`.trim();
         }
-        return user.businessProfile?.representative || user.firstName || 'Usuario APIA';
+        return user.businessProfile?.representative || user.firstName || 'Usuario de hive';
     }
 
     _getRoleDisplayName(roleKey) {

@@ -1,8 +1,8 @@
-# APIA Backend - Sistema de Webhooks Completo
+# hive Backend - Sistema de Webhooks Completo
 
 ## 🎯 **Descripción General**
 
-Sistema completo de webhooks para integración con servicios externos, especialmente MercadoPago, y comunicación entre microservicios del ecosistema APIA.
+Sistema completo de webhooks para integración con servicios externos, especialmente MercadoPago, y comunicación entre microservicios del ecosistema hive.
 
 ## 🔗 **Endpoints de Webhooks**
 

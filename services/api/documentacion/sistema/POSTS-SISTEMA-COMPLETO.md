@@ -1,4 +1,4 @@
-# 💬 APIA - Sistema Completo de Posts
+# 💬 hive - Sistema Completo de Posts
 
 ## 📋 **Índice**
 - [Arquitectura del Sistema](#-arquitectura-del-sistema)
@@ -16,7 +16,7 @@
 ## 🏗️ **Arquitectura del Sistema**
 
 ### **Concepto General**
-El sistema de posts de APIA es el núcleo de la plataforma social que permite a usuarios:
+El sistema de posts de hive es el núcleo de la plataforma social que permite a usuarios:
 - Crear contenido textual y multimedia
 - Interactuar mediante comentarios y reacciones
 - Compartir posts de otros usuarios
@@ -1640,4 +1640,4 @@ ORDER BY (COUNT(p.id) + COUNT(c.id) + COUNT(r.id)) DESC;
 
 ---
 
-Este documento proporciona una visión completa del sistema de posts de APIA, desde la arquitectura hasta la implementación, testing y optimizaciones. El sistema está diseñado para ser escalable, mantenible y proporcionar una experiencia social rica y segura.
+Este documento proporciona una visión completa del sistema de posts de hive, desde la arquitectura hasta la implementación, testing y optimizaciones. El sistema está diseñado para ser escalable, mantenible y proporcionar una experiencia social rica y segura.

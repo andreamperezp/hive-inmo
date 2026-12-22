@@ -32,7 +32,7 @@ export const passwordResetTemplate = (resetUrl) => {
         <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width,initial-scale=1" />
-        <title>Recuperar contraseña — APIA</title>
+        <title>Recuperar contraseña — hive</title>
         <style>
             ${loadTemplateCSS("passwordReset.css")}
         </style>
@@ -106,4 +106,4 @@ export const passwordResetTemplate = (resetUrl) => {
 `;
 };
 
-export const passwordResetSubject = "Recuperar contraseña - APIA";
+export const passwordResetSubject = "Recuperar contraseña - hive";

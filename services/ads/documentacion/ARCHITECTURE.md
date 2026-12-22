@@ -1,13 +1,13 @@
-# APIA Ads Microservice - Arquitectura
+# hive Ads Microservice - Arquitectura
 
 ## 🏗️ Visión General
 
-El microservicio APIA Ads ha sido **completamente optimizado** para ofrecer una solución robusta y eficiente de gestión publicitaria basada en slots individuales por minuto con **performance crítica** y **arquitectura escalable**.
+El microservicio hive Ads ha sido **completamente optimizado** para ofrecer una solución robusta y eficiente de gestión publicitaria basada en slots individuales por minuto con **performance crítica** y **arquitectura escalable**.
 
 ### 📊 Métricas de Optimización (Enero 2025)
 - **Performance**: Mejora del 80-90% en creación de anuncios
 - **Arquitectura**: Controller-Service pattern con Response Formatters
-- **Modelos**: 5 modelos optimizados (AdPackage, MinuteSlot, AdPosition, ApiaAd, ClientCredit)
+- **Modelos**: 5 modelos optimizados (AdPackage, MinuteSlot, AdPosition, HouseAd, ClientCredit)
 - **Endpoints**: 24 endpoints organizados en 5 secciones funcionales
 - **Database**: Queries optimizadas con SQL directo y chunks inteligentes
 
@@ -38,11 +38,11 @@ El microservicio APIA Ads ha sido **completamente optimizado** para ofrecer una 
 ## 📁 Estructura de Directorios
 
 ```
-apia-social-ads-microservice/
+hive-social-ads-microservice/
 ├── src/
 │   ├── app/
 │   │   ├── config/                 # 3 archivos de configuración
-│   │   │   ├── apiaDefaults.js     # Configuración APIA institucional
+│   │   │   ├── houseAdDefaults.js     # Configuración hive institucional
 │   │   │   ├── cors.js             # Configuración CORS
 │   │   │   └── socket.js           # Socket.IO (legacy, no usado)
 │   │   │
@@ -86,7 +86,7 @@ apia-social-ads-microservice/
 │       │   ├── adPackage.js        # Anuncios de clientes
 │       │   ├── minuteSlot.js       # Slots individuales por minuto
 │       │   ├── adPosition.js       # Configuración de posiciones
-│       │   └── apiaAd.js           # Anuncio institucional APIA
+│       │   └── houseAd.js           # Anuncio institucional hive
 │       │
 │       ├── migrations/             # 6 migraciones secuenciales
 │       │   ├── 20250128100001-create-ad-packages.cjs
@@ -129,7 +129,7 @@ class DatabaseManager {
         this.models.AdPackage = AdPackageModel(this.sequelize);
         this.models.MinuteSlot = MinuteSlotModel(this.sequelize);
         this.models.AdPosition = AdPositionModel(this.sequelize);
-        this.models.ApiaAd = ApiaAdModel(this.sequelize);
+        this.models.HouseAd = HouseAdModel(this.sequelize);
     }
 
     setupAssociations() {
@@ -253,7 +253,7 @@ PATCH /api/v1/pricing/admin/:adminId/positions/:position/price
 └─────────────────┘           │ position (INT)  │
                               │ name            │
 ┌─────────────────┐           │ pricePerMinute  │
-│     ApiaAd      │           │ isActive        │
+│     HouseAd      │           │ isActive        │
 ├─────────────────┤           └─────────────────┘
 │ id (UUID)       │
 │ title           │
@@ -273,8 +273,8 @@ PATCH /api/v1/pricing/admin/:adminId/positions/:position/price
    - Define las 4 posiciones disponibles
    - Precios y estado activo/inactivo
 
-3. **ApiaAd** (Institucional)
-   - Anuncio de APIA para llenar slots vacíos
+3. **HouseAd** (Institucional)
+   - Anuncio de hive para llenar slots vacíos
    - Independiente del sistema de clientes
 
 ---
@@ -315,7 +315,7 @@ graph TD
     B --> C[Buscar slot asignado]
     C --> D{¿Hay anuncio?}
     D -->|Sí| E[Retornar anuncio cliente]
-    D -->|No| F[Retornar APIA institucional]
+    D -->|No| F[Retornar hive institucional]
 ```
 
 ---
@@ -567,4 +567,4 @@ async notifyBackend(event, data) {
 - [ ] Subastas en tiempo real
 - [ ] SDK para desarrolladores
 
-Esta arquitectura simplificada garantiza mantenibilidad, escalabilidad y performance óptima para el sistema de anuncios APIA.
+Esta arquitectura simplificada garantiza mantenibilidad, escalabilidad y performance óptima para el sistema de anuncios hive.

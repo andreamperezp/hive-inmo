@@ -1,4 +1,4 @@
-# APIA Social - Sistema WebSocket Completo
+# hive - Sistema WebSocket Completo
 
 ## 🔌 Arquitectura WebSocket
 
@@ -834,4 +834,4 @@ export const useSocket = () => {
 };
 ```
 
-Este sistema WebSocket proporciona comunicación en tiempo real robusta y escalable para todas las funcionalidades del microservicio APIA Social.
+Este sistema WebSocket proporciona comunicación en tiempo real robusta y escalable para todas las funcionalidades del microservicio hive.

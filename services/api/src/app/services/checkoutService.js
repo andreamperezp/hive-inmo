@@ -26,7 +26,7 @@ class CheckoutService {
         const preferenceData = {
             items: [{
                 id: referenceId,
-                title: paymentType === 'subscription' ? 'Suscripción APIA' : 'Pago APIA',
+                title: paymentType === 'subscription' ? 'Suscripción hive' : 'Pago hive',
                 quantity: 1,
                 currency_id: currency,
                 unit_price: parseFloat(amount)

@@ -1,22 +1,19 @@
 /**
- * Información de contacto común para templates de email
+ * Información de contacto común para templates de email.
+ * Solo se muestra si SUPPORT_EMAIL está configurado.
  */
 export const contactInfo = () => {
+  const email = process.env.SUPPORT_EMAIL;
+  if (!email) return "";
   return `
         <!-- CONTACTO -->
         <div class="card">
-            <h2 style="color: #01618a" class="title">
+            <h2 style="color: #22262A" class="title">
                 CONTACTO
             </h2>
             <hr class="divider" />
                 <strong class="contact-item">
-                    apia.asociacionnacional@gmail.com<br />
-                </strong>
-                <strong class="contact-item">
-                    info@apia.org.ar
-                </strong>
-                <strong class="contact-item">
-                    +54 11 5488-3810
+                    ${email}
                 </strong>
         </div>
     `;

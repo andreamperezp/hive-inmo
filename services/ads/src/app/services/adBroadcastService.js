@@ -12,7 +12,7 @@ class AdBroadcastService {
     async broadcastAdToPosition(position) {
         try {
             const response = await fetch(`http://localhost:${process.env.PORT || 3003}/api/v1/ads/minute-position/${position}/now`, {
-                headers: { 'X-API-Key': process.env.API_KEY || 'apia-ads-secret-key-2024' }
+                headers: { 'X-API-Key': process.env.API_KEY }
             });
             
             if (!response.ok) {
@@ -43,8 +43,8 @@ class AdBroadcastService {
         
         if (!lastAd) return true; // Primera vez
         
-        // Para anuncios APIA (fallback), comparar ad_id porque rotan
-        if (newAd.is_apia) {
+        // Para anuncio propio de hive (fallback), comparar ad_id porque rotan
+        if (newAd.is_house) {
             return lastAd.ad_id !== newAd.ad_id;
         }
         
@@ -58,7 +58,7 @@ class AdBroadcastService {
     async broadcastToAllPositions() {
         try {
             const response = await fetch(`http://localhost:${process.env.PORT || 3003}/api/v1/ads/all-positions/now`, {
-                headers: { 'X-API-Key': process.env.API_KEY || 'apia-ads-secret-key-2024' }
+                headers: { 'X-API-Key': process.env.API_KEY }
             });
             
             if (!response.ok) {
@@ -94,7 +94,7 @@ class AdBroadcastService {
                         console.log(`   └─ Posiciones cambiadas: ${changedPositions.length} (${changedPositions.map(p => p.position).join(', ')})`);
                         changedPositions.forEach(pos => {
                             if (pos && pos.ad_id) {
-                                const adType = pos.is_apia ? '🏢 APIA' : '💰 Pagado';
+                                const adType = pos.is_house ? '🏢 hive' : '💰 Pagado';
                                 const adId = pos.ad_id ? pos.ad_id.substring(0, 8) : 'N/A';
                                 console.log(`   └─ Pos ${pos.position}: ${adType} - ${pos.package_title || 'Sin título'} (ID: ${adId}...)`);
                             } else {

@@ -1,6 +1,6 @@
-# APIA Social - Chat & Notification Microservice
+# hive - Chat & Notification Microservice
 
-**Microservicio de chat en tiempo real y notificaciones** usando Socket.IO y WebSockets para la plataforma APIA Social.
+**Microservicio de chat en tiempo real y notificaciones** usando Socket.IO y WebSockets para la plataforma hive.
 
 ## 🚀 Inicio Rápido
 
@@ -8,7 +8,7 @@
 
 ```bash
 # Clonar repositorio
-cd apia-social-chat-and-notification-microservice
+cd hive-social-chat-and-notification-microservice
 
 # Instalar dependencias
 npm install
@@ -56,7 +56,7 @@ npm run seeders:rollback:all  # Deshacer todos los seeders
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
-│                    APIA Social Platform                     │
+│                    hive                     │
 ├─────────────────────────────────────────────────────────────┤
 │  Frontend (Next.js)  │  Dashboard (React)  │  Mobile App   │
 ├─────────────────────────────────────────────────────────────┤
@@ -321,7 +321,7 @@ NODE_ENV=development
 # Base de datos
 DB_HOST=localhost
 DB_PORT=5432
-DB_NAME=apia_microservice
+DB_NAME=hive_microservice
 DB_USER=postgres
 DB_PASSWORD=password
 
@@ -334,7 +334,7 @@ INTERNAL_API_KEY=your-internal-api-key
 
 # SendGrid (para emails)
 SENDGRID_API_KEY=your-sendgrid-key
-FROM_EMAIL=noreply@apia.com
+FROM_EMAIL=noreply@hive.test
 
 # CORS
 FRONTEND_URL=http://localhost:3000
@@ -391,8 +391,8 @@ Ver [documentación completa](./documentacion/README.md) que incluye:
 ## 📞 Soporte
 
 Para dudas técnicas o contribuciones:
-- 📧 **Email**: dev@apia.com
-- 📱 **Slack**: #apia-microservice
+- 📧 **Email**: dev@hive.test
+- 📱 **Slack**: #hive-microservice
 - 🐛 **Issues**: GitHub Issues
 - 📖 **Documentación**: [./documentacion/](./documentacion/)
 

@@ -4,7 +4,7 @@
  */
 export const internalAuth = (req, res, next) => {
     const apiKey = req.header('X-Internal-API-Key');
-    const expectedKey = process.env.API_KEY; // 'apia-ads-secret-key-2024'
+    const expectedKey = process.env.API_KEY;
     
     if (!apiKey || apiKey !== expectedKey) {
         return res.status(403).json({

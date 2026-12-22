@@ -1,4 +1,4 @@
-# APIA Backend - Sistema de Tokens Completo
+# hive Backend - Sistema de Tokens Completo
 
 ## 🎯 **Descripción General**
 
@@ -466,7 +466,7 @@ MAX_REFRESH_TOKENS_PER_USER=10
 
 # Security
 SUSPICIOUS_ACTIVITY_THRESHOLD=5
-SECURITY_ALERT_EMAIL=security@apia.com
+SECURITY_ALERT_EMAIL=security@hive.test
 ```
 
 ### **Cookie Configuration**
@@ -532,4 +532,4 @@ res.cookie('refreshToken', refreshToken, {
 - ✅ Cleanup automático de tokens expirados
 - ✅ Alertas de seguridad automáticas
 
-Este sistema de tokens proporciona autenticación segura y flexible para toda la plataforma APIA.
+Este sistema de tokens proporciona autenticación segura y flexible para toda la plataforma hive.

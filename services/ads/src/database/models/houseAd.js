@@ -1,7 +1,16 @@
 import { DataTypes } from 'sequelize';
 
-const ApiaAdModel = (sequelize) => {
-    const ApiaAd = sequelize.define('ApiaAd', {
+// Acepta cualquier URL http(s), incluidas las de desarrollo (localhost).
+function isHttpUrl(value) {
+    if (value === null || value === undefined) return;
+    const url = new URL(value);
+    if (!['http:', 'https:'].includes(url.protocol)) {
+        throw new Error('La URL debe empezar con http:// o https://');
+    }
+}
+
+const HouseAdModel = (sequelize) => {
+    const HouseAd = sequelize.define('HouseAd', {
         id: {
             type: DataTypes.UUID,
             defaultValue: DataTypes.UUIDV4,
@@ -11,28 +20,28 @@ const ApiaAdModel = (sequelize) => {
             type: DataTypes.STRING(512),
             allowNull: false,
             validate: {
-                isUrl: true
+                isHttpUrl
             }
         },
         assetUrl393x524: {
             type: DataTypes.STRING(512),
             allowNull: false,
             validate: {
-                isUrl: true
+                isHttpUrl
             }
         },
         assetUrl600x126: {
             type: DataTypes.STRING(512),
             allowNull: false,
             validate: {
-                isUrl: true
+                isHttpUrl
             }
         },
         clickUrl: {
             type: DataTypes.STRING(512),
             allowNull: true,
             validate: {
-                isUrl: true
+                isHttpUrl
             }
         },
         duration: {
@@ -49,7 +58,7 @@ const ApiaAdModel = (sequelize) => {
             defaultValue: true
         }
     }, {
-        tableName: 'apia_ads',
+        tableName: 'house_ads',
         underscored: true,
         timestamps: true,
         createdAt: 'created_at',
@@ -59,7 +68,7 @@ const ApiaAdModel = (sequelize) => {
         }
     });
 
-    return ApiaAd;
+    return HouseAd;
 };
 
-export default ApiaAdModel;
+export default HouseAdModel;

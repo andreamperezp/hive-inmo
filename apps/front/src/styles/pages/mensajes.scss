@@ -1,6 +1,6 @@
 @use "../variables" as *;
 
-.apia-chats-messages {
+.hive-chats-messages {
   padding: 0 105px;
   min-height: calc(100dvh - 131px);
 
@@ -27,7 +27,7 @@
   }
 
   //↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓ NO CHATS ROOMS SECTION ↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓
-  .apia-chats-no-rooms-section {
+  .hive-chats-no-rooms-section {
     display: none;
     max-width: 1348px;
     min-height: inherit;
@@ -105,7 +105,7 @@
   //↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑
 
   //↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓ CHATS ROOMS MESSAGE SECTION ↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓
-  .apia-chat-rooms-messages-section {
+  .hive-chat-rooms-messages-section {
     display: block;
     max-width: 1710px;
     min-height: inherit;
@@ -115,12 +115,12 @@
     margin: 37px auto 0;
     box-shadow: 0px 0px 15px 0px #0000001a;
 
-    .apia-chat-title-header {
+    .hive-chat-title-header {
       display: flex;
       align-items: center;
       gap: 19px;
 
-      .apia-chat-title-unread-messages {
+      .hive-chat-title-unread-messages {
         display: flex;
         align-items: center;
         justify-content: center;
@@ -137,7 +137,7 @@
       }
     }
 
-    .apia-chat-rooms-messages-files-holder {
+    .hive-chat-rooms-messages-files-holder {
       @media screen and (min-width: 1366px) {
         display: flex;
       }
@@ -147,7 +147,7 @@
       margin-top: 21px;
 
       // CHAT ROOMS
-      .apia-chat-rooms {
+      .hive-chat-rooms {
         width: 100%;
         max-width: 330px;
         margin-top: 4px;
@@ -204,7 +204,7 @@
           }
         }
 
-        .apia-chat-rooms-list {
+        .hive-chat-rooms-list {
           max-height: 600px;
           overflow: hidden auto;
 
@@ -269,7 +269,7 @@
               p {
                 font-size: 12px;
                 font-weight: 400;
-                color: #5f78b1;
+                color: #6E747A;
                 text-transform: capitalize;
               }
 
@@ -305,7 +305,7 @@
       }
 
       // MESSAGES BUBBLE
-      .apia-chat-room-messages {
+      .hive-chat-room-messages {
         @media screen and (min-width: 1366px) {
           position: relative;
         }
@@ -668,7 +668,7 @@
       }
 
       // CHAT FILES
-      .apia-chat-room-files {
+      .hive-chat-room-files {
         width: 100%;
         max-width: 257px;
 
@@ -750,7 +750,7 @@
     @media (max-width: 1505px) {
       padding: 24px 16px;
 
-      .apia-chat-rooms-messages-files-holder {
+      .hive-chat-rooms-messages-files-holder {
         gap: 12px;
       }
     }
@@ -763,10 +763,10 @@
       margin: 37px auto 0;
       box-shadow: none;
 
-      .apia-chat-rooms-messages-files-holder {
+      .hive-chat-rooms-messages-files-holder {
         position: relative;
 
-        .apia-chat-rooms {
+        .hive-chat-rooms {
           max-width: none;
           margin-top: 0;
 
@@ -774,12 +774,12 @@
             justify-content: center;
           }
 
-          .apia-chat-rooms-list {
+          .hive-chat-rooms-list {
             max-height: none;
           }
         }
 
-        .apia-chat-room-messages {
+        .hive-chat-room-messages {
           position: fixed;
           top: 80px;
           left: 100%;
@@ -909,7 +909,7 @@
           }
         }
 
-        .apia-chat-room-files {
+        .hive-chat-room-files {
           position: fixed;
           top: 75px;
           left: 100%;
@@ -939,8 +939,8 @@
     }
 
     @media (max-width: 600px) {
-      .apia-chat-rooms-messages-files-holder {
-        .apia-chat-room-messages {
+      .hive-chat-rooms-messages-files-holder {
+        .hive-chat-room-messages {
           .room-messages-bubble {
             .messages-bubble-header {
               .bubble-header-user {
@@ -955,8 +955,8 @@
     }
 
     @media (max-width: 400px) {
-      .apia-chat-rooms-messages-files-holder {
-        .apia-chat-room-messages {
+      .hive-chat-rooms-messages-files-holder {
+        .hive-chat-room-messages {
           .room-messages-bubble {
             .messages-bubble-header {
               .bubble-header-user {
@@ -974,13 +974,13 @@
   //↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑
 }
 // ══ Rediseño hive: lista única + conversación ═══════════════════
-.apia-chats-messages .apia-chat-rooms-messages-section,
-.apia-chat-rooms-messages-section {
+.hive-chats-messages .hive-chat-rooms-messages-section,
+.hive-chat-rooms-messages-section {
   background-color: transparent;
   box-shadow: none;
   padding: 32px 0;
 
-  .apia-chat-title-header {
+  .hive-chat-title-header {
     h1 {
       font-family: $font-titulos;
       font-size: 28px;
@@ -989,7 +989,7 @@
       color: $hive-carbon;
     }
 
-    .apia-chat-title-unread-messages {
+    .hive-chat-title-unread-messages {
       width: auto;
       min-width: 24px;
       height: 24px;
@@ -1004,8 +1004,8 @@
     }
   }
 
-  .apia-chat-rooms-messages-files-holder {
-    .apia-chat-rooms {
+  .hive-chat-rooms-messages-files-holder {
+    .hive-chat-rooms {
       max-width: 360px;
       margin-top: 0;
       background-color: #fff;
@@ -1013,7 +1013,7 @@
       border-radius: $radius-card;
       overflow: hidden;
 
-      .apia-chat-rooms-list {
+      .hive-chat-rooms-list {
         max-height: 560px;
 
         .chat-room-button {
@@ -1125,7 +1125,7 @@
       }
     }
 
-    .apia-chat-room-messages {
+    .hive-chat-room-messages {
       .no-chat-room-selected {
         background-color: #fff;
         border: 1px solid $hive-crema-300;
@@ -1231,7 +1231,7 @@
       }
     }
 
-    .apia-chat-room-files {
+    .hive-chat-room-files {
       .chat-files-header h2 {
         font-family: $font-titulos;
         font-size: 18px;

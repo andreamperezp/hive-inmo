@@ -1,4 +1,4 @@
-# APIA - Sistema de Control de Acceso por Planes
+# hive - Sistema de Control de Acceso por Planes
 
 ## 🎯 **Matriz de Funcionalidades Implementada**
 

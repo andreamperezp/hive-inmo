@@ -50,15 +50,15 @@ class DebugController {
         
         try {
             // Enviar todos los templates
-            await emailService.sendContactRequest(email, 'Juan Pérez', 'persona', 'Hola, me gustaría conectar contigo', 'https://apia-plataform.s3.sa-east-1.amazonaws.com/apia/avatars/23011cd4-f36d-4b29-bbc3-e929dba3c677-avatar-1759336219696.png', 'https://apia-plataform.s3.sa-east-1.amazonaws.com/apia/banners/550e8400-e29b-41d4-a716-446655440002-banner-1759418713508.png');
+            await emailService.sendContactRequest(email, 'Juan Pérez', 'persona', 'Hola, me gustaría conectar contigo', 'http://localhost:3000/images/email/imagen-generica.png', 'http://localhost:3000/images/email/imagen-generica.png');
             
-            await emailService.sendContactAccepted(email, 'María García', 'empresa', 'https://apia-plataform.s3.sa-east-1.amazonaws.com/apia/avatars/23011cd4-f36d-4b29-bbc3-e929dba3c677-avatar-1759336219696.png', 'https://apia-plataform.s3.sa-east-1.amazonaws.com/apia/banners/550e8400-e29b-41d4-a716-446655440002-banner-1759418713508.png');
+            await emailService.sendContactAccepted(email, 'María García', 'empresa', 'http://localhost:3000/images/email/imagen-generica.png', 'http://localhost:3000/images/email/imagen-generica.png');
             
-            await emailService.sendCommunityJoinRequest(email, 'Carlos López', 'empresa', 'Desarrolladores APIA', 'Me interesa participar', 'https://apia-plataform.s3.sa-east-1.amazonaws.com/apia/avatars/23011cd4-f36d-4b29-bbc3-e929dba3c677-avatar-1759336219696.png', 'https://apia-plataform.s3.sa-east-1.amazonaws.com/apia/banners/550e8400-e29b-41d4-a716-446655440002-banner-1759418713508.png');
+            await emailService.sendCommunityJoinRequest(email, 'Carlos López', 'empresa', 'Desarrolladores hive', 'Me interesa participar', 'http://localhost:3000/images/email/imagen-generica.png', 'http://localhost:3000/images/email/imagen-generica.png');
             
             await emailService.sendCommunityInvitation(email, 'demo-invitation-token', 'Innovadores Tech', 'Ana Martín');
             
-            await emailService.sendCommunityRequestAccepted(email, 'Desarrolladores APIA', 'Admin', 42);
+            await emailService.sendCommunityRequestAccepted(email, 'Desarrolladores hive', 'Admin', 42);
             
             await emailService.sendPasswordReset(email, 'demo-reset-token');
             
@@ -74,13 +74,13 @@ class DebugController {
                 userName: 'Usuario Demo',
                 warningType: 'Contenido Inapropiado',
                 warningContent: 'Tu publicación ha sido reportada por violar las normas de la comunidad',
-                imageUrl: 'https://apia-plataform.s3.sa-east-1.amazonaws.com/apia/avatars/23011cd4-f36d-4b29-bbc3-e929dba3c677-avatar-1759336219696.png',
-                adminName: 'Moderador APIA'
+                imageUrl: 'http://localhost:3000/images/email/imagen-generica.png',
+                adminName: 'Moderación hive'
             });
             
-            await emailService.sendAccountBlocked(email, 'Usuario Demo', 'Tu cuenta ha sido suspendida por incumplimiento de las políticas de la plataforma', 'Admin APIA');
+            await emailService.sendAccountBlocked(email, 'Usuario Demo', 'Tu cuenta ha sido suspendida por incumplimiento de las políticas de la plataforma', 'Admin hive');
             
-            await emailService.sendAccountDeleted(email, 'Usuario Demo', 'Tu cuenta ha sido eliminada por violaciones repetidas de las normas de la comunidad', 'Admin APIA');
+            await emailService.sendAccountDeleted(email, 'Usuario Demo', 'Tu cuenta ha sido eliminada por violaciones repetidas de las normas de la comunidad', 'Admin hive');
 
             res.json({ 
                 message: 'All email templates sent successfully',

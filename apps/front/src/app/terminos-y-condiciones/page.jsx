@@ -6,27 +6,26 @@ export default function TerminosYCondicionesPage() {
       <div className={`container ${styles.container}`}>
         <div className={styles.content}>
           <h1 className={styles.title}>
-            TÉRMINOS Y CONDICIONES COMUNIDAD APIA
+            TÉRMINOS Y CONDICIONES HIVE
           </h1>
 
           <section className={styles.section}>
             <p className={styles.intro}>
               Los presentes términos y condiciones (en adelante, los "Términos y
               Condiciones" o "El Acuerdo" o "Las Reglas") que se describen a
-              continuación, regulan el vínculo jurídico entre COMUNIDAD APIA
-              https://comunidad.apia.ar/- (en adelante, en forma indistinta "el
+              continuación, regulan el vínculo jurídico entre HIVE (en adelante, en forma indistinta "el
               Sitio" o "COMUNIDAD" o "Plataforma") cuyo titular es BASVIL
               S.A.S., CUIT N° C.U.I.T. 30-71888611-9, con domicilio legal en 37
               n* 125, La Plata, República Argentina (en adelante, "BASVIL") y el
               USUARIO que pretende utilizar los servicios ofrecidos por parte de
-              COMUNIDAD APIA, junto con sus subsidiarias y compañías afiliadas.
+              HIVE, junto con sus subsidiarias y compañías afiliadas.
             </p>
             <p className={styles.intro}>
               Los términos y condiciones que se describen a continuación
               resultan de aplicación obligatoria, rigen la navegación y registro
               en el Sitio, o cualquier otro sitio y/o dominio que se adopte en
               el futuro, así como también la contratación, utilización y
-              prestación de los servicios ofrecidos por COMUNIDAD APIA, en el
+              prestación de los servicios ofrecidos por HIVE, en el
               Sitio por cualquier persona (en adelante en forma indistinta
               "Usuario" o los "Usuarios").
             </p>
@@ -144,15 +143,14 @@ export default function TerminosYCondicionesPage() {
             </p>
             <ul className={styles.list}>
               <li>
-                <strong>COMUNIDAD APIA:</strong> Plataforma destinada a conectar
-                parques industriales, empresas e individuos en un entorno
+                <strong>HIVE:</strong> Plataforma destinada a conectar
+                empresas y profesionales del sector inmobiliario en un entorno
                 virtual de intercambio de información, así como brindar
                 distintos servicios.
               </li>
               <li>
                 <strong>Plataforma:</strong> Refiere al sitio web y/o aplicación
-                web o móvil al que se puede acceder vía la URL
-                www.comunidad.apia.com.ar.
+                web o móvil de hive.
               </li>
               <li>
                 <strong>Persona Usuaria/s:</strong> Persona/s física/s y/o
@@ -710,11 +708,11 @@ export default function TerminosYCondicionesPage() {
               Personas Usuarias, ni sostiene necesariamente las opiniones
               expresadas por éstos. Salvo consentimiento expreso de COMUNIDAD,
               la Persona Usuaria no podrá, directa ni indirectamente, utilizar
-              la marca "COMUNIDAD APIA" en conexión con ningún servicio o
+              la marca "HIVE" en conexión con ningún servicio o
               evento, ya sea este online u offline, oneroso o gratuito, que no
               sean los específicamente comunicados y ofrecidos desde la
               plataformas y/o perfiles oficiales en redes sociales de
-              www.comunidad.apia.ar y/o de "COMUNIDAD".
+              hive y/o de "COMUNIDAD".
             </p>
             <h3 className={styles.subheading}>
               Licencia de Uso de contenidos generados por las Personas Usuarias

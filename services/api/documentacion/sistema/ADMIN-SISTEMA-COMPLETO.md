@@ -1,4 +1,4 @@
-# APIA Backend - Sistema de Administración (LEGACY)
+# hive Backend - Sistema de Administración (LEGACY)
 
 ## ⚠️ **DOCUMENTACIÓN ACTUALIZADA DISPONIBLE**
 
@@ -23,7 +23,7 @@ documentacion/SUPER-ADMIN-SISTEMA-COMPLETO.md
 
 ---
 
-# APIA Backend - Sistema de Administración Completo (LEGACY)
+# hive Backend - Sistema de Administración Completo (LEGACY)
 
 ## 🔐 **Autenticación Requerida**
 Todos los endpoints requieren:
@@ -469,7 +469,7 @@ Obtener historial completo de acciones de moderación.
             "reason": "Contenido inapropiado",
             "admin": {
                 "id": "uuid",
-                "email": "admin@apia.com",
+                "email": "admin@hive.test",
                 "firstName": "Admin",
                 "lastName": "Sistema"
             },
@@ -553,7 +553,7 @@ Exportar datos del sistema en formato CSV o JSON.
 **Response 200 (CSV):**
 ```
 Content-Type: text/csv
-Content-Disposition: attachment; filename="apia-export-1705312200000.csv"
+Content-Disposition: attachment; filename="hive-export-1705312200000.csv"
 
 ID,Email,Nombre,Apellido,Rol,Estado,Verificado,Fecha Registro
 uuid1,empresa@example.com,Empresa,Demo SA,empresa,Activo,Sí,2024-01-15T10:30:00Z
@@ -854,7 +854,7 @@ El sistema de **Super Admin** está **100% COMPLETADO** con:
 
 - **14 endpoints funcionales** cubriendo todas las necesidades administrativas
 - **Seguridad robusta** con autenticación y autorización completas
-- **Arquitectura escalable** siguiendo patrones establecidos APIA
+- **Arquitectura escalable** siguiendo patrones establecidos hive
 - **Validaciones completas** para entrada de datos segura
 - **Auditoría total** de acciones administrativas
 - **Exportación flexible** para análisis externos

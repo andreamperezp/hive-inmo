@@ -8,7 +8,7 @@ import {
 } from "../components/index.js";
 
 export const bulkInvitationSubject = (communityName) =>
-    `¡Has sido invitado a unirte a ${communityName} en APIA!`;
+    `¡Has sido invitado a unirte a ${communityName} en hive!`;
 
 export const bulkInvitationTemplate = (
     userName,
@@ -32,7 +32,7 @@ export const bulkInvitationTemplate = (
         <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width,initial-scale=1" />
-        <title>Invitación a ${communityName} — APIA</title>
+        <title>Invitación a ${communityName} — hive</title>
         <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;600;700&display=swap" rel="stylesheet">
         <style>
             ${loadTemplateCSS("bulkInvitation.css")}
@@ -55,7 +55,7 @@ export const bulkInvitationTemplate = (
                 <p class="confirm-text">
                     ¡Hola <strong>${userName}</strong>!<br><br>
                     <span class="inviter-name">${inviterName}</span> te ha invitado a formar parte de 
-                    <span class="community-name">${communityName}</span> en la red social de APIA.
+                    <span class="community-name">${communityName}</span> en hive.
                 </p>
                 
                 <!-- CREDENCIALES -->
@@ -88,28 +88,6 @@ export const bulkInvitationTemplate = (
                 </p>
                 </div>
 
-                <!-- GALERÍA DE IMÁGENES -->
-                <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="margin:20px 0;">
-                    <tr>
-                        <!-- Imagen 1 -->
-                        <td width="50%" align="center" valign="top" style="padding:2px;">
-                        <img src="${EMAIL_ASSETS.IMG2
-        }" alt="Evento APIA 1" width="100%" style="display:block; border-radius:6px;" />
-                        </td>
-                        <!-- Imagen 2 -->
-                        <td width="50%" align="center" valign="top" style="padding:2px;">
-                        <img src="${EMAIL_ASSETS.IMG3
-        }" alt="Evento APIA 2" width="100%" style="display:block; border-radius:6px;" />
-                        </td>
-                    </tr>
-                    <tr>
-                        <!-- Imagen grande ocupa toda la fila -->
-                        <td colspan="2" align="center" valign="top" style="padding:2px;">
-                        <img src="${EMAIL_ASSETS.IMG1
-        }" alt="Parque Industrial" width="100%" style="display:block; border-radius:6px;" />
-                        </td>
-                    </tr>
-                </table>
 
                 ${contactInfo()}
 

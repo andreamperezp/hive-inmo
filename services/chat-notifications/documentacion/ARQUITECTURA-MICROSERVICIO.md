@@ -1,11 +1,11 @@
-# APIA Social - Arquitectura del Microservicio
+# hive - Arquitectura del Microservicio
 
 ## 🏗️ Arquitectura General
 
 ### **Patrón de Microservicio**
 ```
 ┌─────────────────────────────────────────────────────────────┐
-│                    APIA Social Platform                     │
+│                    hive                     │
 ├─────────────────────────────────────────────────────────────┤
 │                      API Gateway                            │
 ├─────────────────────────────────────────────────────────────┤
@@ -48,7 +48,7 @@
 ## 📁 Estructura del Proyecto
 
 ```
-apia-social-chat-and-notification-microservice/
+hive-social-chat-and-notification-microservice/
 ├── src/
 │   ├── app/
 │   │   ├── config/
@@ -440,7 +440,7 @@ NODE_ENV=development
 # Base de datos
 DB_HOST=localhost
 DB_PORT=5432
-DB_NAME=apia_microservice
+DB_NAME=hive_microservice
 DB_USER=postgres
 DB_PASSWORD=password
 
@@ -468,4 +468,4 @@ INTERNAL_API_KEY=your-internal-api-key
 - **Usuarios activos en chat**
 - **Tasa de apertura de emails**
 
-Esta arquitectura garantiza escalabilidad, mantenibilidad y performance óptima para el sistema de chat y notificaciones de APIA Social.
+Esta arquitectura garantiza escalabilidad, mantenibilidad y performance óptima para el sistema de chat y notificaciones de hive.

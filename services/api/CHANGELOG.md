@@ -1,4 +1,4 @@
-# Changelog - APIA Social Backend
+# Changelog - hive Backend
 
 
 ## [unreleased]
@@ -495,4 +495,4 @@
 
 ---
 
-**Versión inicial del backend APIA Social con todas las funcionalidades core implementadas.**
+**Versión inicial del backend hive con todas las funcionalidades core implementadas.**

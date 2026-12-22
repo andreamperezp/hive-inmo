@@ -315,7 +315,7 @@ export default function AdsListClient({
   if (!loading && ads.length === 0) {
     return (
       <div className={styles.emptyState}>
-        <p className={styles.emptyMessage} style={{ color: "#101F2A" }}>
+        <p className={styles.emptyMessage} style={{ color: "#22262A" }}>
           NO HAY ANUNCIOS DISPONIBLES
         </p>
       </div>

@@ -91,7 +91,7 @@ module.exports = {
         user_id: '550e8400-e29b-41d4-a716-446655440001', // Juan Carlos
         type: 'message_new',
         title: 'Nuevo mensaje',
-        content: 'Admin APIA: Bienvenido a la plataforma APIA Social',
+        content: 'Admin hive: Bienvenido a hive',
         data: JSON.stringify({ 
           senderId: '550e8400-e29b-41d4-a716-446655440004',
           chatId: '1'

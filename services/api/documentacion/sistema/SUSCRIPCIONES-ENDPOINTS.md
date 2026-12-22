@@ -1,4 +1,4 @@
-# APIA Backend - Endpoints de Suscripciones
+# hive Backend - Endpoints de Suscripciones
 
 ## 📋 Índice
 - [Planes (Público)](#planes-público)

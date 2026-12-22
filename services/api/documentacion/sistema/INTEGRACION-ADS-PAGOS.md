@@ -1,4 +1,4 @@
-# APIA - Integración Backend ↔ Microservicio ADS
+# hive - Integración Backend ↔ Microservicio ADS
 
 ## 📋 Índice
 - [Arquitectura](#arquitectura)
@@ -14,7 +14,7 @@
 ```
 ┌─────────────────┐         ┌──────────────────┐         ┌─────────────────┐
 │                 │         │                  │         │                 │
-│  Frontend APIA  │────────▶│  Backend APIA    │◀───────▶│  Microservicio  │
+│  Frontend hive  │────────▶│  Backend hive    │◀───────▶│  Microservicio  │
 │                 │         │  (Pagos)         │         │  ADS            │
 └─────────────────┘         └──────────────────┘         └─────────────────┘
                                      │
@@ -303,7 +303,7 @@ ADS_SERVICE_URL=http://localhost:4000
 INTERNAL_WEBHOOK_SECRET=your-secret-key-here
 
 # AWS S3 (para comprobantes)
-AWS_BUCKET_NAME=apia-payments
+AWS_BUCKET_NAME=hive-payments
 AWS_REGION=us-east-1
 AWS_ACCESS_KEY_ID=your-key
 AWS_SECRET_ACCESS_KEY=your-secret
@@ -311,7 +311,7 @@ AWS_SECRET_ACCESS_KEY=your-secret
 
 ### Variables de Entorno - ADS
 ```env
-# Backend APIA
+# Backend hive
 BACKEND_URL=http://localhost:3001
 INTERNAL_WEBHOOK_SECRET=your-secret-key-here
 ```
@@ -412,7 +412,7 @@ describe('Ad Payment Flow', () => {
 
 ## 📝 Checklist de Implementación
 
-### En Backend APIA
+### En Backend hive
 - [x] Modelo Payment con paymentType 'ad_creation'
 - [x] Endpoint POST /payments/ads
 - [x] Endpoint GET /payments/ads/:adId

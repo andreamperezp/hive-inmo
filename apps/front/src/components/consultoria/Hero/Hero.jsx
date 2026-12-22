@@ -1,6 +1,6 @@
 import { AnimatedDiv } from "@/components/ui";
 import styles from "./Hero.module.scss";
-import LogoRounded from "@/assets/rounded-logo.svg";
+import LogoRounded from "@/assets/logo.svg";
 import {
   CompaniesLogosCarousel,
   ConsultButton,
@@ -29,7 +29,7 @@ export default function Hero() {
 
             <AnimatedDiv animation="fadeInUp" delay={400}>
               <p className={styles.subtitle}>
-                APIA ofrece una amplia gama de servicios de consultoría, atentos
+                hive ofrece una amplia gama de servicios de consultoría, atentos
                 a las necesidades de empresas y parques industriales. Nuestra
                 trayectoria y el trabajo con nuestros socios estratégicos nos
                 avalan

@@ -825,7 +825,7 @@ const FloatChatContent = () => {
             onOnlyUnreadChange={setOnlyUnreadRooms}
           />
 
-          <div ref={roomListRef} className="apia-chat-rooms-list">
+          <div ref={roomListRef} className="hive-chat-rooms-list">
               {visibleRooms.length === 0 && wasFirstLoading && (
                 <p className="chat-rooms-empty">
                   {roomsQuery || onlyUnreadRooms

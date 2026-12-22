@@ -2,8 +2,8 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { login } from "@/services/auth";
 import { useAuth } from "@/contexts/AuthContext";
-import logoRoundedUrl from "@/assets/apia-logo.png";
-import logoTop from "@/assets/logo-rounded.svg";
+import logoRoundedUrl from "@/assets/brand/hive-horiz.svg";
+import logoTop from "@/assets/brand/hive-horiz.svg";
 
 import { Button, Input } from "../ui";
 
@@ -77,24 +77,22 @@ const LoginForm = () => {
       <div className={styles.leftSide}>
         <div className={styles.content}>
           <div className={styles.logoTop}>
-            <img src={logoTop} alt="Comunidad APIA" width={260} height={160} />
+            <img src={logoTop} alt="hive" width={260} height={160} />
           </div>
 
           <h1 className={styles.title}>
-            Accedé a la
+            Panel de
             <br />
-            comunidad industrial
+            administración
             <br />
-            más grande del país.
+            de hive.
           </h1>
 
           <div className={styles.accentLine} />
 
           <p className={styles.subtitle}>
-            Una plataforma digital que conecta
-            <br />
-            parques industriales, empresas
-            <br />y proveedores de la Argentina.
+            Moderá publicaciones, aprobá cuentas
+            <br />y gestioná los anuncios de la red.
           </p>
         </div>
       </div>
@@ -105,17 +103,15 @@ const LoginForm = () => {
           {/* Mobile Logo */}
           <div className={styles.mobileLogo}>
             <div className={styles.logoOval}>
-              <img src={logoRoundedUrl} width={200} height={70} alt="APIA" />
+              <img src={logoRoundedUrl} width={200} height={70} alt="hive" />
             </div>
           </div>
 
           {/* Mobile Title */}
           <div className={styles.mobileTitle}>
             <h3>
-              CONOCÉ UNA
-              <span className={styles.highlight}> COMUNIDAD ÚNICA</span>,<br />
-              CONECTÁ CON REPRESENTANTES
-              <br />Y POTENCIÁ TU EMPRESA
+              PANEL DE
+              <span className={styles.highlight}> ADMINISTRACIÓN</span>
             </h3>
           </div>
 

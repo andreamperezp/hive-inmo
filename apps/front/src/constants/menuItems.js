@@ -31,7 +31,7 @@ const ALL_MENU_ITEMS = [
   {
     id: 'consultoria',
     icon: ConsultIcon,
-    label: 'Negocios APIA'
+    label: 'Negocios hive'
   },
   {
     id: 'notificaciones',

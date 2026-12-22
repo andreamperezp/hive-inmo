@@ -1,4 +1,4 @@
-# APIA Social - Integración con Backend Principal
+# hive - Integración con Backend Principal
 
 ## 🔄 Arquitectura de Integración
 
@@ -589,4 +589,4 @@ class HealthCheckService {
 export default new HealthCheckService();
 ```
 
-Esta integración garantiza comunicación fluida y confiable entre el backend principal y el microservicio de Chat y Notificaciones de APIA Social.
+Esta integración garantiza comunicación fluida y confiable entre el backend principal y el microservicio de Chat y Notificaciones de hive.

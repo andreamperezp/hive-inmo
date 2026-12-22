@@ -1,4 +1,4 @@
-# 🔐 APIA - Sistema Completo de Autenticación
+# 🔐 hive - Sistema Completo de Autenticación
 
 ## 📋 **Índice**
 - [Arquitectura del Sistema](#-arquitectura-del-sistema)
@@ -16,7 +16,7 @@
 ## 🏗️ **Arquitectura del Sistema**
 
 ### **Concepto General**
-El sistema de autenticación de APIA es un sistema robusto que maneja:
+El sistema de autenticación de hive es un sistema robusto que maneja:
 - **Registro multi-rol** (persona, empresa, parque industrial)
 - **Autenticación JWT** con refresh tokens
 - **OAuth Google** para login social
@@ -1628,4 +1628,4 @@ GROUP BY (google_id IS NOT NULL);
 
 ---
 
-Este documento proporciona una visión completa del sistema de autenticación de APIA, cubriendo desde la arquitectura hasta la implementación, testing y optimizaciones. El sistema está diseñado para ser seguro, escalable y proporcionar una experiencia de usuario fluida.
+Este documento proporciona una visión completa del sistema de autenticación de hive, cubriendo desde la arquitectura hasta la implementación, testing y optimizaciones. El sistema está diseñado para ser seguro, escalable y proporcionar una experiencia de usuario fluida.

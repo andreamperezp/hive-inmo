@@ -1,4 +1,4 @@
-# APIA Social - Debug del Microservicio
+# hive - Debug del Microservicio
 
 ## 🔍 Debugging WebSocket
 

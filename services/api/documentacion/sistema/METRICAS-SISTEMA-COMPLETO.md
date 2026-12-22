@@ -1,8 +1,8 @@
-# APIA Backend - Sistema de Métricas Completo
+# hive Backend - Sistema de Métricas Completo
 
 ## 🎯 **Descripción General**
 
-Sistema completo de métricas y análisis de performance para monitoreo en tiempo real del backend APIA Social Platform.
+Sistema completo de métricas y análisis de performance para monitoreo en tiempo real del backend hive.
 
 ## 📊 **Endpoints de Métricas**
 
@@ -209,4 +209,4 @@ METRICS_ALERT_THRESHOLDS=cpu:80,memory:90,errors:5
 - Trends: Cada 1 hora
 - Alertas: Cada 30 segundos
 
-Esta documentación cubre el sistema completo de métricas implementado en APIA Backend.
+Esta documentación cubre el sistema completo de métricas implementado en hive Backend.

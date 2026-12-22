@@ -1,8 +1,8 @@
-# 📚 Índice Maestro de Documentación - APIA Backend
+# 📚 Índice Maestro de Documentación - hive Backend
 
 ## 🎯 Guía de Navegación
 
-Este documento es el índice maestro de toda la documentación del backend APIA. Usa esta guía para encontrar rápidamente la información que necesitas.
+Este documento es el índice maestro de toda la documentación del backend hive. Usa esta guía para encontrar rápidamente la información que necesitas.
 
 ---
 
@@ -15,7 +15,7 @@ documentacion/
 ├── ESTADO-ACTUAL-BACKEND.md            # Estado completo del backend (NUEVO)
 ├── RESUMEN-EJECUTIVO.md                # Resumen ejecutivo actualizado
 ├── CHANGELOG_041225.md                 # Historial de cambios antiguo
-├── APIA-PERMISOS-DOCUMENTO.txt         # Matriz de permisos por rol
+├── PERMISOS-DOCUMENTO.txt         # Matriz de permisos por rol
 ├── HISTORIAL-MEMBRESIAS-COMUNIDADES.md # Tracking de membresías
 ├── SISTEMA-PAGOS-COMPLETO.md           # Arquitectura de pagos
 ├── SOLUCION-SINCRONIZACION-MP.md       # Sincronización con MercadoPago
@@ -82,7 +82,7 @@ documentacion/
 | Sistema de Tokens | Refresh tokens, rotación, JTI | `sistema/TOKENS-SISTEMA-COMPLETO.md` |
 | Flujo de Autenticación | Login, registro, verificación | `flujos/autenticacion.md` |
 | Sistema de Roles | Permisos por rol | `sistema/ROLES-SISTEMA-COMPLETO.md` |
-| Matriz de Permisos | Permisos detallados | `APIA-PERMISOS-DOCUMENTO.txt` |
+| Matriz de Permisos | Permisos detallados | `PERMISOS-DOCUMENTO.txt` |
 
 ### 👥 Usuarios y Perfiles
 | Documento | Descripción | Ubicación |
@@ -178,7 +178,7 @@ documentacion/
 2. **Autenticación**: `sistema/AUTENTICACION-SISTEMA-COMPLETO.md`
 3. **Flujos de usuario**: `flujos/`
 4. **Pagos**: `SISTEMA-PAGOS-COMPLETO.md`
-5. **Permisos**: `APIA-PERMISOS-DOCUMENTO.txt`
+5. **Permisos**: `PERMISOS-DOCUMENTO.txt`
 
 ### Para Product Managers
 1. **README**: `README.md`
@@ -247,8 +247,8 @@ documentacion/
 - `payments.md` - Sistema de pagos
 
 ### Postman Collections
-- `1. APIA Social Backend.postman_collection.json`
-- `2. APIA Social Backend (Super Admin).postman_collection.json`
+- `1. hive Backend.postman_collection.json`
+- `2. hive Backend (Super Admin).postman_collection.json`
 
 ### Changelog
 - `../CHANGELOG.md` - Historial de cambios completo
@@ -311,4 +311,4 @@ documentacion/
 
 *Índice actualizado: Enero 2026*  
 *Versión: 2.0.0*  
-*Mantenedor: Equipo Backend APIA*
+*Mantenedor: Equipo Backend hive*

@@ -1,4 +1,4 @@
-# MercadoPago - Implementación Completa APIA
+# MercadoPago - Implementación Completa hive
 
 ## 🎯 **Resumen Ejecutivo**
 
@@ -17,7 +17,7 @@ Sistema de pagos integrado con MercadoPago que permite:
 ```
 ┌─────────────────┐    ┌──────────────────┐    ┌─────────────────┐
 │   Frontend      │    │  Backend Social  │    │ Microservicio   │
-│   (React)       │    │  (apia-social)   │    │     ADS         │
+│   (React)       │    │  (hive-social)   │    │     ADS         │
 └─────────────────┘    └──────────────────┘    └─────────────────┘
          │                       │                       │
          │ 1. Crear preferencia   │                       │
@@ -119,7 +119,7 @@ async createPlanPreference(userId, planId) {
 ```javascript
 // Protegido con API Key
 POST /internal/payments/confirm
-Headers: X-Internal-API-Key: apia-ads-secret-key-2024
+Headers: X-Internal-API-Key: cambiar-esta-clave
 
 Body: {
   "external_reference": "ad_uuid_timestamp",
@@ -216,7 +216,7 @@ sequenceDiagram
 ```javascript
 // Backend Social → ADS
 Headers: {
-    'X-Internal-API-Key': 'apia-ads-secret-key-2024'
+    'X-Internal-API-Key': 'cambiar-esta-clave'
 }
 
 // ADS Middleware
@@ -321,7 +321,7 @@ BACKEND_URL=http://localhost:3001
 #### **Microservicio ADS (.env)**
 ```bash
 # Autenticación interna (ya existe)
-API_KEY=apia-ads-secret-key-2024
+API_KEY=cambiar-esta-clave
 
 # Backend principal
 BACKEND_URL=http://localhost:3001
@@ -330,7 +330,7 @@ BACKEND_URL=http://localhost:3001
 ### **Instalación de Dependencias**
 ```bash
 # Backend Social
-cd apia-social-back
+cd hive-social-back
 npm install mercadopago
 
 # Microservicio ADS (sin cambios)

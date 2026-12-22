@@ -1,4 +1,4 @@
-# APIA Email Templates - Estructura CSS Separada
+# hive Email Templates - Estructura CSS Separada
 
 ## 📁 Estructura de Archivos
 
@@ -135,4 +135,4 @@ const css = loadAuthCSS();
 ### Azul Corporativo (Autenticación)
 - `authTemplates.css`
 
-Esta estructura garantiza mantenibilidad, performance y escalabilidad en el sistema de emails de APIA.
+Esta estructura garantiza mantenibilidad, performance y escalabilidad en el sistema de emails de hive.

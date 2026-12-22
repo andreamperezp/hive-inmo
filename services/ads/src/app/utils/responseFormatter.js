@@ -240,8 +240,8 @@ export const formatPositionAdResponse = (adData) => {
         position: adData.position,
         position_name: adData.position_name,
         dimensions: adData.dimensions,
-        is_apia: adData.is_apia,
-        package_title: adData.package_title || 'APIA Institucional',
+        is_house: adData.is_house,
+        package_title: adData.package_title || 'hive',
         minute_of_day: adData.minute_of_day,
         time_slot: adData.time_slot
     };
