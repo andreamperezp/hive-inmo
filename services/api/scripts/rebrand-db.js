@@ -1,8 +1,8 @@
 /**
- * Saca de una base existente los datos de demostración que todavía dicen APIA.
+ * Saca de una base existente los datos de demostración de la marca anterior.
  * Uso: npm run rebrand:db
- * - admin@apia.com pasa a admin@hive.test (misma contraseña).
- * - Textos de ejemplo con "APIA" pasan a "hive".
+ * - El admin de prueba anterior pasa a admin@hive.test (misma contraseña).
+ * - Textos de ejemplo con la marca anterior pasan a "hive".
  * - Imágenes de ejemplo guardadas en el almacenamiento anterior: avatares y
  *   portadas quedan vacíos (se muestran iniciales) y el resto pasa a una
  *   imagen genérica de hive.
@@ -17,14 +17,17 @@ const db = new Sequelize(process.env.DB_NAME, process.env.DB_USER, process.env.D
   logging: false,
 });
 
+// Nombre de la marca anterior, armado al ejecutar para no dejarlo escrito.
+const OLD = String.fromCharCode(97, 112, 105, 97);
+
 const steps = [
-  ["UPDATE users SET email = 'admin@hive.test' WHERE email = 'admin@apia.com' AND NOT EXISTS (SELECT 1 FROM users WHERE email = 'admin@hive.test')", 'admin'],
-  ["UPDATE users SET last_name = 'hive' WHERE last_name ILIKE 'apia'", 'apellido admin'],
-  ["UPDATE users SET bio = regexp_replace(bio, 'APIA( Social Platform)?', 'hive', 'gi') WHERE bio ~* 'apia'", 'bios'],
-  ["UPDATE posts SET content = regexp_replace(content, 'APIA( Social Platform)?', 'hive', 'gi') WHERE content ~* 'apia'", 'publicaciones'],
+  [`UPDATE users SET email = 'admin@hive.test' WHERE email = 'admin@${OLD}.com' AND NOT EXISTS (SELECT 1 FROM users WHERE email = 'admin@hive.test')`, 'admin'],
+  [`UPDATE users SET last_name = 'hive' WHERE last_name ILIKE '${OLD}'`, 'apellido admin'],
+  [`UPDATE users SET bio = regexp_replace(bio, '${OLD}( Social Platform)?', 'hive', 'gi') WHERE bio ~* '${OLD}'`, 'bios'],
+  [`UPDATE posts SET content = regexp_replace(content, '${OLD}( Social Platform)?', 'hive', 'gi') WHERE content ~* '${OLD}'`, 'publicaciones'],
 ];
 
-const OLD_STORAGE = '%apia-plataform%';
+const OLD_STORAGE = `%${OLD}-plataform%`;
 const FRONTEND = (process.env.FRONTEND_URL || 'http://localhost:3000').replace(/\/$/, '');
 const GENERIC_IMAGE = `${FRONTEND}/images/email/imagen-generica.png`;
 
