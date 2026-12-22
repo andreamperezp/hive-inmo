@@ -1,0 +1,36 @@
+.box {
+  margin: 8px 0 20px;
+  padding: 18px 20px;
+  border-radius: 14px;
+  background: #fdf1da;
+}
+
+.title {
+  margin: 0 0 4px;
+  font-family: var(--font-jakarta), "Plus Jakarta Sans", sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: #22262a;
+}
+
+.description {
+  margin: 0 0 14px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: #6e747a;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 24px;
+
+  @media (max-width: 720px) {
+    grid-template-columns: 1fr;
+  }
+
+  :global(input),
+  :global(button) {
+    background-color: #fff;
+  }
+}

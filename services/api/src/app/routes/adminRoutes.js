@@ -20,11 +20,36 @@ import { validateWarningNotification } from '../validators/warningValidators.js'
 import { validateApprovalFilters, validateApprovalStatusChange } from '../validators/approvalValidators.js';
 import { validateUserApprovalFilters } from '../validators/userApprovalValidators.js';
 
+import accountReviewService from '../services/accountReviewService.js';
+
 const router = Router();
 
 // Middleware obligatorio: solo super_admin puede acceder
 router.use(authenticateToken);
 router.use(requireRole(['super_admin']));
+
+// ===== Etapa 2: aprobación de cuentas =====
+router.get('/accounts/review', async (req, res, next) => {
+    try {
+        const { status, page, limit, search } = req.query;
+        res.status(200).json(await accountReviewService.list({ status, page, limit, search }));
+    } catch (error) {
+        if (error.message === 'Invalid status filter') return res.status(422).json({ error: 'Validation Error', message: error.message });
+        next(error);
+    }
+});
+
+router.patch('/accounts/:id/review', validateAdminUUIDParam, async (req, res, next) => {
+    try {
+        const { decision, reason } = req.body || {};
+        const item = await accountReviewService.review(req.params.id, decision, req.user.userId, reason);
+        res.status(200).json({ data: item });
+    } catch (error) {
+        if (error.message === 'Invalid decision') return res.status(422).json({ error: 'Validation Error', message: error.message });
+        if (error.message === 'User not found') return res.status(404).json({ error: 'Not Found', message: error.message });
+        next(error);
+    }
+});
 
 // Rutas de gestión de usuarios
 router.get('/users', 

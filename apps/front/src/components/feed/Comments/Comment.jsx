@@ -1,5 +1,6 @@
 "use client";
 import { useState, useRef } from "react";
+import VerifiedBadge, { isUserVerified } from "@/components/ui/VerifiedBadge/VerifiedBadge";
 import dayjs from "dayjs";
 import styles from "./Comments.module.scss";
 import ThumbsUp from "@/assets/thumb-up.svg";
@@ -308,6 +309,7 @@ const Comment = ({
           <div className={styles.commentMeta}>
             <span className={styles.commentAuthor}>
               {getAuthorName(comment.author)}
+              {isUserVerified(comment.author) && <VerifiedBadge size={13} />}
             </span>
             {comment.created_at && (
               <span className={styles.commentDate}>

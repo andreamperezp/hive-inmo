@@ -8,6 +8,10 @@ import {
   validateLocation,
 } from "@/utils/validations";
 import { PROVINCE_OPTIONS } from "@/constants/personForm";
+import { OTHER_OCCUPATION, requiresLicense } from "@/constants/accountReview";
+
+const provinceLabelOf = (value) =>
+  PROVINCE_OPTIONS?.find((p) => p.value === value)?.label || value || null;
 
 export async function submitPersonForm(formData) {
   try {
@@ -23,6 +27,11 @@ export async function submitPersonForm(formData) {
       formData.provincia ||
       null;
 
+    const occupation =
+      formData.ocupacion === OTHER_OCCUPATION
+        ? formData.ocupacionOtra?.trim()
+        : formData.ocupacion;
+
     const apiData = {
       email: formData.email,
       password: formData.contraseña,
@@ -32,11 +41,16 @@ export async function submitPersonForm(formData) {
       phone: cleanPhone,
       province: provinceLabel,
       city: formData.ciudad,
-      industry: formData.rubroIndustria || null,
-      company: formData.empresa || null,
-      industrialSectors: Array.isArray(formData.sectoresIndustriales)
-        ? formData.sectoresIndustriales
-        : [],
+      occupation,
+      company: formData.empresa?.trim() || null,
+      ...(requiresLicense(occupation)
+        ? {
+            licenseProvince: provinceLabelOf(formData.matriculaProvincia),
+            licenseCity: formData.matriculaCiudad?.trim(),
+            licenseCollege: formData.matriculaColegio?.trim(),
+            licenseNumber: formData.matriculaNumero?.trim(),
+          }
+        : {}),
     };
     // Avoid logging sensitive data like passwords
 
@@ -63,7 +77,7 @@ export async function submitPersonForm(formData) {
 
     return {
       success: true,
-      message: "Te enviamos un correo para confirmar tu email",
+      message: "Recibimos tu solicitud",
       data: result,
     };
   } catch (error) {
@@ -106,12 +120,17 @@ function validateFormData(formData) {
   );
   if (confirmError) return confirmError;
 
-  // Stage 2 validation - Professional Info
-  if (
-    !Array.isArray(formData.sectoresIndustriales) ||
-    formData.sectoresIndustriales.length === 0
-  ) {
-    return "Seleccioná al menos un sector industrial";
+  // Stage 2 validation - Ocupación y matrícula
+  const occupation =
+    formData.ocupacion === OTHER_OCCUPATION
+      ? formData.ocupacionOtra?.trim()
+      : formData.ocupacion;
+  if (!occupation) return "Elegí tu ocupación";
+  if (requiresLicense(occupation)) {
+    const { matriculaProvincia, matriculaCiudad, matriculaColegio, matriculaNumero } = formData;
+    if (![matriculaProvincia, matriculaCiudad, matriculaColegio, matriculaNumero].every((v) => v && String(v).trim())) {
+      return "Completá los datos de tu matrícula";
+    }
   }
 
   return null;

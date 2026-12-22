@@ -14,7 +14,7 @@ class ReplyService {
         const result = await Reply.findAndCountAll({
             where: { commentId, isDeleted: false },
             include: [
-                { model: User, as: 'author', attributes: ['id', 'firstName', 'lastName', 'avatarUrl'] },
+                { model: User, as: 'author', attributes: ['id', 'firstName', 'lastName', 'avatarUrl', 'approvalStatus', 'occupation'] },
                 { model: ReplyReaction, as: 'reactions', where: { isDeleted: false }, required: false, attributes: ['type', 'userId'] }
             ],
             order: [['created_at', 'ASC']],
@@ -83,7 +83,7 @@ class ReplyService {
 
         const [reply, user] = await Promise.all([
             Reply.create({ commentId, userId, content }),
-            User.findByPk(userId, { attributes: ['id', 'firstName', 'lastName', 'avatarUrl'] })
+            User.findByPk(userId, { attributes: ['id', 'firstName', 'lastName', 'avatarUrl', 'approvalStatus', 'occupation'] })
         ]);
 
         // Enviar notificación al autor del comentario
@@ -105,7 +105,7 @@ class ReplyService {
         
         const [updatedReply, user] = await Promise.all([
             reply.update({ content }),
-            User.findByPk(userId, { attributes: ['id', 'firstName', 'lastName', 'avatarUrl'] })
+            User.findByPk(userId, { attributes: ['id', 'firstName', 'lastName', 'avatarUrl', 'approvalStatus', 'occupation'] })
         ]);
 
         return formatReplyResponse(updatedReply, user);

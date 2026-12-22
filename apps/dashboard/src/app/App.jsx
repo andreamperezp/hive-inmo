@@ -10,6 +10,7 @@ import GestionAnuncios from "@/app/pages/gestion/Anuncios";
 import GestionPlanesPagos from "@/app/pages/gestion/PlanesPagos";
 import PlanEditPage from "@/app/pages/gestion/PlanEditPage";
 import GestionUsuarios from "@/app/pages/gestion/Usuarios";
+import GestionAprobaciones from "@/app/pages/gestion/Aprobaciones";
 
 // Layout
 import WithPanelLayout from "@/components/layout/WithPanelLayout";
@@ -34,6 +35,7 @@ const AppRouter = () => {
             ) : (
               <Route path="planes/*" element={<Navigate to="/gestion/publicaciones" replace />} />
             )}
+            <Route path="aprobaciones" element={<GestionAprobaciones />} />
             <Route path="usuarios" element={<GestionUsuarios />} />
           </Route>
         </Route>

@@ -146,7 +146,7 @@ class UserService {
                 id: userId,
                 isActive: true
             },
-            attributes: ['id', 'firstName', 'lastName', 'avatarUrl', 'email'],
+            attributes: ['id', 'firstName', 'lastName', 'avatarUrl', 'approvalStatus', 'occupation', 'email'],
             include: [{
                 model: Role,
                 as: 'role',
@@ -187,7 +187,7 @@ class UserService {
                 isDeleted: false,
                 emailVerified: true
             },
-            attributes: ['id', 'firstName', 'lastName', 'email', 'avatarUrl'],
+            attributes: ['id', 'firstName', 'lastName', 'email', 'avatarUrl', 'approvalStatus', 'occupation'],
             order: [['firstName', 'ASC']]
         });
 

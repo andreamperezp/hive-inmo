@@ -1,4 +1,5 @@
 import React from "react";
+import { isUserVerified } from "@/components/ui/VerifiedBadge/VerifiedBadge";
 import "@/styles/pages/perfil.scss";
 import {
   InformacionPerfil,
@@ -30,7 +31,7 @@ export default async function Perfil() {
     banner: profileData.bannerUrl,
     firstName: profileData.firstName,
     lastName: profileData.lastName,
-    verified: profileData.emailVerified,
+    verified: isUserVerified(profileData),
     roleKey: profileData.roleKey,
     description:
       profileData.roleKey === "persona"

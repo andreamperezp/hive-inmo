@@ -1,5 +1,11 @@
 import sgMail from "@sendgrid/mail";
 import {
+  accountApprovedTemplate,
+  accountApprovedSubject,
+  accountRejectedTemplate,
+  accountRejectedSubject,
+} from "../mails/templates/accountReview.js";
+import {
   passwordResetTemplate,
   passwordResetSubject,
 } from "../mails/templates/passwordReset.js";
@@ -319,6 +325,19 @@ class EmailService {
     const msg = this._buildEmailMessage(email, subject, htmlContent);
 
     await this._sendEmail(msg, "account blocked");
+  }
+
+  async sendAccountApproved(email, userName) {
+    const baseUrl = process.env.FRONTEND_URL || "http://localhost:3000";
+    const htmlContent = accountApprovedTemplate(userName, baseUrl);
+    const msg = this._buildEmailMessage(email, accountApprovedSubject, htmlContent);
+    await this._sendEmail(msg, "account approved");
+  }
+
+  async sendAccountRejected(email, userName, reason) {
+    const htmlContent = accountRejectedTemplate(userName, reason);
+    const msg = this._buildEmailMessage(email, accountRejectedSubject, htmlContent);
+    await this._sendEmail(msg, "account rejected");
   }
 
   async sendAccountDeleted(email, userName, reason, adminName) {

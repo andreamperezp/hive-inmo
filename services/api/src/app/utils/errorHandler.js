@@ -198,6 +198,14 @@ export const globalErrorHandler = (err, req, res, next) => {
     }
 
     // Forbidden errors - Account blocked should be first
+    if (err.message === 'Account was rejected') {
+        return res.status(403).json({
+            error: 'Forbidden',
+            code: 'ACCOUNT_REJECTED',
+            message: err.message
+        });
+    }
+
     if (err.message === 'Account is blocked') {
         return res.status(403).json({
             error: 'Forbidden',

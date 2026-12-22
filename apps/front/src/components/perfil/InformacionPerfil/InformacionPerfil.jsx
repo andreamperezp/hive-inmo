@@ -1,12 +1,11 @@
 "use client";
 import React, { useState } from "react";
+import VerifiedBadge from "@/components/ui/VerifiedBadge/VerifiedBadge";
 import Image from "next/image";
 import styles from "./InformacionPerfil.module.scss";
 import Button from "@/components/ui/Button/Button";
 import { Spinner } from "@/components/ui";
 import buttonEditar from "@/assets/buttonEditar.svg?url";
-import insigniaPark from "@/assets/insigniaVerificado.svg?url";
-import insigniaCompany from "@/assets/insignia-company.svg?url";
 import close from "@/assets/close.svg?url";
 import plus from "@/assets/plus.svg?url";
 import ProfileMediaHeader from "@/components/perfil/ProfileMediaHeader/ProfileMediaHeader";
@@ -256,23 +255,8 @@ const InformacionPerfil = ({ profile }) => {
               (profile.roleKey === "persona"
                 ? `${formData.firstName} ${formData.lastName}`.trim()
                 : formData.firstName)}
-            {profile.roleKey !== "persona" && !isEditing && (
-              <>
-                {"\u00A0"}
-                <span className={styles.verifiedBadge}>
-                  <Image
-                    src={
-                      profile.roleKey === "parque_industrial"
-                        ? insigniaPark
-                        : insigniaCompany
-                    }
-                    alt="Verificado"
-                    width={20}
-                    height={20}
-                    priority
-                  />
-                </span>
-              </>
+            {profile.verified && !isEditing && (
+              <VerifiedBadge size={20} className={styles.verifiedBadge} />
             )}
           </h1>
         </div>

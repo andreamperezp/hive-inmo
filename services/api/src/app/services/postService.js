@@ -87,7 +87,7 @@ class PostService {
 
         const [post, user] = await Promise.all([
             Post.create(postData),
-            User.findByPk(userId, { attributes: ['id', 'firstName', 'lastName', 'avatarUrl'] })
+            User.findByPk(userId, { attributes: ['id', 'firstName', 'lastName', 'avatarUrl', 'approvalStatus', 'occupation'] })
         ]);
 
         if (communityId) {
@@ -165,7 +165,7 @@ class PostService {
 
         const [updatedPost, user] = await Promise.all([
             post.update(updateData),
-            User.findByPk(userId, { attributes: ['id', 'firstName', 'lastName', 'avatarUrl'] })
+            User.findByPk(userId, { attributes: ['id', 'firstName', 'lastName', 'avatarUrl', 'approvalStatus', 'occupation'] })
         ]);
 
         // Si la visibilidad cambió, propagar a los shares
@@ -203,11 +203,11 @@ class PostService {
                 approvalStatus: 'approved'
             },
             include: [
-                { model: User, as: 'author', attributes: ['id', 'firstName', 'lastName', 'avatarUrl'] },
+                { model: User, as: 'author', attributes: ['id', 'firstName', 'lastName', 'avatarUrl', 'approvalStatus', 'occupation'] },
                 {
                     model: Comment, as: 'comments',
                     where: { isDeleted: false }, required: false, limit: 5,
-                    include: [{ model: User, as: 'author', attributes: ['id', 'firstName', 'lastName', 'avatarUrl'] }]
+                    include: [{ model: User, as: 'author', attributes: ['id', 'firstName', 'lastName', 'avatarUrl', 'approvalStatus', 'occupation'] }]
                 },
                 { model: Reaction, as: 'reactions', where: { isDeleted: false }, required: false, attributes: ['type', 'userId'] }
             ]
@@ -221,12 +221,12 @@ class PostService {
         const share = await Share.findOne({
             where: { id: postId, isDeleted: false },
             include: [
-                { model: User, as: 'user', attributes: ['id', 'firstName', 'lastName', 'avatarUrl'] },
+                { model: User, as: 'user', attributes: ['id', 'firstName', 'lastName', 'avatarUrl', 'approvalStatus', 'occupation'] },
                 {
                     model: Post, as: 'post',
                     where: { isDeleted: false },
                     include: [
-                        { model: User, as: 'author', attributes: ['id', 'firstName', 'lastName', 'avatarUrl'] },
+                        { model: User, as: 'author', attributes: ['id', 'firstName', 'lastName', 'avatarUrl', 'approvalStatus', 'occupation'] },
                         { model: Reaction, as: 'reactions', where: { isDeleted: false }, required: false, attributes: ['type', 'userId'] }
                     ]
                 },
@@ -234,7 +234,7 @@ class PostService {
                 {
                     model: Comment, as: 'comments',
                     where: { isDeleted: false }, required: false, limit: 5,
-                    include: [{ model: User, as: 'author', attributes: ['id', 'firstName', 'lastName', 'avatarUrl'] }]
+                    include: [{ model: User, as: 'author', attributes: ['id', 'firstName', 'lastName', 'avatarUrl', 'approvalStatus', 'occupation'] }]
                 }
             ]
         });
@@ -257,7 +257,7 @@ class PostService {
                 approvalStatus: 'approved'
             },
             include: [
-                { model: User, as: 'author', attributes: ['id', 'firstName', 'lastName', 'avatarUrl'] },
+                { model: User, as: 'author', attributes: ['id', 'firstName', 'lastName', 'avatarUrl', 'approvalStatus', 'occupation'] },
                 { model: Reaction, as: 'reactions', where: { isDeleted: false }, required: false, attributes: ['type', 'userId'] }
             ],
             order: [['created_at', 'DESC']],
@@ -318,7 +318,7 @@ class PostService {
                 [Op.or]: visibilityConditions
             },
             include: [
-                { model: User, as: 'author', attributes: ['id', 'firstName', 'lastName', 'avatarUrl'] },
+                { model: User, as: 'author', attributes: ['id', 'firstName', 'lastName', 'avatarUrl', 'approvalStatus', 'occupation'] },
                 { model: Reaction, as: 'reactions', where: { isDeleted: false }, required: false, attributes: ['type', 'userId'] }
             ],
             order: [['created_at', 'DESC']],
@@ -432,7 +432,7 @@ class PostService {
         const posts = await Post.findAndCountAll({
             where: whereCondition,
             include: [
-                { model: User, as: 'author', attributes: ['id', 'firstName', 'lastName', 'avatarUrl'] },
+                { model: User, as: 'author', attributes: ['id', 'firstName', 'lastName', 'avatarUrl', 'approvalStatus', 'occupation'] },
                 { model: Reaction, as: 'reactions', where: { isDeleted: false }, required: false, attributes: ['type', 'userId'] }
             ],
             order: [['created_at', 'DESC']],
@@ -529,7 +529,7 @@ class PostService {
         const posts = await Post.findAndCountAll({
             where: whereCondition,
             include: [
-                { model: User, as: 'author', attributes: ['id', 'firstName', 'lastName', 'avatarUrl'] },
+                { model: User, as: 'author', attributes: ['id', 'firstName', 'lastName', 'avatarUrl', 'approvalStatus', 'occupation'] },
                 { model: Reaction, as: 'reactions', where: { isDeleted: false }, required: false, attributes: ['type', 'userId'] }
             ],
             order: [['created_at', 'DESC']],
@@ -623,7 +623,7 @@ class PostService {
                 approvalStatus: 'approved'
             },
             include: [
-                { model: User, as: 'author', attributes: ['id', 'firstName', 'lastName', 'avatarUrl'] },
+                { model: User, as: 'author', attributes: ['id', 'firstName', 'lastName', 'avatarUrl', 'approvalStatus', 'occupation'] },
                 { model: Reaction, as: 'reactions', where: { isDeleted: false }, required: false, attributes: ['type', 'userId'] }
             ],
             order: [['created_at', 'DESC']],
@@ -658,7 +658,7 @@ class PostService {
         return await Reaction.findAndCountAll({
             where: { userId, isDeleted: false },
             include: [
-                { model: User, as: 'user', attributes: ['id', 'firstName', 'lastName', 'avatarUrl'] },
+                { model: User, as: 'user', attributes: ['id', 'firstName', 'lastName', 'avatarUrl', 'approvalStatus', 'occupation'] },
                 {
                     model: Post, as: 'post', attributes: ['id', 'content'], where: { isDeleted: false }, required: true,
                     include: [{ model: User, as: 'author', attributes: ['id', 'firstName', 'lastName'] }]

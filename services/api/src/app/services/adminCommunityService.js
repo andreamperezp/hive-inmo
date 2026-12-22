@@ -225,7 +225,7 @@ class AdminCommunityService {
                 model: User,
                 as: 'user',
                 required: true,
-                attributes: ['id', 'firstName', 'lastName', 'avatarUrl', 'email', 'phone', 'industry', 'company', 'roleId'],
+                attributes: ['id', 'firstName', 'lastName', 'avatarUrl', 'approvalStatus', 'occupation', 'email', 'phone', 'industry', 'company', 'roleId'],
                 include: [
                     {
                         model: Role,
@@ -283,7 +283,7 @@ class AdminCommunityService {
         const creatorInMembers = allMembers.find(member => member.userId === community.creatorId);
         if (!creatorInMembers && community.creatorId) {
             const creator = await User.findByPk(community.creatorId, {
-                attributes: ['id', 'firstName', 'lastName', 'avatarUrl', 'email', 'phone', 'industry', 'company', 'roleId'],
+                attributes: ['id', 'firstName', 'lastName', 'avatarUrl', 'approvalStatus', 'occupation', 'email', 'phone', 'industry', 'company', 'roleId'],
                 include: [
                     {
                         model: Role,
@@ -453,7 +453,7 @@ class AdminCommunityService {
             include: [{
                 model: User,
                 as: 'user',
-                attributes: ['id', 'firstName', 'lastName', 'avatarUrl', 'email', 'phone', 'industry', 'company', 'roleId'],
+                attributes: ['id', 'firstName', 'lastName', 'avatarUrl', 'approvalStatus', 'occupation', 'email', 'phone', 'industry', 'company', 'roleId'],
                 include: [
                     {
                         model: Role,
@@ -475,7 +475,7 @@ class AdminCommunityService {
             include: [{
                 model: User,
                 as: 'creator',
-                attributes: ['id', 'firstName', 'lastName', 'avatarUrl', 'email', 'phone', 'industry', 'company', 'roleId'],
+                attributes: ['id', 'firstName', 'lastName', 'avatarUrl', 'approvalStatus', 'occupation', 'email', 'phone', 'industry', 'company', 'roleId'],
                 include: [
                     {
                         model: Role,
@@ -864,7 +864,7 @@ class AdminCommunityService {
                 model: User,
                 as: 'author',
                 required: true,
-                attributes: ['id', 'firstName', 'lastName', 'email', 'avatarUrl', 'phone', 'industry', 'company', 'roleId'],
+                attributes: ['id', 'firstName', 'lastName', 'email', 'avatarUrl', 'approvalStatus', 'occupation', 'phone', 'industry', 'company', 'roleId'],
                 include: [
                     {
                         model: Role,

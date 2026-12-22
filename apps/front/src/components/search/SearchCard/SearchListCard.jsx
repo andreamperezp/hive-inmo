@@ -1,5 +1,6 @@
 "use client";
 import React, { useMemo, useState } from "react";
+import VerifiedBadge from "@/components/ui/VerifiedBadge/VerifiedBadge";
 import Image from "next/image";
 import { Button } from "@/components/ui";
 import { PostCard } from "@/components";
@@ -121,7 +122,7 @@ const DefaultRow = ({
   title,
   typeLabel,
 }) => {
-  const { avatarUrl, name, subtitle, metaText, contactStatus, id } = item;
+  const { avatarUrl, name, subtitle, metaText, contactStatus, id, verified } = item;
   const router = useRouter();
   const { profile: user } = useProfile();
   // Use ContactStatusButton if contactStatus is available, otherwise fallback to simple button
@@ -215,7 +216,10 @@ const DefaultRow = ({
           loading="lazy"
         />
         <div className={styles.row__texts}>
-          <span className={styles.row__name}>{name}</span>
+          <span className={styles.row__name}>
+            {name}
+            {verified && <VerifiedBadge size={14} />}
+          </span>
           {subtitle && <span className={styles.row__subtitle}>{subtitle}</span>}
           {metaText && <span className={styles.row__meta}>{metaText}</span>}
         </div>

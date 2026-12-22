@@ -1,5 +1,10 @@
 "use server"
 
+import { PROVINCE_OPTIONS } from "@/constants/personForm"
+
+const provinceLabelOf = (value) =>
+  PROVINCE_OPTIONS?.find((p) => p.value === value)?.label || value || null
+
 export async function submitBusinessForm(formData) {
   try {
     // Validate form data
@@ -7,24 +12,27 @@ export async function submitBusinessForm(formData) {
       throw new Error("Por favor, completa todos los campos requeridos.")
     }
     const apiData = {
-      roleKey: formData.accountType === "industrial" ? "parque_industrial" : "empresa",
+      roleKey: "empresa",
       email: formData.emailEmpresarial,
       password: formData.contraseña,
       phone: formData.telefonoEmpresarial,
       businessName: formData.nombre,
       representative: formData.representante,
-      province: formData.provincia,
+      province: provinceLabelOf(formData.provincia),
       locality: formData.localidad,
       address: formData.direccion,
-      industry: formData.rubroIndustria,
+      industry: "Inmobiliaria",
+      brokerName: formData.martilleroNombre?.trim(),
+      licenseProvince: provinceLabelOf(formData.matriculaProvincia),
+      licenseCity: formData.matriculaCiudad?.trim(),
+      licenseCollege: formData.matriculaColegio?.trim(),
+      licenseNumber: formData.matriculaNumero?.trim(),
       industrialSectors: Array.isArray(formData.sectoresInteres)
         ? formData.sectoresInteres
         : [],
       linkedinUrl: formData.linkedinUrl || null,
       websiteUrl: formData.sitioWeb || null,
-      ...(formData.accountType !== "industrial" && {
-        employeesCount: parseInt(formData.cantidadEmpleados) || null,
-      }),
+      employeesCount: parseInt(formData.cantidadEmpleados) || null,
       statuteFile: formData.estatuto || null,
       logoFile: formData.logotipo || null,
       bio: formData.descripcion || null,
@@ -47,7 +55,7 @@ export async function submitBusinessForm(formData) {
     
     const result = await response.json()
     
-    return { success: true, message: "Te enviamos un correo para confirmar tu email", data: result }
+    return { success: true, message: "Recibimos tu solicitud", data: result }
   } catch (error) {
     console.error("Error submitting business form:", error.message)
     if (error.response?.status === 409) {
@@ -66,8 +74,13 @@ function validateFormData(formData) {
   }
   
   // Stage 2 validation
-  if (!formData.rubroIndustria || !formData.localidad || 
-      !formData.provincia || !formData.direccion) {
+  if (!formData.localidad || !formData.provincia || !formData.direccion) {
+    return false
+  }
+
+  // Martillero responsable
+  if (!["martilleroNombre", "matriculaProvincia", "matriculaCiudad", "matriculaColegio", "matriculaNumero"]
+      .every((f) => formData[f] && String(formData[f]).trim())) {
     return false
   }
   

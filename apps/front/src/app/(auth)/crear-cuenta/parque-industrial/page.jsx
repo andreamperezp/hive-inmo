@@ -1,5 +1,6 @@
-import { BusinessForm } from "@/components"
+import { redirect } from "next/navigation";
 
+// Etapa 2: ya no se crean cuentas de parque industrial
 export default function IndustrialFormPage() {
-  return <BusinessForm accountType="industrial" />
-} 
+  redirect("/crear-cuenta/empresa");
+}

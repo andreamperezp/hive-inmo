@@ -158,7 +158,7 @@ class ContactService {
                 const [senderUser, accepterUser] = await Promise.all([
                     User.findByPk(request.senderId, { attributes: ['email'] }),
                     User.findByPk(request.receiverId, {
-                        attributes: ['firstName', 'lastName', 'avatarUrl', 'bannerUrl'],
+                        attributes: ['firstName', 'lastName', 'avatarUrl', 'approvalStatus', 'occupation', 'bannerUrl'],
                         include: [
                             { model: Role, as: 'role', attributes: ['key'] },
                             { model: dbManager.models.BusinessProfile, as: 'businessProfile', attributes: ['representative'], required: false }
@@ -212,7 +212,7 @@ class ContactService {
             where: { userId, isDeleted: false },
             include: [{
                 model: User, as: 'contact',
-                attributes: ['id', 'firstName', 'lastName', 'avatarUrl', 'bannerUrl', 'bio', 'province', 'city', 'industry', 'company', 'industrialSectors', 'phone', 'emailVerified'],
+                attributes: ['id', 'firstName', 'lastName', 'avatarUrl', 'approvalStatus', 'occupation', 'bannerUrl', 'bio', 'province', 'city', 'industry', 'company', 'industrialSectors', 'phone', 'emailVerified'],
                 include: [
                     { model: Role, as: 'role', attributes: ['key'] },
                     { model: dbManager.models.BusinessProfile, as: 'businessProfile', attributes: ['representative'], required: false }
@@ -301,7 +301,7 @@ class ContactService {
                     id: { [Op.notIn]: excludeIds },
                     isActive: true
                 },
-                attributes: ['id', 'firstName', 'lastName', 'avatarUrl', 'bio', 'province', 'city'],
+                attributes: ['id', 'firstName', 'lastName', 'avatarUrl', 'approvalStatus', 'occupation', 'bio', 'province', 'city'],
                 include: [{ 
                     model: Role, 
                     as: 'role', 
@@ -399,7 +399,7 @@ class ContactService {
                 id: { [Op.notIn]: excludeIds },
                 isActive: true
             },
-            attributes: ['id', 'firstName', 'lastName', 'avatarUrl', 'bannerUrl', 'bio', 'province', 'city', 'industry', 'company', 'industrialSectors', 'phone', 'emailVerified', 'email'],
+            attributes: ['id', 'firstName', 'lastName', 'avatarUrl', 'approvalStatus', 'occupation', 'bannerUrl', 'bio', 'province', 'city', 'industry', 'company', 'industrialSectors', 'phone', 'emailVerified', 'email'],
             include: [
                 { 
                     model: Role, 
@@ -461,7 +461,7 @@ class ContactService {
                     id: { [Op.notIn]: additionalExcludeIds },
                     isActive: true
                 },
-                attributes: ['id', 'firstName', 'lastName', 'avatarUrl', 'bannerUrl', 'bio', 'province', 'city', 'industry', 'company', 'industrialSectors', 'phone', 'emailVerified', 'email'],
+                attributes: ['id', 'firstName', 'lastName', 'avatarUrl', 'approvalStatus', 'occupation', 'bannerUrl', 'bio', 'province', 'city', 'industry', 'company', 'industrialSectors', 'phone', 'emailVerified', 'email'],
                 include: [
                     { 
                         model: Role, 
@@ -630,7 +630,7 @@ class ContactService {
         return [
             {
                 model: User, as: 'sender',
-                attributes: ['id', 'firstName', 'lastName', 'avatarUrl', 'bannerUrl'],
+                attributes: ['id', 'firstName', 'lastName', 'avatarUrl', 'approvalStatus', 'occupation', 'bannerUrl'],
                 include: [
                     { model: Role, as: 'role', attributes: ['key'] },
                     { model: dbManager.models.BusinessProfile, as: 'businessProfile', attributes: ['representative'], required: false }
@@ -638,7 +638,7 @@ class ContactService {
             },
             {
                 model: User, as: 'receiver',
-                attributes: ['id', 'firstName', 'lastName', 'avatarUrl', 'bannerUrl'],
+                attributes: ['id', 'firstName', 'lastName', 'avatarUrl', 'approvalStatus', 'occupation', 'bannerUrl'],
                 include: [
                     { model: Role, as: 'role', attributes: ['key'] },
                     { model: dbManager.models.BusinessProfile, as: 'businessProfile', attributes: ['representative'], required: false }

@@ -1,53 +1,52 @@
-import { SectorSelector, Input } from "@/components";
+import { Input, Select } from "@/components";
+import LicenseFields from "@/components/auth/LicenseFields/LicenseFields";
+import {
+  OCCUPATION_OPTIONS,
+  OTHER_OCCUPATION,
+  requiresLicense,
+} from "@/constants/accountReview";
 import Link from "next/link";
 import {
   FIELD_LABELS,
   FIELD_PLACEHOLDERS,
   FORM_FIELDS,
 } from "@/constants/personForm";
-import { INTEREST_SECTORS } from "@/constants/sectors";
 import styles from "./PersonForm.module.scss";
 
 export default function PersonFormStage2({ formData, onInputChange, errors }) {
-  const handleSectorSelect = (sector) => {
-    try {
-      const currentSectors = formData[FORM_FIELDS.SECTORES_INDUSTRIALES] || [];
-      const isSelected = currentSectors.includes(sector);
-
-      if (isSelected) {
-        onInputChange(
-          FORM_FIELDS.SECTORES_INDUSTRIALES,
-          currentSectors.filter((s) => s !== sector)
-        );
-      } else {
-        onInputChange(FORM_FIELDS.SECTORES_INDUSTRIALES, [
-          ...currentSectors,
-          sector,
-        ]);
-      }
-    } catch (error) {
-      console.error("Error selecting sector:", error);
-      // You could show an error message here if you have a toast/notification system
-    }
-  };
+  const occupation = formData[FORM_FIELDS.OCUPACION] || "";
 
   return (
     <>
       <div className={styles.formFieldsRow}>
         <div className={styles.leftColumn}>
           <div className={styles.formField}>
-            <Input
-              label={FIELD_LABELS.RUBRO_INDUSTRIA}
-              value={formData[FORM_FIELDS.RUBRO_INDUSTRIA] || ""}
-              onChange={(e) =>
-                onInputChange(FORM_FIELDS.RUBRO_INDUSTRIA, e.target.value)
-              }
-              placeholder={FIELD_PLACEHOLDERS.RUBRO_INDUSTRIA}
+            <Select
+              label={FIELD_LABELS.OCUPACION}
+              value={occupation}
+              onChange={(value) => onInputChange(FORM_FIELDS.OCUPACION, value)}
+              options={OCCUPATION_OPTIONS}
+              placeholder={FIELD_PLACEHOLDERS.OCUPACION}
               required={true}
-              error={errors[FORM_FIELDS.RUBRO_INDUSTRIA]}
+              error={errors[FORM_FIELDS.OCUPACION]}
               tabIndex={1}
             />
           </div>
+          {occupation === OTHER_OCCUPATION && (
+            <div className={styles.formField}>
+              <Input
+                label={FIELD_LABELS.OCUPACION_OTRA}
+                value={formData[FORM_FIELDS.OCUPACION_OTRA] || ""}
+                onChange={(e) =>
+                  onInputChange(FORM_FIELDS.OCUPACION_OTRA, e.target.value)
+                }
+                placeholder={FIELD_PLACEHOLDERS.OCUPACION_OTRA}
+                required={true}
+                error={errors[FORM_FIELDS.OCUPACION_OTRA]}
+                tabIndex={2}
+              />
+            </div>
+          )}
         </div>
         <div className={styles.rightColumn}>
           <div className={styles.formField}>
@@ -58,30 +57,21 @@ export default function PersonFormStage2({ formData, onInputChange, errors }) {
                 onInputChange(FORM_FIELDS.EMPRESA, e.target.value)
               }
               placeholder={FIELD_PLACEHOLDERS.EMPRESA}
-              required={true}
               error={errors[FORM_FIELDS.EMPRESA]}
-              tabIndex={2}
+              tabIndex={3}
             />
           </div>
         </div>
       </div>
 
-      <div className={styles.sectorSection}>
-        <h3 className={styles.sectorTitle}>{FIELD_LABELS.SECTORES_INTERES}</h3>
-        <SectorSelector
-          sectors={INTEREST_SECTORS}
-          selected={formData[FORM_FIELDS.SECTORES_INDUSTRIALES] || []}
-          onSelect={handleSectorSelect}
-          required
+      {requiresLicense(occupation) && (
+        <LicenseFields
+          formData={formData}
+          onInputChange={onInputChange}
+          errors={errors}
+          tabIndexStart={3}
         />
-        {errors?.[FORM_FIELDS.SECTORES_INDUSTRIALES] && (
-          <span
-            style={{ color: "#dc2626", fontSize: 12, fontFamily: "var(--font-inter), sans-serif" }}
-          >
-            {errors[FORM_FIELDS.SECTORES_INDUSTRIALES]}
-          </span>
-        )}
-      </div>
+      )}
 
       <div className={styles.formField}>
         <label className={styles.checkboxLabel}>

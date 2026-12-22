@@ -12,6 +12,7 @@ import corsOptions from './config/cors.js';
 import { globalErrorHandler } from './utils/errorHandler.js';
 import { startCronJobs } from './jobs/subscriptionCron.js';
 import { PAYMENTS_ENABLED } from './config/features.js';
+import ensureSchema from '../database/ensureSchema.js';
 import { LOCAL_UPLOADS_DIR } from './middlewares/uploadToS3.js';
 
 const app = express();
@@ -40,6 +41,11 @@ app.use(globalErrorHandler);
 export default app;
 
 if (process.env.NODE_ENV !== 'test') {
+    try {
+        await ensureSchema(databaseManager.sequelize);
+    } catch (error) {
+        console.error('❌ Error actualizando columnas:', error.message);
+    }
     if (process.env.NODE_ENV === 'production') {
         await databaseManager.sequelize
             .sync({

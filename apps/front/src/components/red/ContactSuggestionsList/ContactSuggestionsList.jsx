@@ -5,11 +5,16 @@ import { ContactSuggestionCard } from "@/components";
 import { Button, Input, PageSkeleton } from "@/components/ui";
 import SearchIcon from "@/assets/search.svg";
 import { getContactSuggestions, sendContactRequest } from "@/actions/contacts";
+import useAccountStatus from "@/hooks/useAccountStatus";
+import { useToast } from "@/contexts";
+import { PENDING_MESSAGE } from "@/constants/accountReview";
 
 /**
  * @param {{ forceEmpty?: boolean }} props
  */
 export default function ContactSuggestionsList({ forceEmpty = false }) {
+  const { isPending: accountPending } = useAccountStatus();
+  const { showError } = useToast();
   const [suggestions, setSuggestions] = useState([]);
   const [loading, setLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState("");
@@ -118,6 +123,10 @@ export default function ContactSuggestionsList({ forceEmpty = false }) {
   };
 
   const handleSendRequest = async (contactId, message) => {
+    if (accountPending) {
+      showError?.(PENDING_MESSAGE);
+      return;
+    }
     try {
       await sendContactRequest(contactId, message);
       // Remove the suggestion after successful request

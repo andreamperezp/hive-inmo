@@ -22,7 +22,7 @@ export const authenticateToken = async (req, res, next) => {
         const { User } = dbManager.models;
         
         const user = await User.scope('includeDeleted').findByPk(decoded.userId, {
-            attributes: ['id', 'isActive', 'isDeleted']
+            attributes: ['id', 'isActive', 'isDeleted', 'approvalStatus']
         });
         
         if (!user) {
@@ -47,7 +47,7 @@ export const authenticateToken = async (req, res, next) => {
             });
         }
         
-        req.user = decoded;
+        req.user = { ...decoded, approvalStatus: user.approvalStatus || 'approved' };
         next();
     } catch (err) {
         let message = 'Invalid or expired token';
@@ -148,4 +148,17 @@ export const requireRole = (allowedRoles) => {
             });
         }
     };
+};
+/**
+ * Etapa 2: una cuenta en revisión puede mirar pero no interactuar.
+ * Va después de authenticateToken (que carga approvalStatus).
+ */
+export const requireApproved = (req, res, next) => {
+    const status = req.user?.approvalStatus || 'approved';
+    if (status === 'approved') return next();
+    return res.status(403).json({
+        error: 'Forbidden',
+        code: status === 'rejected' ? 'ACCOUNT_REJECTED' : 'ACCOUNT_PENDING',
+        message: 'Tu cuenta está en revisión. Vas a poder hacer esto cuando el equipo la apruebe.'
+    });
 };

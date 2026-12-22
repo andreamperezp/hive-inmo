@@ -1,5 +1,6 @@
 "use client";
 import { useState, useEffect, useRef } from "react";
+import useAccountStatus from "@/hooks/useAccountStatus";
 import useScrollLock from "@/hooks/useScrollLock";
 import styles from "./PostForm.module.scss";
 import { Button, Modal, LinkPreview, Spinner } from "@/components/ui";
@@ -16,6 +17,7 @@ import { useProfile } from "@/contexts/ProfileContext";
 // import Plus from "@/assets/plus.svg";
 
 const PostForm = ({ isOpen, onClose, onSubmit }) => {
+  const { isPending: accountPending } = useAccountStatus();
   const [content, setContent] = useState("");
   const [loading, setLoading] = useState(false);
   const [selectedImage, setSelectedImage] = useState(null);
@@ -213,6 +215,32 @@ const PostForm = ({ isOpen, onClose, onSubmit }) => {
   };
 
   if (!isOpen) return null;
+
+  if (accountPending) {
+    return (
+      <div className={styles.overlay} onClick={onClose}>
+        <div
+          className={styles.pendingDialog}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="pending-title"
+          onClick={(e) => e.stopPropagation()}
+        >
+          <span className={styles.pendingIcon} aria-hidden="true">!</span>
+          <h2 id="pending-title" className={styles.pendingTitle}>
+            Tu cuenta está en revisión
+          </h2>
+          <p className={styles.pendingText}>
+            Vas a poder publicar cuando el equipo de hive apruebe tu cuenta.
+            Te avisamos por mail.
+          </p>
+          <button type="button" className={styles.pendingButton} onClick={onClose}>
+            Entendido
+          </button>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <>

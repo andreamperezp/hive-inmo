@@ -65,7 +65,7 @@ class CommunityService {
         const creatorIds = rows.map(c => c.creatorId);
         const creators = await User.unscoped().findAll({
             where: { id: creatorIds },
-            attributes: ['id', 'firstName', 'lastName', 'avatarUrl'],
+            attributes: ['id', 'firstName', 'lastName', 'avatarUrl', 'approvalStatus', 'occupation'],
             include: [
                 { model: Role, as: 'role', attributes: ['key', 'name'] },
                 { model: BusinessProfile, as: 'businessProfile', attributes: ['representative'], required: false }
@@ -237,7 +237,7 @@ class CommunityService {
         const creatorIds = rows.map(c => c.creatorId);
         const creators = await User.unscoped().findAll({
             where: { id: creatorIds },
-            attributes: ['id', 'firstName', 'lastName', 'avatarUrl'],
+            attributes: ['id', 'firstName', 'lastName', 'avatarUrl', 'approvalStatus', 'occupation'],
             include: [
                 { model: Role, as: 'role', attributes: ['key', 'name'] },
                 { model: BusinessProfile, as: 'businessProfile', attributes: ['representative'], required: false }
@@ -295,7 +295,7 @@ class CommunityService {
             Community.findByPk(communityId),
             CommunityRequest.findOne({ where: { communityId, userId } }),
             User.findByPk(userId, {
-                attributes: ['id', 'firstName', 'lastName', 'avatarUrl', 'bannerUrl'],
+                attributes: ['id', 'firstName', 'lastName', 'avatarUrl', 'approvalStatus', 'occupation', 'bannerUrl'],
                 include: [
                     { model: Role, as: 'role', attributes: ['key'] },
                     { model: BusinessProfile, as: 'businessProfile', attributes: ['representative'], required: false }
@@ -418,7 +418,7 @@ class CommunityService {
             include: [{
                 model: User,
                 as: 'user',
-                attributes: ['id', 'firstName', 'lastName', 'avatarUrl'],
+                attributes: ['id', 'firstName', 'lastName', 'avatarUrl', 'approvalStatus', 'occupation'],
                 include: [
                     { model: Role, as: 'role', attributes: ['key'] },
                     { model: BusinessProfile, as: 'businessProfile', attributes: ['representative'], required: false }
@@ -447,7 +447,7 @@ class CommunityService {
                     include: [{
                         model: User,
                         as: 'creator',
-                        attributes: ['id', 'firstName', 'lastName', 'avatarUrl'],
+                        attributes: ['id', 'firstName', 'lastName', 'avatarUrl', 'approvalStatus', 'occupation'],
                         include: [
                             { model: Role, as: 'role', attributes: ['key'] },
                             { model: BusinessProfile, as: 'businessProfile', attributes: ['representative'], required: false }
@@ -457,7 +457,7 @@ class CommunityService {
                 {
                     model: User,
                     as: 'user',
-                    attributes: ['id', 'firstName', 'lastName', 'avatarUrl'],
+                    attributes: ['id', 'firstName', 'lastName', 'avatarUrl', 'approvalStatus', 'occupation'],
                     include: [
                         { model: Role, as: 'role', attributes: ['key'] },
                         { model: BusinessProfile, as: 'businessProfile', attributes: ['representative'], required: false }
@@ -980,7 +980,7 @@ class CommunityService {
         const inviteeEmails = rows.map(inv => inv.inviteeEmail);
         const inviteeUsers = await User.findAll({
             where: { email: { [Op.in]: inviteeEmails } },
-            attributes: ['id', 'email', 'firstName', 'lastName', 'avatarUrl'],
+            attributes: ['id', 'email', 'firstName', 'lastName', 'avatarUrl', 'approvalStatus', 'occupation'],
             include: [
                 { model: Role, as: 'role', attributes: ['key'] },
                 { model: BusinessProfile, as: 'businessProfile', attributes: ['representative'], required: false }
@@ -1072,7 +1072,7 @@ class CommunityService {
 
         const { count, rows } = await User.findAndCountAll({
             where,
-            attributes: ['id', 'firstName', 'lastName', 'email', 'avatarUrl'],
+            attributes: ['id', 'firstName', 'lastName', 'email', 'avatarUrl', 'approvalStatus', 'occupation'],
             include: [
                 {
                     model: Role,
@@ -1394,7 +1394,7 @@ class CommunityService {
                 {
                     model: User,
                     as: 'user',
-                    attributes: ['id', 'firstName', 'lastName', 'avatarUrl', 'email', 'phone', 'industry', 'company'],
+                    attributes: ['id', 'firstName', 'lastName', 'avatarUrl', 'approvalStatus', 'occupation', 'email', 'phone', 'industry', 'company'],
                     include: [
                         { model: Role, as: 'role', attributes: ['key'] },
                         { model: BusinessProfile, as: 'businessProfile', attributes: ['representative', 'industry'], required: false }
@@ -1472,7 +1472,7 @@ class CommunityService {
                 include: [{
                     model: User,
                     as: 'user',
-                    attributes: ['id', 'firstName', 'lastName', 'avatarUrl', 'bannerUrl', 'bio', 'province', 'city', 'industry', 'company', 'phone', 'emailVerified', 'email'],
+                    attributes: ['id', 'firstName', 'lastName', 'avatarUrl', 'approvalStatus', 'occupation', 'bannerUrl', 'bio', 'province', 'city', 'industry', 'company', 'phone', 'emailVerified', 'email'],
                     include: [
                         { model: Role, as: 'role', attributes: ['key'] },
                         { model: BusinessProfile, as: 'businessProfile', attributes: ['representative'], required: false }
@@ -1483,7 +1483,7 @@ class CommunityService {
                 order: [['created_at', 'ASC']]
             }),
             User.findByPk(community.creatorId, {
-                attributes: ['id', 'firstName', 'lastName', 'avatarUrl', 'bannerUrl', 'bio', 'province', 'city', 'industry', 'company', 'phone', 'emailVerified', 'email'],
+                attributes: ['id', 'firstName', 'lastName', 'avatarUrl', 'approvalStatus', 'occupation', 'bannerUrl', 'bio', 'province', 'city', 'industry', 'company', 'phone', 'emailVerified', 'email'],
                 include: [
                     { model: Role, as: 'role', attributes: ['key'] },
                     { model: BusinessProfile, as: 'businessProfile', attributes: ['representative'], required: false }
@@ -1734,7 +1734,7 @@ class CommunityService {
             include: [{
                 model: User,
                 as: 'user',
-                attributes: ['id', 'firstName', 'lastName', 'avatarUrl', 'bannerUrl', 'bio', 'province', 'city', 'industry', 'company', 'phone', 'emailVerified', 'email'],
+                attributes: ['id', 'firstName', 'lastName', 'avatarUrl', 'approvalStatus', 'occupation', 'bannerUrl', 'bio', 'province', 'city', 'industry', 'company', 'phone', 'emailVerified', 'email'],
                 include: [
                     { model: Role, as: 'role', attributes: ['key'] },
                     { model: BusinessProfile, as: 'businessProfile', attributes: ['representative'], required: false }
@@ -1748,7 +1748,7 @@ class CommunityService {
             include: [{
                 model: User,
                 as: 'creator',
-                attributes: ['id', 'firstName', 'lastName', 'avatarUrl', 'bannerUrl', 'bio', 'province', 'city', 'industry', 'company', 'phone', 'emailVerified', 'email'],
+                attributes: ['id', 'firstName', 'lastName', 'avatarUrl', 'approvalStatus', 'occupation', 'bannerUrl', 'bio', 'province', 'city', 'industry', 'company', 'phone', 'emailVerified', 'email'],
                 include: [
                     { model: Role, as: 'role', attributes: ['key'] },
                     { model: BusinessProfile, as: 'businessProfile', attributes: ['representative'], required: false }
@@ -1825,7 +1825,7 @@ class CommunityService {
     async _validateCommunityCreator(userId) {
         const user = await User.findByPk(userId, {
             include: [{ model: Role, as: 'role' }],
-            attributes: ['id', 'firstName', 'lastName', 'avatarUrl', 'planActual']
+            attributes: ['id', 'firstName', 'lastName', 'avatarUrl', 'approvalStatus', 'occupation', 'planActual']
         });
 
         if (!user) {
@@ -1869,7 +1869,7 @@ class CommunityService {
         const include = includeCreator ? [{
             model: User,
             as: 'creator',
-            attributes: ['id', 'firstName', 'lastName', 'avatarUrl'],
+            attributes: ['id', 'firstName', 'lastName', 'avatarUrl', 'approvalStatus', 'occupation'],
             include: [{ model: BusinessProfile, as: 'businessProfile', attributes: ['representative'] }]
         }] : [];
 
@@ -1950,7 +1950,7 @@ class CommunityService {
         return {
             model: User,
             as: 'creator',
-            attributes: ['id', 'firstName', 'lastName', 'avatarUrl', 'planActual'],
+            attributes: ['id', 'firstName', 'lastName', 'avatarUrl', 'approvalStatus', 'occupation', 'planActual'],
             include: [
                 { model: Role, as: 'role', attributes: ['key', 'name'] },
                 { model: BusinessProfile, as: 'businessProfile', attributes: ['representative'], required: false }

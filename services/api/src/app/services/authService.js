@@ -8,6 +8,7 @@ import profileService from './profileService.js';
 import uploadToS3 from '../middlewares/uploadToS3.js';
 import { TOKEN_CONFIG } from '../config/tokens.js';
 import { formatUserResponse, formatRegisterResponse } from '../utils/responseFormatter.js';
+import { APPROVAL_STATUS, requiresLicense } from '../config/accountReview.js';
 
 const { User, Role, BusinessProfile, RefreshToken, SubscriptionPlan, UserSubscription } = dbManager.models;
 
@@ -31,7 +32,7 @@ class AuthService {
         let user;
         if (roleKey === 'persona') {
             user = await this._createPersonaUser(userData, normalizedEmail, role.id);
-        } else if (roleKey === 'empresa' || roleKey === 'parque_industrial') {
+        } else if (roleKey === 'empresa') {
             user = await this._createBusinessUser(userData, normalizedEmail, role.id, roleKey);
         }
 
@@ -72,6 +73,9 @@ class AuthService {
         }
         if (!user.isActive) {
             throw new Error('Account is blocked');
+        }
+        if (user.approvalStatus === APPROVAL_STATUS.REJECTED) {
+            throw new Error('Account was rejected');
         }
 
         if (!user.emailVerified) {
@@ -146,7 +150,9 @@ class AuthService {
 
     // Métodos helper privados
     async _createPersonaUser(userData, email, roleId) {
-        const { firstName, lastName, phone, province, city, industry, company, bio, industrialSectors } = userData;
+        const { firstName, lastName, phone, province, city, company, bio, industrialSectors } = userData;
+        const occupation = String(userData.occupation || '').trim();
+        const licensed = requiresLicense(occupation);
         
         if (!firstName || !lastName) {
             throw new Error('Missing required fields for persona role');
@@ -155,7 +161,11 @@ class AuthService {
         return await User.create({
             email,
             passwordHash: userData.password,
-            phone, firstName, lastName, province, city, industry, company, bio, industrialSectors,
+            phone, firstName, lastName, province, city, company, bio, industrialSectors,
+            industry: userData.industry || occupation || null,
+            occupation,
+            ...(licensed ? this._licenseData(userData) : {}),
+            approvalStatus: APPROVAL_STATUS.PENDING,
             roleId,
             emailVerified: process.env.NODE_ENV === 'test',
             isActive: true
@@ -163,9 +173,10 @@ class AuthService {
     }
 
     async _createBusinessUser(userData, email, roleId, roleKey) {
-        const { businessName, representative, province, locality, address, industry, logoFile, statuteFile } = userData;
-        
-        if (!businessName || !representative || !province || !locality || !address || !industry) {
+        const { businessName, representative, province, locality, address, logoFile, statuteFile } = userData;
+        const industry = userData.industry || 'Inmobiliaria';
+
+        if (!businessName || !representative || !province || !locality || !address) {
             throw new Error('Missing required fields for business role');
         }
 
@@ -175,8 +186,13 @@ class AuthService {
             phone: userData.phone,
             firstName: businessName,
             province, industry,
+            city: locality,
             industrialSectors: userData.industrialSectors,
             bio: userData.bio,
+            occupation: 'Inmobiliaria',
+            brokerName: String(userData.brokerName || '').trim(),
+            ...this._licenseData(userData),
+            approvalStatus: APPROVAL_STATUS.PENDING,
             roleId,
             emailVerified: process.env.NODE_ENV === 'test',
             isActive: true
@@ -205,6 +221,16 @@ class AuthService {
         });
 
         return user;
+    }
+
+    _licenseData(userData) {
+        const clean = (v) => (v == null ? null : String(v).trim() || null);
+        return {
+            licenseProvince: clean(userData.licenseProvince),
+            licenseCity: clean(userData.licenseCity),
+            licenseCollege: clean(userData.licenseCollege),
+            licenseNumber: clean(userData.licenseNumber),
+        };
     }
 
     async _sendVerificationEmail(user) {

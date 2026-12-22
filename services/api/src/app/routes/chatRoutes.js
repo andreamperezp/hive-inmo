@@ -1,6 +1,6 @@
 import { Router } from 'express';
 import chatController from '../controllers/chatController.js';
-import { authenticateToken } from '../middlewares/auth.js';
+import { authenticateToken, requireApproved } from '../middlewares/auth.js';
 import { validateChatAccess } from '../middlewares/chatAccess.js';
 import { validateUUIDParam } from '../validators/paramValidators.js';
 
@@ -12,7 +12,7 @@ const router = Router();
  * @access Private
  */
 router.post('/create', 
-    authenticateToken,
+    authenticateToken, requireApproved,
     validateChatAccess, // Middleware que valida plan GRATUITO
     chatController.createChat
 );

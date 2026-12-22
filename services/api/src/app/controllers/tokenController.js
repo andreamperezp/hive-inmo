@@ -30,7 +30,7 @@ class TokenController {
             const { userId } = req.user;
             
             const user = await User.findByPk(userId, {
-                attributes: ['id', 'email', 'firstName', 'lastName', 'phone', 'emailVerified', 'isActive', 'roleId', 'province', 'city', 'industry', 'company', 'industrialSectors', 'avatarUrl'],
+                attributes: ['id', 'email', 'firstName', 'lastName', 'phone', 'emailVerified', 'isActive', 'roleId', 'province', 'city', 'industry', 'company', 'industrialSectors', 'avatarUrl', 'approvalStatus', 'occupation'],
                 include: [
                     {
                         model: Role,

@@ -1,7 +1,7 @@
 import { Router } from 'express';
 import shareController from '../controllers/shareController.js';
 import reactionController from '../controllers/reactionController.js';
-import { authenticateToken } from '../middlewares/auth.js';
+import { authenticateToken, requireApproved } from '../middlewares/auth.js';
 import { 
     validateSharePost, 
     validateShareUpdate,
@@ -15,7 +15,7 @@ const router = Router();
 
 // Compartir post
 router.post('/posts/:id/share', 
-    authenticateToken,
+    authenticateToken, requireApproved,
     validatePostId,
     validateSharePost,
     shareController.sharePost
@@ -23,7 +23,7 @@ router.post('/posts/:id/share',
 
 // Compartir share
 router.post('/shares/:id/share',
-    authenticateToken,
+    authenticateToken, requireApproved,
     validateShareId,
     validateSharePost,
     shareController.shareShare
@@ -66,7 +66,7 @@ router.delete('/shares/:id',
 
 // Reacciones de shares
 router.get('/shares/:id/reactions', reactionController.getShareReactions);
-router.put('/shares/:id/reactions', authenticateToken, reactionController.toggleShareReaction);
+router.put('/shares/:id/reactions', authenticateToken, requireApproved, reactionController.toggleShareReaction);
 router.delete('/shares/:id/reactions', authenticateToken, reactionController.removeShareReaction);
 
 export default router;

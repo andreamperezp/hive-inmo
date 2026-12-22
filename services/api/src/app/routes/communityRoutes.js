@@ -1,6 +1,6 @@
 import { Router } from 'express';
 import communityController from '../controllers/communityController.js';
-import { authenticateToken, optionalAuth } from '../middlewares/auth.js';
+import { authenticateToken, optionalAuth, requireApproved } from '../middlewares/auth.js';
 import { uploadExcelMiddleware } from '../middlewares/uploadExcel.js';
 import { validateBulkImport } from '../validators/bulkImportValidators.js';
 import {
@@ -24,7 +24,7 @@ const router = Router();
 
 // Create community (requires authentication)
 router.post('/',
-    authenticateToken,
+    authenticateToken, requireApproved,
     validateCreateCommunity,
     communityController.createCommunity
 );
@@ -150,7 +150,7 @@ router.delete('/:id/members/:userId',
 
 // Request to join community (requires authentication)
 router.post('/:id/request',
-    authenticateToken,
+    authenticateToken, requireApproved,
     validateGetCommunity,
     validateJoinRequest,
     communityController.requestJoinCommunity
@@ -216,13 +216,13 @@ router.delete('/requests/:requestId',
 
 // Accept invitation by token (from email)
 router.post('/invitations/:token/accept',
-    authenticateToken,
+    authenticateToken, requireApproved,
     communityController.acceptInvitation
 );
 
 // Accept invitation by ID (from app)
 router.put('/invitations/:invitationId/accept',
-    authenticateToken,
+    authenticateToken, requireApproved,
     communityController.acceptInvitationById
 );
 

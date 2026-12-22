@@ -7,6 +7,8 @@ import UserPlusIcon from "@/assets/user-plus.svg";
 import UserCheckIcon from "@/assets/user-plus.svg";
 import { createChat } from "@/actions/chat";
 import { useRouter } from "next/navigation";
+import useAccountStatus from "@/hooks/useAccountStatus";
+import { PENDING_MESSAGE } from "@/constants/accountReview";
 /**
  * @param {{ 
  *   contactStatus: { status: string; type: string; requestId?: string }; 
@@ -22,6 +24,7 @@ export default function ContactStatusButton({ contactStatus, userId, currentUser
   const [currentRequestId, setCurrentRequestId] = useState(contactStatus?.requestId);
   
   const router = useRouter();
+  const { isPending: accountPending } = useAccountStatus();
   // Sync state when contactStatus prop changes
   useEffect(() => {
     setCurrentStatus(contactStatus?.status || 'none');
@@ -150,7 +153,8 @@ export default function ContactStatusButton({ contactStatus, userId, currentUser
           <Button 
             variant="primary" 
             onClick={handleSendRequest}
-            disabled={isLoading}
+            disabled={isLoading || accountPending}
+            title={accountPending ? PENDING_MESSAGE : undefined}
             icon={!isSearchContext ? <UserPlusIcon /> : undefined}
             iconPosition="right"
           >

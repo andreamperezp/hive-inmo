@@ -100,6 +100,10 @@ const LoginForm = () => {
       if (error.message === "Account has been deleted") {
         errorMessage = "Tu cuenta fue eliminada por un administrador";
       }
+      if (error.message === "Account was rejected") {
+        errorMessage =
+          "Tu solicitud no fue aprobada. Te mandamos un mail con el detalle.";
+      }
       // Set a general error message
       setErrors((prev) => ({
         ...prev,

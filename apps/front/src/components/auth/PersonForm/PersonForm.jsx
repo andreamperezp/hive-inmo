@@ -27,6 +27,11 @@ import {
 } from "@/utils";
 import { submitPersonForm } from "@/actions";
 import {
+  LICENSE_FIELD_LIST,
+  OTHER_OCCUPATION,
+  requiresLicense,
+} from "@/constants/accountReview";
+import {
   getGoogleData,
   clearGoogleDataAfterRegistration,
 } from "@/utils/googleDataStorage";
@@ -116,7 +121,15 @@ export default function PersonForm({}) {
   };
 
   const validateCurrentStage = () => {
-    const requiredFields = STAGE_VALIDATION_RULES[currentStage] || [];
+    const requiredFields = [...(STAGE_VALIDATION_RULES[currentStage] || [])];
+    if (currentStage === FORM_STAGES.PROFESSIONAL_INFO) {
+      if (formData[FORM_FIELDS.OCUPACION] === OTHER_OCCUPATION) {
+        requiredFields.push(FORM_FIELDS.OCUPACION_OTRA);
+      }
+      if (requiresLicense(formData[FORM_FIELDS.OCUPACION])) {
+        requiredFields.push(...LICENSE_FIELD_LIST);
+      }
+    }
     const newErrors = {};
     let isValid = true;
 
@@ -130,6 +143,9 @@ export default function PersonForm({}) {
           fieldError = "Debes seleccionar al menos un sector";
           isValid = false;
         }
+      } else if (field === FORM_FIELDS.ACEPTA_TERMINOS && !value) {
+        fieldError = "Tenés que aceptar los términos para continuar";
+        isValid = false;
       } else if (!value || value.toString().trim() === "") {
         fieldError = "Este campo es requerido";
         isValid = false;
@@ -273,7 +289,7 @@ export default function PersonForm({}) {
           <Image
             className={resultStyles.resultIcon}
             src={checkRoundFillIcon}
-            alt="success"
+            alt=""
             width={56}
             height={56}
           />
@@ -281,14 +297,16 @@ export default function PersonForm({}) {
             className={resultStyles.title}
             style={{ textAlign: "center", maxWidth: "500px" }}
           >
-            TU CUENTA HA SIDO CREADA CON ÉXITO
+            recibimos tu solicitud
           </h1>
           <p
             className={resultStyles.subtitle}
             style={{ textAlign: "center", maxWidth: "500px" }}
           >
-            Revisa tu casilla de correo para verificar tu email y acceder a todo
-            el contenido de la plataforma.
+            hive es una red cerrada: el equipo revisa cada cuenta antes de
+            habilitarla. Primero confirmá tu email con el enlace que te
+            mandamos; después ya podés entrar y recorrer la red. Te avisamos
+            por mail cuando tu cuenta quede aprobada.
           </p>
         </div>
       </div>

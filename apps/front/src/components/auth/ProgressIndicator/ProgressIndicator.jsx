@@ -2,17 +2,18 @@ import React from 'react';
 import styles from './ProgressIndicator.module.scss';
 
 const ProgressIndicator = ({ currentStep = 1, totalSteps = 3 }) => {
+  // Etapa 2: 2 pasos = Persona, 3 pasos = Inmobiliaria
   const getSteps = () => {
     if (totalSteps === 2) {
       return [
         { id: 1, label: 'Datos básicos' },
-        { id: 2, label: 'Datos Empresa' }
+        { id: 2, label: 'Tu actividad' }
       ];
     }
     return [
       { id: 1, label: 'Datos básicos' },
-      { id: 2, label: 'Datos Empresa' },
-      { id: 3, label: 'Perfil Empresa' }
+      { id: 2, label: 'Martillero' },
+      { id: 3, label: 'Perfil' }
     ];
   };
 

@@ -268,16 +268,18 @@ export default function BusinessForm({ accountType: propAccountType }) {
           />
           <h1
             className={resultStyles.title}
-            style={{ textAlign: "center", maxWidth: "300px" }}
+            style={{ textAlign: "center", maxWidth: "500px" }}
           >
-            TU CUENTA HA SIDO CREADA CON ÉXITO
+            recibimos tu solicitud
           </h1>
           <p
             className={resultStyles.subtitle}
-            style={{ textAlign: "center", maxWidth: "300px" }}
+            style={{ textAlign: "center", maxWidth: "500px" }}
           >
-            Revisa tu casilla de correo para verificar tu email y acceder a todo
-            el contenido de la plataforma.
+            hive es una red cerrada: el equipo revisa cada cuenta y la
+            matrícula del martillero antes de habilitarla. Primero confirmá tu
+            email con el enlace que te mandamos; después ya podés entrar y
+            recorrer la red. Te avisamos por mail cuando quede aprobada.
           </p>
         </div>
       </div>

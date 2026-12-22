@@ -5,6 +5,7 @@ import {
     isValidRole,
     createValidationError
 } from './baseValidator.js';
+import { requiresLicense, LICENSE_FIELDS } from '../config/accountReview.js';
 
 /**
  * Authentication validators
@@ -58,14 +59,36 @@ export const validateUserRegistration = (req, res, next) => {
         if (lastName && !isValidLength(lastName, 1, 100)) {
             errors.push('Last name must be between 1 and 100 characters');
         }
-    } else if (roleKey === 'empresa' || roleKey === 'parque_industrial') {
+
+        // Etapa 2: ocupación obligatoria; matrícula si es martillero / corredor
+        const { occupation } = req.body;
+        if (!occupation || !String(occupation).trim()) {
+            errors.push('Occupation is required for persona');
+        } else if (!isValidLength(String(occupation).trim(), 2, 120)) {
+            errors.push('Occupation must be between 2 and 120 characters');
+        } else if (requiresLicense(occupation)) {
+            LICENSE_FIELDS.forEach((f) => {
+                if (!req.body[f] || !String(req.body[f]).trim()) errors.push(`${f} is required for licensed brokers`);
+            });
+        }
+    } else if (roleKey === 'parque_industrial') {
+        // Etapa 2: ya no se crean cuentas de parque industrial
+        errors.push('Invalid role key');
+    } else if (roleKey === 'empresa') {
         // Required fields for business
         if (!businessName) errors.push('Business name is required');
         if (!representative) errors.push('Representative is required');
         if (!province) errors.push('Province is required');
         if (!locality) errors.push('Locality is required');
         if (!address) errors.push('Address is required');
-        if (!industry) errors.push('Industry is required');
+
+        // Etapa 2: toda empresa es inmobiliaria y declara su martillero
+        if (!req.body.brokerName || !String(req.body.brokerName).trim()) {
+            errors.push('Broker name is required');
+        }
+        LICENSE_FIELDS.forEach((f) => {
+            if (!req.body[f] || !String(req.body[f]).trim()) errors.push(`${f} is required`);
+        });
 
         // Length validations for business
         if (businessName && !isValidLength(businessName, 1, 255)) {

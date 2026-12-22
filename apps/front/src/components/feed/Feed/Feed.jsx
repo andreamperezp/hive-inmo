@@ -4,6 +4,8 @@ import { useSearchParams } from "next/navigation";
 import styles from "./Feed.module.scss";
 import PostCard from "../PostCard/PostCard";
 import PostForm from "../PostForm/PostForm";
+import useAccountStatus from "@/hooks/useAccountStatus";
+import { PENDING_MESSAGE } from "@/constants/accountReview";
 import { Button } from "@/components/ui";
 import { getAllPosts, createPost, getPostById } from "@/actions";
 import { usePosts } from "@/contexts/PostsContext";
@@ -43,6 +45,7 @@ const Feed = ({ user, ads = [] }) => {
     pagination,
   } = usePosts();
   const [isPostFormOpen, setIsPostFormOpen] = useState(false);
+  const { isPending: accountPending } = useAccountStatus();
   const [loading, setLoading] = useState(false);
   const [focusedPostId, setFocusedPostId] = useState(null);
   const searchParams = useSearchParams();
@@ -198,8 +201,12 @@ const Feed = ({ user, ads = [] }) => {
           <button
             className={styles.promptButton}
             onClick={() => setIsPostFormOpen(true)}
+            disabled={accountPending}
+            title={accountPending ? PENDING_MESSAGE : undefined}
           >
-            ¿Qué vas a compartir?
+            {accountPending
+              ? "Vas a poder publicar cuando aprueben tu cuenta"
+              : "¿Qué vas a compartir?"}
           </button>
         </div>
 
@@ -208,8 +215,10 @@ const Feed = ({ user, ads = [] }) => {
           <Button
             onClick={() => setIsPostFormOpen(true)}
             style={{ padding: "10px" }}
+            disabled={accountPending}
+            title={accountPending ? PENDING_MESSAGE : undefined}
           >
-            Crear Publicación
+            Crear publicación
           </Button>
         </div>
       </div>

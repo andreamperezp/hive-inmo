@@ -11,6 +11,7 @@ const GestionPage = () => {
   const tabs = useMemo(
     () => [
       { key: "publicaciones", label: "Publicaciones" },
+      { key: "aprobaciones", label: "Aprobaciones" },
       { key: "anuncios", label: "Anuncios" },
       ...(PAYMENTS_ENABLED ? [{ key: "planes", label: "Planes y Pagos" }] : []),
       { key: "usuarios", label: "Usuarios" },

@@ -132,14 +132,14 @@ class ShareService {
             include: [
                 {
                     model: User, as: 'user',
-                    attributes: ['id', 'firstName', 'lastName', 'avatarUrl'],
+                    attributes: ['id', 'firstName', 'lastName', 'avatarUrl', 'approvalStatus', 'occupation'],
                     include: [{ model: Role, as: 'role', attributes: ['key'] }]
                 },
                 {
                     model: Post, as: 'post',
                     include: [{
                         model: User, as: 'author',
-                        attributes: ['id', 'firstName', 'lastName', 'avatarUrl'],
+                        attributes: ['id', 'firstName', 'lastName', 'avatarUrl', 'approvalStatus', 'occupation'],
                         include: [{ model: Role, as: 'role', attributes: ['key'] }]
                     }]
                 }
@@ -349,7 +349,7 @@ class ShareService {
         return [
             {
                 model: User, as: 'user',
-                attributes: ['id', 'firstName', 'lastName', 'avatarUrl'],
+                attributes: ['id', 'firstName', 'lastName', 'avatarUrl', 'approvalStatus', 'occupation'],
                 include: [{ model: Role, as: 'role', attributes: ['key'] }]
             },
             {
@@ -357,7 +357,7 @@ class ShareService {
                 include: [
                     {
                         model: User, as: 'author',
-                        attributes: ['id', 'firstName', 'lastName', 'avatarUrl'],
+                        attributes: ['id', 'firstName', 'lastName', 'avatarUrl', 'approvalStatus', 'occupation'],
                         include: [{ model: Role, as: 'role', attributes: ['key'] }]
                     },
                     {

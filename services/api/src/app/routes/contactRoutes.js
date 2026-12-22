@@ -1,6 +1,6 @@
 import { Router } from 'express';
 import contactController from '../controllers/contactController.js';
-import { authenticateToken } from '../middlewares/auth.js';
+import { authenticateToken, requireApproved } from '../middlewares/auth.js';
 import { validateUUIDParam, validatePagination } from '../validators/paramValidators.js';
 import { 
     validateContactRequest, 
@@ -14,7 +14,8 @@ const router = Router();
 router.use(authenticateToken);
 
 // Contact Requests Routes
-router.post('/requests/:id', 
+router.post('/requests/:id',
+    requireApproved, 
     validateContactRequest, 
     contactController.sendContactRequest
 );
@@ -31,7 +32,8 @@ router.get('/requests/sent',
     contactController.getContactRequests
 );
 
-router.patch('/requests/:id', 
+router.patch('/requests/:id',
+    requireApproved, 
     validateUUIDParam('id'),
     validateContactRequestStatus,
     contactController.updateContactRequestStatus

@@ -228,6 +228,24 @@ export default (sequelize, DataTypes) => {
       comment: 'Fecha del último cambio de plan'
     },
 
+    // ===== Etapa 2: revisión de cuentas y matrícula =====
+    approvalStatus: {
+      type: DataTypes.STRING(20),
+      allowNull: false,
+      defaultValue: 'approved',
+      field: 'approval_status',
+      validate: { isIn: [['pending', 'approved', 'rejected']] }
+    },
+    reviewedAt: { type: DataTypes.DATE, allowNull: true, field: 'reviewed_at' },
+    reviewedBy: { type: DataTypes.UUID, allowNull: true, field: 'reviewed_by' },
+    rejectionReason: { type: DataTypes.TEXT, allowNull: true, field: 'rejection_reason' },
+    occupation: { type: DataTypes.STRING(120), allowNull: true },
+    brokerName: { type: DataTypes.STRING(200), allowNull: true, field: 'broker_name' },
+    licenseProvince: { type: DataTypes.STRING(100), allowNull: true, field: 'license_province' },
+    licenseCity: { type: DataTypes.STRING(100), allowNull: true, field: 'license_city' },
+    licenseCollege: { type: DataTypes.STRING(200), allowNull: true, field: 'license_college' },
+    licenseNumber: { type: DataTypes.STRING(40), allowNull: true, field: 'license_number' },
+
   }, {
     sequelize,
     modelName: 'User',

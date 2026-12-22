@@ -16,18 +16,10 @@ export default function BusinessFormStage1({
           <div className={styles.formField}>
             <Input
               id="Usuario*"
-              label={
-                formData.accountType === "industrial"
-                  ? "Nombre del parque industrial*"
-                  : "Nombre de la empresa*"
-              }
+              label="Nombre de la inmobiliaria*"
               value={formData.nombre}
               onChange={(e) => onInputChange("nombre", e.target.value)}
-              placeholder={
-                formData.accountType === "industrial"
-                  ? "Nombre del parque industrial"
-                  : "Nombre de la empresa"
-              }
+              placeholder="Inmobiliaria Norte"
               required
               error={errors.nombre}
               tabIndex={1}
@@ -43,7 +35,7 @@ export default function BusinessFormStage1({
               onChange={(e) =>
                 onInputChange("emailEmpresarial", e.target.value)
               }
-              placeholder="micorreo@empresa.com.ar"
+              placeholder="contacto@inmobiliaria.com.ar"
               autocomplete="email"
               required
               error={errors.emailEmpresarial}

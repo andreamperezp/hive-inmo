@@ -13,6 +13,7 @@ import {
 import styles from "@/styles/layout/layout.module.scss";
 import JoinNotificationRoom from "@/components/socket/JoinNotificationRoom";
 import FloatChat from "@/components/ui/FloatChat";
+import PendingReviewBanner from "@/components/layout/PendingReviewBanner/PendingReviewBanner";
 import { redirect } from "next/navigation";
 export const dynamic = "force-dynamic";
 export default async function DashboardLayout({ children }) {
@@ -106,6 +107,7 @@ export default async function DashboardLayout({ children }) {
         <NavbarDesktop isSuperAdmin={isSuperAdmin} />
       </header>
       <main>
+        <PendingReviewBanner />
         {/* <Suspense fallback={<PrivatePageSkeleton />}> */}
         {children}
         {/* </Suspense> */}

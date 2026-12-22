@@ -38,15 +38,14 @@ export default function CreateAccountForm() {
   };
 
   const accountTypeOptions = [
-    { value: "industrial", label: "Parque Industrial" },
-    { value: "business", label: "Empresa" },
     { value: "person", label: "Persona" },
+    { value: "business", label: "Inmobiliaria" },
   ];
 
   return (
     <div className={styles.formContainer}>
       <form onSubmit={handleSubmit} className={styles.form} noValidate>
-        <h1 className={styles.title}>Crear cuenta</h1>
+        <h1 className={styles.title}>crear cuenta</h1>
         <p className={styles.subtitle}>
           Seleccioná el tipo de cuenta que querés crear y completá los datos
           requeridos

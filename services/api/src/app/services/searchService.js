@@ -142,7 +142,7 @@ class SearchService {
                 { 
                     model: User, 
                     as: 'author', 
-                    attributes: ['id', 'firstName', 'lastName', 'avatarUrl'] 
+                    attributes: ['id', 'firstName', 'lastName', 'avatarUrl', 'approvalStatus', 'occupation'] 
                 },
                 {
                     model: Community,
@@ -190,7 +190,7 @@ class SearchService {
         const [creators, requests] = await Promise.all([
             User.unscoped().findAll({
                 where: { id: creatorIds },
-                attributes: ['id', 'firstName', 'lastName', 'avatarUrl'],
+                attributes: ['id', 'firstName', 'lastName', 'avatarUrl', 'approvalStatus', 'occupation'],
                 include: [
                     { model: Role, as: 'role', attributes: ['key', 'name'] },
                     { model: BusinessProfile, as: 'businessProfile', attributes: ['representative'], required: false }
@@ -376,7 +376,7 @@ class SearchService {
         const creatorIds = communities.map(c => c.creatorId);
         const creators = await User.unscoped().findAll({
             where: { id: creatorIds },
-            attributes: ['id', 'firstName', 'lastName', 'avatarUrl'],
+            attributes: ['id', 'firstName', 'lastName', 'avatarUrl', 'approvalStatus', 'occupation'],
             include: [
                 { model: Role, as: 'role', attributes: ['key', 'name'] },
                 { model: BusinessProfile, as: 'businessProfile', attributes: ['representative'], required: false }

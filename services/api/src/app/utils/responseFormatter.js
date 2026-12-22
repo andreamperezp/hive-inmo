@@ -22,7 +22,9 @@ export const formatPostResponse = (post, user, reactions = [], userReaction = nu
             id: user.id,
             firstName: user.firstName,
             lastName: user.lastName,
-            avatarUrl: user.avatarUrl
+            avatarUrl: user.avatarUrl,
+            isVerified: (user.approvalStatus || 'approved') === 'approved',
+            occupation: user.occupation || null
         },
         reactions: reactions,
         type: 'post',
@@ -67,7 +69,9 @@ export const formatCommentResponse = (comment, user, reactions = [], userReactio
             id: user.id,
             firstName: user.firstName,
             lastName: user.lastName,
-            avatarUrl: user.avatarUrl
+            avatarUrl: user.avatarUrl,
+            isVerified: (user.approvalStatus || 'approved') === 'approved',
+            occupation: user.occupation || null
         },
         userReaction: userReaction ? userReaction.type : null,
         reactionCounts,
@@ -96,7 +100,9 @@ export const formatReplyResponse = (reply, user, reactions = [], userReaction = 
             id: user.id,
             firstName: user.firstName,
             lastName: user.lastName,
-            avatarUrl: user.avatarUrl
+            avatarUrl: user.avatarUrl,
+            isVerified: (user.approvalStatus || 'approved') === 'approved',
+            occupation: user.occupation || null
         },
         userReaction: userReaction ? userReaction.type : null,
         reactionCounts,
@@ -115,10 +121,13 @@ export const formatUserResponse = (user, role, businessProfile = null, subscript
         lastName: user.lastName,
         phone: user.phone,
         avatarUrl: user.avatarUrl,
+        isVerified: (user.approvalStatus || 'approved') === 'approved',
+        occupation: user.occupation || null,
         bannerUrl: user.bannerUrl,
         roleKey: role.key,
         emailVerified: user.emailVerified,
-        isActive: user.isActive
+        isActive: user.isActive,
+        approvalStatus: user.approvalStatus || 'approved'
     };
 
     let profile = {};
@@ -206,7 +215,9 @@ export const formatShareResponse = (share, user, post, postAuthor, reactions = [
             id: user.id,
             firstName: user.firstName,
             lastName: user.lastName,
-            avatarUrl: user.avatarUrl
+            avatarUrl: user.avatarUrl,
+            isVerified: (user.approvalStatus || 'approved') === 'approved',
+            occupation: user.occupation || null
         },
         reactions: reactions,
         type: 'share',
@@ -224,7 +235,9 @@ export const formatShareResponse = (share, user, post, postAuthor, reactions = [
                 id: postAuthor.id,
                 firstName: postAuthor.firstName,
                 lastName: postAuthor.lastName,
-                avatarUrl: postAuthor.avatarUrl
+                avatarUrl: postAuthor.avatarUrl,
+                isVerified: (postAuthor.approvalStatus || 'approved') === 'approved',
+                occupation: postAuthor.occupation || null
             }
         }
     };
@@ -283,6 +296,8 @@ export const formatCommunityResponse = (community, creator, participantsCount = 
                 lastName: user.lastName,
                 displayName: `${user.firstName} ${user.lastName}`.trim(),
                 avatarUrl: user.avatarUrl,
+                isVerified: (user.approvalStatus || 'approved') === 'approved',
+                occupation: user.occupation || null,
                 role: { key: roleKey },
                 plan: planDisplayName,
                 keyPlan: planKey
@@ -294,6 +309,8 @@ export const formatCommunityResponse = (community, creator, participantsCount = 
                 lastName: null,
                 displayName: user.businessProfile?.representative || user.firstName || 'Sin nombre',
                 avatarUrl: user.avatarUrl,
+                isVerified: (user.approvalStatus || 'approved') === 'approved',
+                occupation: user.occupation || null,
                 role: { key: roleKey },
                 plan: planDisplayName,
                 keyPlan: planKey
@@ -350,6 +367,8 @@ export const formatCommunityRequestResponse = (request, user, community = null) 
                 lastName: user.lastName,
                 displayName: `${user.firstName} ${user.lastName}`.trim(),
                 avatarUrl: user.avatarUrl,
+                isVerified: (user.approvalStatus || 'approved') === 'approved',
+                occupation: user.occupation || null,
                 email: user.email,
                 phone: user.phone,
                 industry: user.industry,
@@ -363,6 +382,8 @@ export const formatCommunityRequestResponse = (request, user, community = null) 
                 lastName: null,
                 displayName: user.businessProfile?.representative || user.firstName || 'Sin nombre',
                 avatarUrl: user.avatarUrl,
+                isVerified: (user.approvalStatus || 'approved') === 'approved',
+                occupation: user.occupation || null,
                 email: user.email,
                 phone: user.phone,
                 industry: user.businessProfile?.industry || user.industry,
@@ -399,6 +420,8 @@ export const formatContactRequestResponse = (request) => {
         const baseUser = {
             id: user.id,
             avatarUrl: user.avatarUrl,
+            isVerified: (user.approvalStatus || 'approved') === 'approved',
+            occupation: user.occupation || null,
             bannerUrl: user.bannerUrl,
             role: { key: user.role?.key }
         };
@@ -445,6 +468,8 @@ export const formatContactUserResponse = (user) => {
             firstName: plainUser.firstName,
             lastName: plainUser.lastName,
             avatarUrl: plainUser.avatarUrl,
+            isVerified: (plainUser.approvalStatus || 'approved') === 'approved',
+            occupation: plainUser.occupation || null,
             bannerUrl: plainUser.bannerUrl,
             bio: plainUser.bio, // Bio siempre desde User
             province: plainUser.province,
@@ -514,7 +539,9 @@ export const formatFeedItemResponse = (item, currentUserId = null, communityName
             id: plainItem.author.id,
             firstName: plainItem.author.firstName,
             lastName: plainItem.author.lastName,
-            avatarUrl: plainItem.author.avatarUrl
+            avatarUrl: plainItem.author.avatarUrl,
+            isVerified: (plainItem.author.approvalStatus || 'approved') === 'approved',
+            occupation: plainItem.author.occupation || null
         },
         reactions: plainItem.reactions || [],
         type: 'post',

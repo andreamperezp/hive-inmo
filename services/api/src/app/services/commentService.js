@@ -14,7 +14,7 @@ class CommentService {
             include: [{
                 model: User,
                 as: 'author',
-                attributes: ['id', 'firstName', 'lastName', 'avatarUrl']
+                attributes: ['id', 'firstName', 'lastName', 'avatarUrl', 'approvalStatus', 'occupation']
             }],
             order: [['created_at', 'DESC']],
             limit,
@@ -54,7 +54,7 @@ class CommentService {
             include: [{
                 model: User,
                 as: 'author',
-                attributes: ['id', 'firstName', 'lastName', 'avatarUrl']
+                attributes: ['id', 'firstName', 'lastName', 'avatarUrl', 'approvalStatus', 'occupation']
             }],
             order: [['created_at', 'DESC']],
             limit,
@@ -141,7 +141,7 @@ class CommentService {
         
         const [comment, user] = await Promise.all([
             Comment.create({ ...commentData, userId, content }),
-            User.findByPk(userId, { attributes: ['id', 'firstName', 'lastName', 'avatarUrl'] })
+            User.findByPk(userId, { attributes: ['id', 'firstName', 'lastName', 'avatarUrl', 'approvalStatus', 'occupation'] })
         ]);
 
         // Enviar notificación al autor del post/share
@@ -180,7 +180,7 @@ class CommentService {
         
         const [updatedComment, user] = await Promise.all([
             comment.update({ content }),
-            User.findByPk(userId, { attributes: ['id', 'firstName', 'lastName', 'avatarUrl'] })
+            User.findByPk(userId, { attributes: ['id', 'firstName', 'lastName', 'avatarUrl', 'approvalStatus', 'occupation'] })
         ]);
 
         return formatCommentResponse(updatedComment, user);
@@ -199,7 +199,7 @@ class CommentService {
             include: [{
                 model: User,
                 as: 'author',
-                attributes: ['id', 'firstName', 'lastName', 'avatarUrl']
+                attributes: ['id', 'firstName', 'lastName', 'avatarUrl', 'approvalStatus', 'occupation']
             }],
             order: [['created_at', 'DESC']],
             limit,

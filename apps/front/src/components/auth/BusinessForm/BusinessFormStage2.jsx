@@ -1,38 +1,16 @@
-import { Input, SectorSelector } from "@/components";
+import { Input } from "@/components";
+import LicenseFields from "@/components/auth/LicenseFields/LicenseFields";
 import styles from "./BusinessForm.module.scss";
-import { FORM_LABELS } from "@/constants/businessForm";
-import { INTEREST_SECTORS } from "@/constants/sectors";
 
 export default function BusinessFormStage2({
   formData,
   onInputChange,
   errors,
 }) {
-  const handleSectorSelect = (sector) => {
-    const currentSectores = formData.sectoresInteres || [];
-    const newSectores = currentSectores.includes(sector)
-      ? currentSectores.filter((s) => s !== sector)
-      : [...currentSectores, sector];
-    onInputChange("sectoresInteres", newSectores);
-  };
-
   return (
     <>
       <div className={styles.formFieldsContainer}>
         <div className={styles.leftColumn}>
-          <div className={styles.formField}>
-            <Input
-              id="rubroIndustria"
-              label="Rubro/Industria*"
-              value={formData.rubroIndustria}
-              onChange={(e) => onInputChange("rubroIndustria", e.target.value)}
-              placeholder="Metalúrgica"
-              required
-              error={errors.rubroIndustria}
-              tabIndex={1}
-            />
-          </div>
-
           <div className={styles.formField}>
             <Input
               id="localidad"
@@ -63,24 +41,27 @@ export default function BusinessFormStage2({
         </div>
       </div>
 
-      <div className={styles.formField}>
-        <label className={styles.sectorsLabel}>
-          {FORM_LABELS.SECTORS_LABEL}*
-        </label>
-        <SectorSelector
-          sectors={INTEREST_SECTORS}
-          selected={formData.sectoresInteres || []}
-          onSelect={handleSectorSelect}
-          required
-        />
-        {errors?.sectoresInteres && (
-          <span
-            style={{ color: "#dc2626", fontSize: 12, fontFamily: "var(--font-inter), sans-serif" }}
-          >
-            {errors.sectoresInteres}
-          </span>
-        )}
-      </div>
+      <LicenseFields
+        title="martillero responsable"
+        description="Toda inmobiliaria declara al martillero que firma. El equipo de hive lo verifica antes de aprobar la cuenta."
+        formData={formData}
+        onInputChange={onInputChange}
+        errors={errors}
+        tabIndexStart={4}
+      >
+        <div style={{ gridColumn: "1 / -1" }}>
+          <Input
+            id="martilleroNombre"
+            label="Nombre y apellido del martillero*"
+            value={formData.martilleroNombre || ""}
+            onChange={(e) => onInputChange("martilleroNombre", e.target.value)}
+            placeholder="Ricardo Gómez"
+            required
+            error={errors.martilleroNombre}
+            tabIndex={4}
+          />
+        </div>
+      </LicenseFields>
     </>
   );
 }

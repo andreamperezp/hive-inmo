@@ -37,7 +37,7 @@ import { PAYMENTS_ENABLED } from "@/constants/features";
 const roleOptions = [
   { value: "", label: "Todos" },
   { value: "persona", label: "Persona" },
-  { value: "empresa", label: "Empresa" },
+  { value: "empresa", label: "Inmobiliaria" },
   { value: "parque_industrial", label: "Parque Industrial" },
 ];
 
@@ -52,7 +52,7 @@ const toDisplayAccountType = (key) => {
   if (!key) return "Persona";
   const map = {
     persona: "Persona",
-    empresa: "Empresa",
+    empresa: "Inmobiliaria",
     parque_industrial: "Parque Industrial",
   };
   return map[key] || "Persona";

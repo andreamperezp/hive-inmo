@@ -1,8 +1,7 @@
 // Account type options for the person form
 export const ACCOUNT_TYPE_OPTIONS = [
   { value: "person", label: "Persona" },
-  { value: "business", label: "Empresa" },
-  { value: "industrial", label: "Parque Industrial" },
+  { value: "business", label: "Inmobiliaria" },
 ]
 
 // Form field names for validation
@@ -18,6 +17,8 @@ export const FORM_FIELDS = {
   CONFIRMAR_CONTRASEÑA: 'confirmarContraseña',
   // Stage 2 - Professional Info
   RUBRO_INDUSTRIA: 'rubroIndustria',
+  OCUPACION: 'ocupacion',
+  OCUPACION_OTRA: 'ocupacionOtra',
   EMPRESA: 'empresa',
   SECTORES_INDUSTRIALES: 'sectoresIndustriales',
   ACEPTA_TERMINOS: 'aceptaTerminos',
@@ -41,10 +42,9 @@ export const STAGE_VALIDATION_RULES = {
     FORM_FIELDS.CONTRASEÑA,
     FORM_FIELDS.CONFIRMAR_CONTRASEÑA
   ],
+  // Etapa 2: la ocupación es obligatoria; "Otra" y la matrícula se suman en PersonForm
   [FORM_STAGES.PROFESSIONAL_INFO]: [
-    FORM_FIELDS.RUBRO_INDUSTRIA,
-    FORM_FIELDS.EMPRESA,
-    FORM_FIELDS.SECTORES_INDUSTRIALES,
+    FORM_FIELDS.OCUPACION,
     FORM_FIELDS.ACEPTA_TERMINOS
   ]
 }
@@ -65,6 +65,12 @@ export const INITIAL_FORM_DATA = {
 
   // Stage 2 - Professional Info
   [FORM_FIELDS.RUBRO_INDUSTRIA]: "",
+  [FORM_FIELDS.OCUPACION]: "",
+  [FORM_FIELDS.OCUPACION_OTRA]: "",
+  matriculaProvincia: "",
+  matriculaCiudad: "",
+  matriculaColegio: "",
+  matriculaNumero: "",
   [FORM_FIELDS.EMPRESA]: "",
   [FORM_FIELDS.SECTORES_INDUSTRIALES]: [],
   [FORM_FIELDS.ACEPTA_TERMINOS]: false
@@ -72,8 +78,8 @@ export const INITIAL_FORM_DATA = {
 
 // Form labels and placeholders
 export const FORM_LABELS = {
-  TITLE: "CREAR CUENTA",
-  SUBTITLE: "Seleccioná el tipo de cuenta que querés crear y completá los datos requeridos",
+  TITLE: "crear cuenta",
+  SUBTITLE: "Elegí el tipo de cuenta y completá tus datos",
   ACCOUNT_TYPE: "¿Qué tipo de cuenta querés crear?",
 }
 
@@ -81,7 +87,7 @@ export const FORM_LABELS = {
 export const BUTTON_TEXTS = {
   BACK: "Volver",
   CONTINUE: "Siguiente",
-  CREATE_ACCOUNT: "Crear Cuenta"
+  CREATE_ACCOUNT: "Crear cuenta"
 }
 
 // Province options for Argentina
@@ -123,7 +129,9 @@ export const FIELD_LABELS = {
   CONTRASEÑA: "Contraseña*",
   CONFIRMAR_CONTRASEÑA: "Repetir contraseña*",
   RUBRO_INDUSTRIA: "Rubro/Industria*",
-  EMPRESA: "Empresa*",
+  EMPRESA: "Inmobiliaria donde trabajás",
+  OCUPACION: "Ocupación*",
+  OCUPACION_OTRA: "¿Cuál es tu ocupación?*",
   SECTORES_INTERES: "¿Cuáles son tus sectores industriales de interés?"
 }
 
@@ -137,5 +145,7 @@ export const FIELD_PLACEHOLDERS = {
   CIUDAD: "Escribir",
   CONTRASEÑA: "•••••",
   RUBRO_INDUSTRIA: "Metalúrgica",
-  EMPRESA: "Ingresá tu empresa"
+  EMPRESA: "Opcional",
+  OCUPACION: "Seleccionar",
+  OCUPACION_OTRA: "Ej.: Administrador de consorcios"
 } 

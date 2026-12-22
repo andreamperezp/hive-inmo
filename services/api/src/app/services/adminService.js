@@ -1359,7 +1359,7 @@ class AdminService {
                 {
                     model: User,
                     as: 'author',
-                    attributes: ['id', 'firstName', 'lastName', 'email', 'avatarUrl'],
+                    attributes: ['id', 'firstName', 'lastName', 'email', 'avatarUrl', 'approvalStatus', 'occupation'],
                     include: [{
                         model: Role,
                         as: 'role',
@@ -1413,7 +1413,7 @@ class AdminService {
                 {
                     model: User,
                     as: 'author',
-                    attributes: ['id', 'firstName', 'lastName', 'email', 'avatarUrl', 'isActive'],
+                    attributes: ['id', 'firstName', 'lastName', 'email', 'avatarUrl', 'approvalStatus', 'occupation', 'isActive'],
                     include: [{
                         model: Role,
                         as: 'role',
@@ -1981,7 +1981,7 @@ class AdminService {
                 include: [{
                     model: User,
                     as: 'author',
-                    attributes: ['id', 'firstName', 'lastName', 'email', 'avatarUrl', 'bannerUrl', 'isActive', 'emailVerified', 'roleId', 'phone', 'industry', 'company'],
+                    attributes: ['id', 'firstName', 'lastName', 'email', 'avatarUrl', 'approvalStatus', 'occupation', 'bannerUrl', 'isActive', 'emailVerified', 'roleId', 'phone', 'industry', 'company'],
                     include: [
                         {
                             model: Role,
@@ -2008,7 +2008,7 @@ class AdminService {
                         {
                             model: User,
                             as: 'user',
-                            attributes: ['id', 'firstName', 'lastName', 'email', 'avatarUrl', 'bannerUrl', 'isActive', 'emailVerified', 'roleId', 'phone', 'industry', 'company'],
+                            attributes: ['id', 'firstName', 'lastName', 'email', 'avatarUrl', 'approvalStatus', 'occupation', 'bannerUrl', 'isActive', 'emailVerified', 'roleId', 'phone', 'industry', 'company'],
                             include: [
                                 {
                                     model: Role,

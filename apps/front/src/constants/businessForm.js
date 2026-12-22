@@ -3,8 +3,7 @@ import FileUploadIcon from "@/assets/file-upload.svg"
 // Account type options for the business form
 export const ACCOUNT_TYPE_OPTIONS = [
   { value: "person", label: "Persona" },
-  { value: "business", label: "Empresa" },
-  { value: "industrial", label: "Parque Industrial" },
+  { value: "business", label: "Inmobiliaria" },
 ]
 
 // Form field names for validation
@@ -53,11 +52,15 @@ export const STAGE_VALIDATION_RULES = {
     FORM_FIELDS.CONTRASEÑA,
     FORM_FIELDS.CONFIRMAR_CONTRASEÑA
   ],
+  // Etapa 2: toda inmobiliaria declara a su martillero responsable
   [FORM_STAGES.BUSINESS_DETAILS]: [
-    FORM_FIELDS.RUBRO_INDUSTRIA,
     FORM_FIELDS.LOCALIDAD,
     FORM_FIELDS.DIRECCION,
-    FORM_FIELDS.SECTORES_INTERES
+    'martilleroNombre',
+    'matriculaProvincia',
+    'matriculaCiudad',
+    'matriculaColegio',
+    'matriculaNumero'
   ],
   [FORM_STAGES.COMPANY_PROFILE]: [
     FORM_FIELDS.REPRESENTANTE_AUTORIZADO,
@@ -82,6 +85,11 @@ export const INITIAL_FORM_DATA = {
   [FORM_FIELDS.PROVINCIA]: "",
   [FORM_FIELDS.DIRECCION]: "",
   [FORM_FIELDS.SECTORES_INTERES]: [],
+  martilleroNombre: "",
+  matriculaProvincia: "",
+  matriculaCiudad: "",
+  matriculaColegio: "",
+  matriculaNumero: "",
   // Stage 3 - Company Profile
   [FORM_FIELDS.LINKEDIN_URL]: "",
   [FORM_FIELDS.SITIO_WEB]: "",
@@ -108,19 +116,19 @@ export const FILE_CONFIG = {
 
 // Form labels and placeholders
 export const FORM_LABELS = {
-  TITLE: "CREAR CUENTA",
-  SUBTITLE_STAGE_1_2: "Seleccioná el tipo de cuenta que querés crear y completá los datos requeridos",
-  SUBTITLE_STAGE_3_BUSINESS: "Detallá los datos para mostrar en el perfil de tu empresa",
+  TITLE: "crear cuenta",
+  SUBTITLE_STAGE_1_2: "Elegí el tipo de cuenta y completá tus datos",
+  SUBTITLE_STAGE_3_BUSINESS: "Detallá los datos para mostrar en el perfil de tu inmobiliaria",
   SUBTITLE_STAGE_3_INDUSTRIAL: "Detallá los datos para mostrar en el perfil de tu parque industrial",
   ACCOUNT_TYPE: "¿Qué tipo de cuenta querés crear?",
   SECTORS_LABEL: "¿Cuáles son tus sectores industriales de interés?",
-  REPRESENTANTE_AUTORIZADO_TEXT: "Confirmo que soy un representante autorizado de esta empresa y que tengo el derecho a actuar en su nombre para gestionar esta página. La empresa y yo aceptamos las condiciones adicionales de las páginas.",
-  DESCRIPCION_INFO: "Utiliza el lema para describir brevemente a qué se dedica tu empresa. Esto se puede cambia más adelante."
+  REPRESENTANTE_AUTORIZADO_TEXT: "Confirmo que represento a esta inmobiliaria y que puedo gestionar su página en su nombre. La inmobiliaria y yo aceptamos las condiciones adicionales de las páginas.",
+  DESCRIPCION_INFO: "Contá en pocas palabras a qué se dedica tu inmobiliaria. Lo podés cambiar más adelante."
 }
 
 // Button texts
 export const BUTTON_TEXTS = {
   BACK: "Volver",
   CONTINUE: "Siguiente",
-  CREATE_ACCOUNT: "Crear Cuenta"
+  CREATE_ACCOUNT: "Crear cuenta"
 } 

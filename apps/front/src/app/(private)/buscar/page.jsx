@@ -1,4 +1,5 @@
 import SearchListCard from "@/components/search/SearchCard/SearchListCard";
+import { isUserVerified } from "@/components/ui/VerifiedBadge/VerifiedBadge";
 import SearchNavigation from "@/components/search/SearchNavigation/SearchNavigation";
 import NoResultsFound from "@/components/search/NoResultsFound/NoResultsFound";
 import { InformacionPerfilSimple } from "@/components";
@@ -127,6 +128,7 @@ export default async function SearchPage({ searchParams }) {
       subtitle: `${person.industry} - ${person.city}, ${person.province}`,
       metaText: person.company ? `${person.contactsCount} contactos` : null,
       contactStatus: person.connectionStatus || null,
+      verified: isUserVerified(person),
     }));
   };
 
@@ -143,6 +145,7 @@ export default async function SearchPage({ searchParams }) {
         subtitle: subtitle || null,
         metaText: company.phone ? `${company.contactsCount} contactos` : null,
         contactStatus: company.connectionStatus || null,
+        verified: isUserVerified(company),
       };
     });
   };
@@ -333,7 +336,7 @@ export default async function SearchPage({ searchParams }) {
                       banner: data.bannerUrl,
                       firstName: data.firstName,
                       lastName: data.lastName,
-                      verified: data.emailVerified,
+                      verified: isUserVerified(data),
                       roleKey: data.roleKey,
                       description:
                         data.roleKey === "persona"

@@ -108,7 +108,7 @@ class ProfileService {
     async getPublicUserProfile(userId, observerId = null) {
         const [user, contactsCount] = await Promise.all([
             User.findByPk(userId, {
-                attributes: ['id', 'firstName', 'lastName', 'email', 'phone', 'province', 'city', 'industry', 'company', 'industrialSectors', 'avatarUrl', 'bannerUrl', 'bio', 'linkedinUrl', 'websiteUrl', 'created_at', 'isActive'],
+                attributes: ['id', 'firstName', 'lastName', 'email', 'phone', 'province', 'city', 'industry', 'company', 'industrialSectors', 'avatarUrl', 'approvalStatus', 'occupation', 'bannerUrl', 'bio', 'linkedinUrl', 'websiteUrl', 'created_at', 'isActive'],
                 include: [
                     { model: Role, as: 'role', attributes: ['key', 'name'] },
                     {

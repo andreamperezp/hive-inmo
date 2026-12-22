@@ -29,6 +29,9 @@ import {
 } from "@/utils/communityBlockError";
 import { useProfile } from "@/contexts/ProfileContext";
 import CommunityJoinOverlay from "../CommunityJoinOverlay/CommunityJoinOverlay";
+import VerifiedBadge, { isUserVerified } from "@/components/ui/VerifiedBadge/VerifiedBadge";
+import useAccountStatus from "@/hooks/useAccountStatus";
+import { PENDING_MESSAGE } from "@/constants/accountReview";
 import { useCommunityPrivacy } from "@/contexts/CommunityPrivacyContext";
 
 const PostCard = ({
@@ -43,6 +46,7 @@ const PostCard = ({
   membershipStatus = undefined
 }) => {
   const { profile: user } = useProfile();
+  const { isPending: accountPending } = useAccountStatus();
   const { isPrivate: isCommunityPrivate } = useCommunityPrivacy();
   const { updatePost, addPost, posts, getCommunityPosts } = usePosts();
   const [isExpanded, setIsExpanded] = useState(false);
@@ -254,6 +258,7 @@ const PostCard = ({
                     ? " " + currentPost.author?.lastName
                     : "")}
               </Link>
+              {isUserVerified(currentPost.author) && <VerifiedBadge size={15} />}
               {" publicó en "}
               <Link
                 href={`/comunidades/${currentPost.communityId}`}
@@ -276,6 +281,7 @@ const PostCard = ({
                     " " +
                     (currentPost.author?.lastName ?? "")}
                 </Link>
+                {isUserVerified(currentPost.author) && <VerifiedBadge size={15} />}
               </h3>
               <span className={styles.timestamp}>
                 {dayjs(currentPost.created_at || currentPost.createdAt).format(
@@ -330,9 +336,9 @@ const PostCard = ({
         <div className={styles.actions} style={{ justifyContent: !showShareButton ? "space-around" : "space-between" }}>
           <button
             onClick={handleLike}
-            disabled={isLiking || showActionsDisabled}
+            disabled={isLiking || showActionsDisabled || accountPending}
             className={`${styles.actionBtn} ${isLiked ? styles.liked : ""}`}
-            title={showActionsDisabled ? "Debes pertenecer a esta comunidad para poder interactuar" : isLiked ? "Quitar me gusta" : "Me gusta"}
+            title={accountPending ? PENDING_MESSAGE : showActionsDisabled ? "Debes pertenecer a esta comunidad para poder interactuar" : isLiked ? "Quitar me gusta" : "Me gusta"}
           >
             <ThumbsUp />
             {likes > 0 && `${likes}`} Me gusta
@@ -341,20 +347,25 @@ const PostCard = ({
           <button
             className={`${styles.actionBtn} ${showComments ? styles.liked : ""}`}
             onClick={handleCommentClick}
-            disabled={showActionsDisabled}
-            title={showActionsDisabled ? "Debes pertenecer a esta comunidad para poder interactuar" : "Comentar esta publicación"}
+            disabled={showActionsDisabled || accountPending}
+            title={accountPending ? PENDING_MESSAGE : showActionsDisabled ? "Debes pertenecer a esta comunidad para poder interactuar" : "Comentar esta publicación"}
           >
             <Comment />
             Comentar
           </button>
 
           {showShareButton && (
-            <button className={styles.actionBtn} onClick={handleShare} disabled={showActionsDisabled} title={showActionsDisabled ? "Debes pertenecer a esta comunidad para poder interactuar" : "Compartir esta publicación"}>
+            <button className={styles.actionBtn} onClick={handleShare} disabled={showActionsDisabled || accountPending} title={accountPending ? PENDING_MESSAGE : showActionsDisabled ? "Debes pertenecer a esta comunidad para poder interactuar" : "Compartir esta publicación"}>
               <Share />
               Compartir
             </button>
           )}
         </div>
+        {accountPending && !showActionsDisabled && (
+          <p className={styles.pendingNote}>
+            <span aria-hidden="true">🔒</span> {PENDING_MESSAGE}
+          </p>
+        )}
         {showActionsDisabled && (
           <CommunityJoinOverlay
             communityId={currentPost.communityId || communityId}
