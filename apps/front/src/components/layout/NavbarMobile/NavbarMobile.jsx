@@ -1,11 +1,14 @@
 "use client";
 import { PAYMENTS_ENABLED } from "@/constants/features";
 import styles from "./NavbarMobile.module.scss";
-import Image from "next/image";
 import Link from "next/link";
-const LogoIcon = "/images/brand/hive-horiz-negativo.svg";
 import HamburgerMenu from "../HamburgerMenu/HamburgerMenu";
-import { ProfileModal, NotificationBell, BadgePlan } from "@/components";
+import { ProfileModal, BadgePlan } from "@/components";
+import MessageIcon from "@/assets/message-simple.svg";
+import NavBadge from "../NavBadge/NavBadge";
+import useNavCounts from "@/hooks/useNavCounts";
+import { useProfile } from "@/contexts/ProfileContext";
+import { useMessageNotification } from "@/contexts";
 import { useRouter, usePathname } from "next/navigation";
 import InputMobile from "@/components/search/inputMobile/inputMobile";
 import RecommendationSearch from "@/components/search/RecommendationSearch/RecommendationSearch";
@@ -19,6 +22,10 @@ const NavbarMobile = ({ isSuperAdmin }) => {
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [searchInputValue, setSearchInputValue] = useState("");
   const { planKey, planName } = usePlan();
+  const { profile: user } = useProfile();
+  const { messageIconKey } = useMessageNotification();
+  const counts = useNavCounts([messageIconKey]);
+  const isAdminView = isSuperAdmin ?? user?.roleKey === "super_admin";
   // Register the mobile search opening function with the context
   useEffect(() => {
     setOpenSearchMobile(() => {
@@ -145,69 +152,60 @@ const NavbarMobile = ({ isSuperAdmin }) => {
         ></div>
       )}
 
-      <nav className={styles.navbar}>
-        <div>
-          <div className={styles.leftSection}>
-            <Link
-              href="/inicio"
-              aria-label="Ir al inicio"
-              className={styles.borderRight}
-            >
-              <Image
-                src={LogoIcon}
-                alt="hive"
-                width={132}
-                height={48}
-                priority
-                fetchPriority="high"
-              />
-            </Link>
-            {PAYMENTS_ENABLED && planKey !== "free" && (
-              <div className={styles.mobile}>
-                <BadgePlan label={planName} />
-              </div>
-            )}
-            <div className={styles.searchContainer}>
-              <InputMobile
-                placeholder="Buscar empresa o comunidad"
-                onSearch={handleSearchSubmit}
-                onInputChange={handleSearchInputChange}
-                onInputClick={handleSearchInputClick}
-                onClose={() => setIsSearchOpen(false)}
-                value={searchInputValue}
-              />
-            </div>
-          </div>
-        </div>
-        <div className={styles.rightSection}>
-          {PAYMENTS_ENABLED && planKey !== "free" && (
-            <div className={styles.tablet}>
-              <BadgePlan label={planName} />
-            </div>
+      <nav className={styles.navbar} aria-label="Barra superior">
+        <ProfileModal variant="mobile" isSuperAdmin={isSuperAdmin} disabled={isSearchOpen} />
+
+        <div className={styles.searchWrap}>
+          <InputMobile
+            variant="dark"
+            placeholder="Buscar en hive"
+            onSearch={handleSearchSubmit}
+            onInputChange={handleSearchInputChange}
+            onInputClick={handleSearchInputClick}
+            onClose={() => setIsSearchOpen(false)}
+            value={searchInputValue}
+          />
+          {isSearchOpen && !searchInputValue && (
+            <RecentSearches
+              isOpen={true}
+              placement="below"
+              onClose={() => setIsSearchOpen(false)}
+              onSelect={handleSearchSubmit}
+              title="Últimas búsquedas"
+            />
           )}
-          <NotificationBell color="white" width={24} height={24} />
-          <ProfileModal />
-          <HamburgerMenu isSuperAdmin={isSuperAdmin} />
+          {isSearchOpen && searchInputValue && (
+            <RecommendationSearch
+              isOpen={true}
+              placement="below"
+              onClose={() => setIsSearchOpen(false)}
+              onSelect={handleSearchSubmit}
+              searchQuery={searchInputValue}
+              title="Resultados de búsqueda"
+            />
+          )}
         </div>
 
-        {isSearchOpen && !searchInputValue && (
-          <RecentSearches
-            isOpen={true}
-            placement="absolute"
-            onClose={() => setIsSearchOpen(false)}
-            onSelect={handleSearchSubmit}
-            title="Últimas búsquedas"
-          />
+        {PAYMENTS_ENABLED && planKey !== "free" && (
+          <div className={styles.tablet}>
+            <BadgePlan label={planName} />
+          </div>
         )}
-        {isSearchOpen && searchInputValue && (
-          <RecommendationSearch
-            isOpen={true}
-            placement="absolute"
-            onClose={() => setIsSearchOpen(false)}
-            onSelect={handleSearchSubmit}
-            searchQuery={searchInputValue}
-            title="Resultados de búsqueda"
-          />
+
+        {isAdminView ? (
+          <HamburgerMenu isSuperAdmin={isSuperAdmin} />
+        ) : (
+          <Link
+            href="/mensajes"
+            className={`${styles.iconButton} ${pathname?.startsWith("/mensajes") ? styles.iconButtonActive : ""}`}
+            aria-label="Mensajes"
+            aria-current={pathname?.startsWith("/mensajes") ? "page" : undefined}
+          >
+            <span className={styles.iconWrap}>
+              <MessageIcon className={styles.icon} aria-hidden="true" />
+              <NavBadge count={counts.messages} label="mensajes sin leer" />
+            </span>
+          </Link>
         )}
       </nav>
     </>

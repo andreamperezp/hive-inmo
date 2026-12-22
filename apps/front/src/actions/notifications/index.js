@@ -187,3 +187,12 @@ export const updateCommunityNotificationPreferences = async ({ userId, community
         throw error.response?.data || error;
     }
 }
+/** Cantidad de notificaciones sin leer (para el globito de la barra) */
+export const getUnreadNotificationsCount = async (userId) => {
+    try {
+        const res = await chatApi.get('/notifications/unread-count', { params: { userId } });
+        return Number(res.data?.unreadCount) || 0;
+    } catch {
+        return 0;
+    }
+}

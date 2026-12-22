@@ -7,8 +7,8 @@ const LogoIcon = "/images/brand/hive-horiz-negativo.svg";
 import { MENU_ITEMS, MENU_ITEMS_ADMIN } from "@/constants/menuItems";
 import { BadgePlan, Button, ProfileModal } from "@/components";
 import ConsultIcon from "@/assets/bulb.svg";
-import NewNotificationIcon from "@/assets/new-notificacion.svg";
-import MessageNotificationIcon from "@/assets/message-notification.svg";
+import NavBadge from "../NavBadge/NavBadge";
+import useNavCounts from "@/hooks/useNavCounts";
 import { useSocket } from "@/contexts/SocketContext";
 import { useSearch, useMessageNotification, usePlan } from "@/contexts";
 import { useEffect, useState } from "react";
@@ -36,6 +36,21 @@ const NavbarDesktop = ({ isSuperAdmin }) => {
   const [searchInputValue, setSearchInputValue] = useState("");
   const [chatNotificationsEnabled, setChatNotificationsEnabled] =
     useState(true);
+  const counts = useNavCounts([messageIconKey, notifIconKey]);
+
+  // Atajo "/" para ir al buscador (como en otras redes)
+  useEffect(() => {
+    const onKey = (e) => {
+      const tag = (e.target?.tagName || "").toLowerCase();
+      if (e.key !== "/" || tag === "input" || tag === "textarea" || e.target?.isContentEditable) return;
+      e.preventDefault();
+      const input = document.querySelector("[data-search-input]");
+      input?.focus();
+      setIsSearchOpen(true);
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, []);
 
   // Register the desktop search opening function with the context
   useEffect(() => {
@@ -207,6 +222,7 @@ const NavbarDesktop = ({ isSuperAdmin }) => {
     setIsSearchOpen(next);
     // RecentSearches refreshes on open
   };
+  const isAdminView = isSuperAdmin ?? user?.roleKey === "super_admin";
   const isActive = (itemId) => {
     if (itemId === "inicio") {
       return pathname === "/inicio";
@@ -236,183 +252,99 @@ const NavbarDesktop = ({ isSuperAdmin }) => {
         ></div>
       )}
 
-      <nav className={styles.navbar}>
-        <div className={styles.leftSection}>
-          <Link
-              href="/inicio"
-              aria-label="Ir al inicio"
-              className={styles.logoContainer}
-            >
-            <Image
-              src={LogoIcon}
-              alt="hive"
-              width={132}
-              height={48}
-              priority
-              fetchPriority="high"
-            />
-          </Link>
-        </div>
-
-        <div className={styles.centerSection}>
-          {isSuperAdmin ?? user?.roleKey === "super_admin" ? (
-            <div className={styles.menuItems}>
-              {MENU_ITEMS_ADMIN.map((item) => {
-                let IconComponent = item.icon;
-                let iconKey = undefined;
-
-                if (item.id === "notificaciones" && hasNewNotification) {
-                  IconComponent = NewNotificationIcon;
-                  iconKey = `notif-${notifIconKey}`;
-                } else if (
-                  item.id === "mensajes" &&
-                  hasNewMessage &&
-                  chatNotificationsEnabled
-                ) {
-                  IconComponent = MessageNotificationIcon;
-                  iconKey = `msg-${messageIconKey}`;
-                }
-
-                const iconClassName =
-                  IconComponent === ConsultIcon
-                    ? `${styles.menuIcon} ${styles.bulbIcon}`
-                    : `${styles.menuIcon} ${
-                        (item.id === "notificaciones" && hasNewNotification) ||
-                        (item.id === "mensajes" &&
-                          hasNewMessage &&
-                          chatNotificationsEnabled)
-                          ? styles.wiggle
-                          : ""
-                      }`;
-                const isItemActive = isActive(item.id);
-                return (
-                  <button
-                    key={item.id}
-                    onClick={() => {
-                      if (item.id === "gestion" || item.id === "mensajes") {
-                        router.replace(
-                          `${process.env.NEXT_PUBLIC_ADMIN_URL}/${item.id}`
-                        );
-                      } else {
-                        if (item.id === "notificaciones") clearNotification();
-                        router.push(`/${item.id}`);
-                      }
-                      if (item.id === "mensajes") clearNewMessage();
-                    }}
-                    className={`${styles.menuItem} ${
-                      isItemActive ? styles.menuItemActive : ""
-                    }`}
-                  >
-                    <IconComponent
-                      key={iconKey}
-                      className={iconClassName}
-                      preserveAspectRatio="xMidYMid meet"
-                    />
-                    <span className={styles.menuLabel}>{item.label}</span>
-                  </button>
-                );
-              })}
-            </div>
-          ) : (
-            <div className={styles.menuItems}>
-              {MENU_ITEMS.map((item) => {
-                let IconComponent = item.icon;
-                let iconKey = undefined;
-
-                if (item.id === "notificaciones" && hasNewNotification) {
-                  IconComponent = NewNotificationIcon;
-                  iconKey = `notif-${notifIconKey}`;
-                } else if (
-                  item.id === "mensajes" &&
-                  hasNewMessage &&
-                  chatNotificationsEnabled
-                ) {
-                  IconComponent = MessageNotificationIcon;
-                  iconKey = `msg-${messageIconKey}`;
-                }
-
-                const iconClassName =
-                  IconComponent === ConsultIcon
-                    ? `${styles.menuIcon} ${styles.bulbIcon}`
-                    : `${styles.menuIcon} ${
-                        (item.id === "notificaciones" && hasNewNotification) ||
-                        (item.id === "mensajes" &&
-                          hasNewMessage &&
-                          chatNotificationsEnabled)
-                          ? styles.wiggle
-                          : ""
-                      }`;
-                const isItemActive = isActive(item.id);
-                return (
-                  <button
-                    key={item.id}
-                    onClick={() => {
-                      if (item.id === "notificaciones") clearNotification();
-                      if (item.id === "mensajes") clearNewMessage();
-                      router.push(`/${item.id}`);
-                    }}
-                    className={`${styles.menuItem} ${
-                      isItemActive ? styles.menuItemActive : ""
-                    }`}
-                  >
-                    <IconComponent
-                      key={iconKey}
-                      className={iconClassName}
-                      preserveAspectRatio="xMidYMid meet"
-                    />
-                    <span className={styles.menuLabel}>{item.label}</span>
-                  </button>
-                );
-              })}
-            </div>
-          )}
-        </div>
-
-        <div className={styles.rightSection}>
-          <InputDesktop
-            placeholder="Buscar empresa o comunidad"
-            onSearch={handleSearchSubmit}
-            onInputChange={handleSearchInputChange}
-            onInputClick={handleSearchInputClick}
-            onClose={() => setIsSearchOpen(false)}
-            value={searchInputValue}
-          />
-          {PAYMENTS_ENABLED && (!isSuperAdmin ?? user?.roleKey === "super_admin") && (
-            <div className={styles.buttonContainer}>
-              {planKey === "free" ? (
-                <Button
-                  variant="primary"
-                  rounded="small"
-                  onClick={() => router.push("/planes")}
-                >
-                  Suscribite
-                </Button>
-              ) : (
-                <BadgePlan label={planName} />
+      <nav className={styles.navbar} aria-label="Navegación principal">
+        <div className={styles.inner}>
+          <div className={styles.leftSection}>
+            <Link href="/inicio" aria-label="Ir al inicio" className={styles.logoContainer}>
+              <Image src={LogoIcon} alt="hive" width={104} height={38} priority fetchPriority="high" />
+            </Link>
+            <div className={styles.searchWrap}>
+              <InputDesktop
+                variant="dark"
+                placeholder="Buscar personas, empresas o comunidades"
+                onSearch={handleSearchSubmit}
+                onInputChange={handleSearchInputChange}
+                onInputClick={handleSearchInputClick}
+                onClose={() => setIsSearchOpen(false)}
+                value={searchInputValue}
+              />
+              {isSearchOpen && !searchInputValue && (
+                <RecentSearches
+                  isOpen={true}
+                  placement="below"
+                  onClose={() => setIsSearchOpen(false)}
+                  onSelect={handleSearchSubmit}
+                  title="Últimas búsquedas"
+                />
+              )}
+              {isSearchOpen && searchInputValue && (
+                <RecommendationSearch
+                  isOpen={true}
+                  placement="below"
+                  onClose={() => setIsSearchOpen(false)}
+                  onSelect={handleSearchSubmit}
+                  searchQuery={searchInputValue}
+                  title="Resultados de búsqueda"
+                />
               )}
             </div>
-          )}
-          <ProfileModal isSuperAdmin={isSuperAdmin} disabled={isSearchOpen} />
+          </div>
 
-          {isSearchOpen && !searchInputValue && (
-            <RecentSearches
-              isOpen={true}
-              placement="absolute"
-              onClose={() => setIsSearchOpen(false)}
-              onSelect={handleSearchSubmit}
-              title="Últimas búsquedas"
-            />
-          )}
-          {isSearchOpen && searchInputValue && (
-            <RecommendationSearch
-              isOpen={true}
-              placement="absolute"
-              onClose={() => setIsSearchOpen(false)}
-              onSelect={handleSearchSubmit}
-              searchQuery={searchInputValue}
-              title="Resultados de búsqueda"
-            />
-          )}
+          <ul className={styles.menuItems}>
+            {(isAdminView ? MENU_ITEMS_ADMIN : MENU_ITEMS).map((item) => {
+              const IconComponent = item.icon;
+              const isItemActive = isActive(item.id);
+              const wiggle =
+                (item.id === "notificaciones" && hasNewNotification) ||
+                (item.id === "mensajes" && hasNewMessage && chatNotificationsEnabled);
+              const goTo = () => {
+                if (item.id === "notificaciones") clearNotification();
+                if (item.id === "mensajes") clearNewMessage();
+                if (isAdminView && (item.id === "gestion" || item.id === "mensajes")) {
+                  router.replace(`${process.env.NEXT_PUBLIC_ADMIN_URL}/${item.id}`);
+                } else {
+                  router.push(`/${item.id}`);
+                }
+              };
+              return (
+                <li key={item.id}>
+                  <button
+                    onClick={goTo}
+                    aria-current={isItemActive ? "page" : undefined}
+                    className={`${styles.menuItem} ${isItemActive ? styles.menuItemActive : ""}`}
+                  >
+                    <span className={styles.iconWrap}>
+                      <IconComponent
+                        key={wiggle ? `w-${item.id}-${messageIconKey}-${notifIconKey}` : item.id}
+                        className={`${styles.menuIcon} ${IconComponent === ConsultIcon ? styles.bulbIcon : ""} ${wiggle ? styles.wiggle : ""}`}
+                        preserveAspectRatio="xMidYMid meet"
+                        aria-hidden="true"
+                      />
+                      {item.countKey && !isAdminView && (
+                        <NavBadge count={counts[item.countKey]} label={item.countLabel} />
+                      )}
+                    </span>
+                    <span className={styles.menuLabel}>{item.label}</span>
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+
+          <div className={styles.rightSection}>
+            {PAYMENTS_ENABLED && !isAdminView && (
+              <div className={styles.buttonContainer}>
+                {planKey === "free" ? (
+                  <Button variant="primary" rounded="small" onClick={() => router.push("/planes")}>
+                    Suscribite
+                  </Button>
+                ) : (
+                  <BadgePlan label={planName} />
+                )}
+              </div>
+            )}
+            <ProfileModal isSuperAdmin={isSuperAdmin} disabled={isSearchOpen} />
+          </div>
         </div>
       </nav>
     </>

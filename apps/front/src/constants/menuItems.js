@@ -8,36 +8,12 @@ import ManagementIcon from '@/assets/gestiones.svg';
 import { CONSULTORIA_ENABLED } from '@/constants/features';
 
 const ALL_MENU_ITEMS = [
-  {
-    id: 'inicio',
-    icon: HomeIcon,
-    label: 'Inicio'
-  },
-  {
-    id: 'red',
-    icon: UsersIcon,
-    label: 'Mi Red'
-  },
-  {
-    id: 'mensajes',
-    icon: MessageIcon,
-    label: 'Mensajes'
-  },
-  {
-    id: 'comunidades',
-    icon: CommunityIcon,
-    label: 'Comunidades'
-  },
-  {
-    id: 'consultoria',
-    icon: ConsultIcon,
-    label: 'Negocios hive'
-  },
-  {
-    id: 'notificaciones',
-    icon: NotificationIcon,
-    label: 'Notificaciones'
-  }
+  { id: 'inicio', icon: HomeIcon, label: 'Inicio' },
+  { id: 'red', icon: UsersIcon, label: 'Mi red', countKey: 'network', countLabel: 'solicitudes de contacto' },
+  { id: 'comunidades', icon: CommunityIcon, label: 'Comunidades' },
+  { id: 'consultoria', icon: ConsultIcon, label: 'Negocios hive' },
+  { id: 'mensajes', icon: MessageIcon, label: 'Mensajes', countKey: 'messages', countLabel: 'mensajes sin leer' },
+  { id: 'notificaciones', icon: NotificationIcon, label: 'Notificaciones', countKey: 'notifications', countLabel: 'notificaciones sin leer' }
 ];
 
 // Ítems ocultos por interruptor (ver constants/features.js)

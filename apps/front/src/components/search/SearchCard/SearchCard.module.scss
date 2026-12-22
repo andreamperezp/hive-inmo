@@ -6,7 +6,7 @@
   bottom: 0;
   background-color: #00000040;
   z-index: 999;
-  margin-bottom: 91px;
+  margin-bottom: 64px;
   @media (min-width: 1200px) {
     margin-bottom: 0px;
   }
@@ -46,7 +46,7 @@
 
 .bottom {
   top: auto;
-  bottom: 110px; // sit a bit above 91px footer on mobile
+  bottom: 80px; // encima de la barra inferior (64px)
   left: 50%;
   transform: translateX(-50%);
   width: calc(100% - 32px);
@@ -56,7 +56,7 @@
   @media (min-width: 1201px) {
     // On desktop, position below the InputDesktop
     bottom: auto;
-    top: 75px; // Position right below navbar (75px height)
+    top: 64px; // debajo de la barra (64px)
     width: 280px; // Same width as InputDesktop
     max-width: 280px;
     // Position from the right edge of the viewport
@@ -118,4 +118,20 @@
   @media (min-width: 1201px) {
     height: 100%;
   }
+}
+
+// Debajo del buscador de la barra (escritorio y celular)
+.below {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  transform: none;
+  margin-inline: 0;
+  width: 100%;
+  min-width: 320px;
+  max-width: 480px;
+  max-height: 360px;
+  overflow-y: auto;
+  border-radius: 14px;
+  box-shadow: 0 12px 32px rgba(34, 38, 42, 0.18);
 }

@@ -3,10 +3,14 @@ import { useEffect, useState, useRef } from "react";
 import styles from "./FooterMobile.module.scss";
 import { usePathname, useParams } from "next/navigation";
 import HomeIcon from "@/assets/home.svg";
-import MessageIcon from "@/assets/message.svg";
+import MessageIcon from "@/assets/message-simple.svg";
 import CommunityIcon from "@/assets/community.svg";
-import SearchIcon from "@/assets/search.svg";
-import ChatPlusIcon from "@/assets/chat-plus.svg";
+import UsersIcon from "@/assets/users.svg";
+import NotificationIcon from "@/assets/notification.svg";
+import PlusIcon from "@/assets/plus.svg";
+import NavBadge from "../NavBadge/NavBadge";
+import useNavCounts from "@/hooks/useNavCounts";
+import { useNotificationState } from "@/hooks/useNotificationState";
 import ManagementIcon from "@/assets/gestiones.svg";
 import PostForm from "@/components/feed/PostForm/PostForm";
 import AdForm from "@/components/ads/AdForm/AdForm";
@@ -21,40 +25,22 @@ import ArrowRightIcon from "@/assets/arrow-right.svg";
 import { useProfile } from "@/contexts/ProfileContext";
 import { USER_ADS_ENABLED } from "@/constants/features";
 
+// Barra inferior: lo que más se usa queda al alcance del pulgar.
+// "Publicar" va en el centro (ver render).
 const FOOTER_ITEMS = [
-  {
-    id: "inicio",
-    icon: HomeIcon,
-    label: "Inicio",
-  },
-  {
-    id: "mensajes",
-    icon: MessageIcon,
-    label: "Mensajes",
-  },
-  {
-    id: "comunidades",
-    icon: CommunityIcon,
-    label: "Comunidad",
-  },
+  { id: "inicio", href: "/inicio", icon: HomeIcon, label: "Inicio" },
+  { id: "red", href: "/red", icon: UsersIcon, label: "Mi red", countKey: "network", countLabel: "solicitudes de contacto" },
+  { id: "publicar" },
+  { id: "comunidades", href: "/comunidades", icon: CommunityIcon, label: "Comunidades" },
+  { id: "notificaciones", href: "/notificaciones", icon: NotificationIcon, label: "Avisos", countKey: "notifications", countLabel: "notificaciones sin leer" },
 ];
 
 const FOOTER_ITEMS_ADMIN = [
-  {
-    id: "inicio",
-    icon: HomeIcon,
-    label: "Inicio",
-  },
-  {
-    id: "mensajes",
-    icon: MessageIcon,
-    label: "Mensajes",
-  },
-  {
-    id: "gestion",
-    icon: ManagementIcon,
-    label: "Gestión",
-  },
+  { id: "inicio", href: "/inicio", icon: HomeIcon, label: "Inicio" },
+  { id: "mensajes", external: true, icon: MessageIcon, label: "Mensajes" },
+  { id: "publicar" },
+  { id: "comunidades", href: "/comunidades", icon: CommunityIcon, label: "Comunidades" },
+  { id: "gestion", external: true, icon: ManagementIcon, label: "Gestión" },
 ];
 
 const FooterMobile = ({ isSuperAdmin }) => {
@@ -75,6 +61,8 @@ const FooterMobile = ({ isSuperAdmin }) => {
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [searchInputValue, setSearchInputValue] = useState("");
   const floatingMenuRef = useRef(null);
+  const { notifIconKey } = useNotificationState();
+  const counts = useNavCounts([notifIconKey]);
 
   // Register the search modal opening function with the context
   useEffect(() => {
@@ -136,7 +124,8 @@ const FooterMobile = ({ isSuperAdmin }) => {
     communityMembershipStatus?.status === "approved" ||
     communityMembershipStatus?.status === "creator";
 
-  const showFab = pathname === "/inicio" || (isCommunityPage && isJoined && communityMembershipStatus?.canPost);
+  // En una comunidad solo puede publicar quien es miembro con permiso
+  const canPublish = !isCommunityPage || (isJoined && communityMembershipStatus?.canPost);
 
   const handleCreatePost = async (postData) => {
     try {
@@ -309,83 +298,59 @@ const FooterMobile = ({ isSuperAdmin }) => {
         />
       )}
 
-      <footer className={styles.footer}>
-        {isSuperAdmin ?? user?.roleKey === "super_admin"
-          ? FOOTER_ITEMS_ADMIN.map((item) => {
-            const IconComponent = item.icon;
-            const isItemActive = isActive(item.id);
-            if (item.id === "gestion" || item.id === "mensajes") {
+      <footer className={styles.footer} ref={floatingMenuRef}>
+        <nav className={styles.nav} aria-label="Navegación principal">
+          {(isSuperAdmin ?? user?.roleKey === "super_admin" ? FOOTER_ITEMS_ADMIN : FOOTER_ITEMS).map((item) => {
+            if (item.id === "publicar") {
               return (
-                <Link
-                  href={`${process.env.NEXT_PUBLIC_ADMIN_URL}/${item.id}`}
-                  key={item.id}
-                  className={`${styles.navItem} ${isItemActive ? styles.navItemActive : ""
-                    }`}
-                  onClick={handleLinkClick}
+                <button
+                  key="publicar"
+                  type="button"
+                  className={styles.navItem}
+                  onClick={handleFloatingButtonClick}
+                  disabled={!canPublish || isSearchOpen}
+                  aria-label="Crear publicación"
                 >
-                  <IconComponent className={styles.icon} />
-                  <span className={styles.label}>{item.label}</span>
-                </Link>
+                  <span className={styles.publish}>
+                    <PlusIcon className={styles.publishIcon} aria-hidden="true" />
+                  </span>
+                  <span className={styles.label}>Publicar</span>
+                </button>
               );
             }
-            return (
-              <Link
-                href={`/${item.id}`}
-                key={item.id}
-                className={`${styles.navItem} ${isItemActive ? styles.navItemActive : ""
-                  }`}
-                onClick={handleLinkClick}
-              >
-                <IconComponent className={styles.icon} />
-                <span className={styles.label}>{item.label}</span>
-              </Link>
-            );
-          })
-          : FOOTER_ITEMS.map((item) => {
             const IconComponent = item.icon;
             const isItemActive = isActive(item.id);
+            const href = item.external ? `${process.env.NEXT_PUBLIC_ADMIN_URL}/${item.id}` : item.href;
             return (
               <Link
-                href={`/${item.id}`}
+                href={href}
                 key={item.id}
-                className={`${styles.navItem} ${isItemActive ? styles.navItemActive : ""
-                  }`}
+                className={`${styles.navItem} ${isItemActive ? styles.navItemActive : ""}`}
+                aria-current={isItemActive ? "page" : undefined}
                 onClick={handleLinkClick}
               >
-                <IconComponent className={styles.icon} />
+                <span className={styles.iconWrap}>
+                  <IconComponent className={styles.icon} aria-hidden="true" />
+                  {item.countKey && <NavBadge count={counts[item.countKey]} label={item.countLabel} />}
+                </span>
                 <span className={styles.label}>{item.label}</span>
               </Link>
             );
           })}
-        <div className={`${styles.navItem}`} onClick={handleSearchClick}>
-          <SearchIcon className={styles.icon} />
-          <span className={styles.label}>Buscar</span>
-        </div>{" "}
-        {/* Floating Add Button */}
-        <div className={styles.floatingButtonContainer} ref={floatingMenuRef}>
-          {isMenuOpen && (
-            <div className={styles.floatingMenu}>
-              <button className={styles.menuOption} onClick={handlePostClick}>
-                Crear Publicación
+        </nav>
+        {/* Menú de "Publicar" cuando hay más de una opción (anuncios de usuarios activos) */}
+        {isMenuOpen && (
+          <div className={styles.floatingMenu}>
+            <button className={styles.menuOption} onClick={handlePostClick}>
+              Crear publicación
+            </button>
+            {USER_ADS_ENABLED && (
+              <button className={styles.menuOption} onClick={handleAdClick}>
+                Crear anuncio
               </button>
-              {USER_ADS_ENABLED && (
-                <button className={styles.menuOption} onClick={handleAdClick}>
-                  Crear Anuncio
-                </button>
-              )}
-            </div>
-          )}
-          {showFab && !isSearchOpen && (
-            <>
-              <button
-                className={styles.floatingButton}
-                onClick={handleFloatingButtonClick}
-              >
-                <ChatPlusIcon className={styles.floatingIcon} />
-              </button>
-            </>
-          )}
-        </div>
+            )}
+          </div>
+        )}
       </footer>
 
       {/* Modals - Solo mostrar PostForm si NO estamos en una página de comunidad */}

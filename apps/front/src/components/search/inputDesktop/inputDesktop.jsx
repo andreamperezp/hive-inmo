@@ -11,6 +11,7 @@ const InputDesktop = ({
   onInputClick,
   value = "",
   onClose,
+  variant,
 }) => {
   const router = useRouter();
   const { searchInputRef } = useSearch();
@@ -43,7 +44,7 @@ const InputDesktop = ({
   };
 
   return (
-    <div className={styles.searchContainer}>
+    <div className={`${styles.searchContainer} ${variant === "dark" ? styles.dark : ""}`}>
       <form onSubmit={handleSubmit}>
         <input
           ref={searchInputRef}

@@ -781,10 +781,10 @@
 
         .hive-chat-room-messages {
           position: fixed;
-          top: 80px;
+          top: 56px;
           left: 100%;
           max-width: none;
-          height: calc(100dvh - 75px);
+          height: calc(100dvh - 56px);
           background-color: $white-100;
           z-index: 102;
           overflow: hidden auto;
@@ -911,7 +911,7 @@
 
         .hive-chat-room-files {
           position: fixed;
-          top: 75px;
+          top: 56px;
           left: 100%;
           max-width: none;
           height: 92.5%;

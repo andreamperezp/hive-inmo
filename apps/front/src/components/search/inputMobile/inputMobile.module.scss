@@ -84,3 +84,50 @@
     max-width: 310px;
   }
 }
+
+// Variante de la barra de navegación (fondo carbón)
+.searchContainer.dark {
+  width: 100%;
+  max-width: none;
+  margin-left: 0;
+  height: 40px;
+  border-radius: 14px;
+  border: 1px solid transparent;
+  background-color: #2f343a;
+  box-shadow: none;
+  font-family: "Inter", sans-serif;
+
+  &:hover {
+    background-color: #353a41;
+    border-color: transparent;
+  }
+
+  &:focus-within {
+    background-color: #353a41;
+    border-color: #f5a623;
+    box-shadow: none;
+  }
+
+  form {
+    flex-direction: row-reverse;
+  }
+
+  .searchIcon {
+    margin-left: 0;
+    margin-right: 10px;
+    color: #c9c2b6;
+    width: 18px;
+    height: 18px;
+  }
+
+  .searchInput {
+    max-width: none;
+    color: #ffffff;
+    font-family: "Inter", sans-serif;
+    text-overflow: ellipsis;
+
+    &::placeholder {
+      color: #c9c2b6;
+    }
+  }
+}
