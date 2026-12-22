@@ -7,13 +7,14 @@
 
 .main {
   flex: 1;
-  display: flex;
-  justify-content: center;
-  background: radial-gradient(
-    46.61% 50% at 50% 50%,
-    rgba(245, 166, 35, 0.175) 0%,
-    rgba(245, 166, 35, 0) 100%
-  );
+  display: block;
+  padding: 0 16px;
+  // llena el alto para que la barra inferior del celular quede abajo de todo
+  min-height: calc(100dvh - 64px);
+
+  @media (max-width: 1070px) {
+    min-height: calc(100dvh - 56px - 64px - env(safe-area-inset-bottom));
+  }
 }
 
 .footer {
@@ -40,13 +41,3 @@
   }
 }
 
-@media (max-width: 768px) {
-  .main {
-    background: radial-gradient(
-        80% 70% at 50% 0%,
-        rgba($blue-100, 0.45) 0%,
-        rgba($blue-50, 0) 75%
-      ),
-      linear-gradient(180deg, $white-50 0%, rgba($blue-50, 0.25) 100%);
-  }
-}

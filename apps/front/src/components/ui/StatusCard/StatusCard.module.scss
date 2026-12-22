@@ -1,0 +1,76 @@
+.card {
+  width: 100%;
+  max-width: 440px;
+  margin: 72px auto 48px;
+  padding: 36px 32px 32px;
+  background: #ffffff;
+  border-radius: 14px;
+  box-shadow: 0 8px 28px rgba(34, 38, 42, 0.08);
+  text-align: center;
+  font-family: "Inter", sans-serif;
+  color: #22262a;
+  animation: statusIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+
+  @media (max-width: 520px) {
+    margin: 32px 16px;
+    width: auto;
+    padding: 28px 20px 24px;
+  }
+}
+
+.mark {
+  height: 44px;
+  margin: 0 auto 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+
+  i {
+    display: block;
+    height: 8px;
+    border-radius: 4px;
+    animation: sway 2.6s ease-in-out infinite;
+  }
+  i:nth-child(1) { width: 34px; background: #f5a623; animation-delay: 0s; }
+  i:nth-child(2) { width: 46px; background: #f5a623; animation-delay: -0.35s; }
+  i:nth-child(3) { width: 56px; background: #22262a; animation-delay: -0.7s; }
+  i:nth-child(4) { width: 40px; background: #22262a; animation-delay: -1.05s; }
+}
+
+.title {
+  margin: 0 0 8px;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.description {
+  margin: 0 0 24px;
+  color: #6e747a;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+@keyframes statusIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes sway {
+  0%, 100% { transform: translateX(-5px); }
+  50% { transform: translateX(5px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card, .mark i { animation: none; }
+}

@@ -2,22 +2,17 @@
 
 import { useRouter } from "next/navigation";
 import { Button } from "@/components";
-import styles from "./Error.module.scss";
-import Image from "next/image";
-import logoRoundedUrl from "@/assets/logo.svg?url";
+import StatusCard from "../StatusCard/StatusCard";
 
 /**
  * @param {{ error?: Error & { digest?: string }; reset?: () => void }} props
  */
-export default function ErrorView({ error, reset }) {
+export default function ErrorView({ reset }) {
   const router = useRouter();
-
-  const handleGoHome = () => {
-    router.push("/");
-  };
 
   const handleReset = () => {
     if (reset) {
+      router.refresh();
       reset();
     } else {
       window.location.reload();
@@ -25,34 +20,16 @@ export default function ErrorView({ error, reset }) {
   };
 
   return (
-    <section className={styles.wrapper}>
-      <div className={styles.logo}>
-        <Image src={logoRoundedUrl} alt="hive" width={200} height={70} />
-      </div>
-
-      <div className={styles.content}>
-        <span className={styles.error}>Error</span>
-        <span className={styles.code}>500</span>
-
-        <div className={styles.card}>
-          <div className={styles.cardContent}>
-            <p className={styles.cardTitle}>Algo salió mal</p>
-            <p className={styles.cardDescription}>
-              {"Ocurrió un error inesperado. Por favor, intentá de nuevo."}
-            </p>
-          </div>
-          <div className={styles.actions}>
-            {reset && (
-              <Button variant="primary" onClick={handleReset}>
-                Intentar de nuevo
-              </Button>
-            )}
-            <Button variant="secondary" onClick={handleGoHome}>
-              Volver al Inicio
-            </Button>
-          </div>
-        </div>
-      </div>
-    </section>
+    <StatusCard
+      title="Algo salió mal"
+      description="Puede ser algo momentáneo. Probá de nuevo en unos segundos; si sigue pasando, avisanos."
+    >
+      <Button variant="accent" onClick={handleReset}>
+        Reintentar
+      </Button>
+      <Button variant="outline" onClick={() => router.push("/inicio")}>
+        Ir al inicio
+      </Button>
+    </StatusCard>
   );
 }

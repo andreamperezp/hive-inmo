@@ -5,6 +5,7 @@ import { getNotifications } from "@/actions/notifications";
 import { NotificationItem, UserProfile } from "@/components";
 import styles from "@/styles/pages/notificaciones.module.scss";
 import Link from "next/link";
+import SectionError from "@/components/ui/SectionError/SectionError";
 
 import LoadMoreNotifications from "@/components/notificaciones/LoadMoreNotifications/LoadMoreNotifications";
 
@@ -19,7 +20,15 @@ async function fetchMore(page) {
 
 export default async function NotificationsPage() {
   const me = await getMyProfile();
-  const first = await getNotifications({ userId: me.id, page: 1, limit: 10 });
+  // Si el servicio de notificaciones no responde, solo esta sección muestra el error
+  let first = null;
+  let loadFailed = false;
+  try {
+    first = await getNotifications({ userId: me.id, page: 1, limit: 10 });
+  } catch (error) {
+    console.error("No se pudieron cargar las notificaciones:", error?.message || error);
+    loadFailed = true;
+  }
 
   return (
     <div className={styles.container + " container-padding"}>
@@ -37,15 +46,19 @@ export default async function NotificationsPage() {
       </div>
 
       <div className={styles.mainContent}>
-        <h1 className={styles.mobileTitle}>NOTIFICACIONES</h1>
-        <LoadMoreNotifications
-          initialItems={first.data}
-          initialPage={first.pagination.page}
-          totalPages={first.pagination.pages}
-          onFetchMore={fetchMore}
-          listClassName={notificationItemStyles.list}
-          ItemComponent={NotificationItem}
-        />
+        <h1 className={styles.mobileTitle}>notificaciones</h1>
+        {loadFailed ? (
+          <SectionError title="No pudimos traer tus notificaciones" />
+        ) : (
+          <LoadMoreNotifications
+            initialItems={first?.data || []}
+            initialPage={first?.pagination?.page || 1}
+            totalPages={first?.pagination?.pages || 0}
+            onFetchMore={fetchMore}
+            listClassName={notificationItemStyles.list}
+            ItemComponent={NotificationItem}
+          />
+        )}
       </div>
     </div>
   );

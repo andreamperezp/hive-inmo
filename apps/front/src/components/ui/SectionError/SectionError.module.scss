@@ -1,0 +1,59 @@
+.box {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px;
+  border: 1px solid #f1ece3;
+  background: #faf7f2;
+  border-radius: 14px;
+  font-family: "Inter", sans-serif;
+  color: #22262a;
+  animation: fadeIn 0.4s ease both;
+
+  @media (max-width: 560px) {
+    flex-wrap: wrap;
+  }
+}
+
+.icon {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #fdf1da;
+  color: #c47b10;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.text {
+  flex: 1;
+  min-width: 180px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  strong { font-size: 15px; }
+  span { font-size: 14px; color: #6e747a; }
+}
+
+.retry {
+  height: 40px;
+  padding: 0 18px;
+  border-radius: 14px;
+  border: 1.5px solid #22262a;
+  background: none;
+  font: 600 14px "Inter", sans-serif;
+  color: #22262a;
+  cursor: pointer;
+
+  &:hover { background: #22262a; color: #ffffff; }
+  &:focus-visible { outline: 2px solid #f5a623; outline-offset: 2px; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
