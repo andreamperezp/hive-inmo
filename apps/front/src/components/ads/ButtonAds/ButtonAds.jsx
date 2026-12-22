@@ -2,9 +2,13 @@
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui";
 import styles from "./ButtonAds.module.scss";
+import { USER_ADS_ENABLED } from "@/constants/features";
 
 const ButtonAds = ({ style, hideOnDesktop = false, rounded = "none" }) => {
   const router = useRouter();
+
+  // En hive los usuarios no compran anuncios: los carga el equipo desde el panel.
+  if (!USER_ADS_ENABLED) return null;
 
   const handleClick = () => {
     router.push("/crear-anuncio");

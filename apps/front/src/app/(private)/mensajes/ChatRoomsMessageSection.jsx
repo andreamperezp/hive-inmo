@@ -1,4 +1,5 @@
 "use client";
+import { PAYMENTS_ENABLED } from "@/constants/features";
 
 import React, {
   useState,
@@ -1447,7 +1448,7 @@ const ChatRoomsMessageSection = () => {
             {chatRoomsMemoized}
           </div>
 
-          {isFreePlan && (
+          {PAYMENTS_ENABLED && isFreePlan && (
             <p className="chat-rooms-free-note">
               Con el plan gratuito podés escribirle a Soporte.{" "}
               <Link href="/planes">Ver planes</Link>

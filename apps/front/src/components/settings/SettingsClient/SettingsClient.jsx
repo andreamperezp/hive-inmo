@@ -9,6 +9,7 @@ import PaymentInfoCard from "../cards/PaymentInfoCard/PaymentInfoCard";
 import CancelSubscriptionModal from "@/components/settings/CancelSubscriptionModal/CancelSubscriptionModal";
 import { clientApi } from "@/lib/api";
 import { useToast } from "@/contexts";
+import { PAYMENTS_ENABLED } from "@/constants/features";
 
 /**
  * @param {{
@@ -79,9 +80,11 @@ export default function SettingsClient({ profile }) {
   };
   return (
     <div className={styles.wrapper}>
-      <div className={styles.mobileTabs}>
-        <SettingsTabs activeTab={activeTab} onChange={setActiveTab} />
-      </div>
+      {PAYMENTS_ENABLED && (
+        <div className={styles.mobileTabs}>
+          <SettingsTabs activeTab={activeTab} onChange={setActiveTab} />
+        </div>
+      )}
 
       <div className={styles.grid}>
         <div
@@ -89,6 +92,7 @@ export default function SettingsClient({ profile }) {
             activeTab === "plan" ? styles.mobileHidden : ""
           }`}
         >
+          {PAYMENTS_ENABLED && (
           <SettingsCard>
             <PlanCard
               subscriptionName={profile?.subscription?.name || "-"}
@@ -97,6 +101,7 @@ export default function SettingsClient({ profile }) {
               amountLabel={profile?.subscription?.price || "-"}
             />
           </SettingsCard>
+          )}
 
           <SettingsCard>
             <UserDataCard
@@ -108,6 +113,7 @@ export default function SettingsClient({ profile }) {
           </SettingsCard>
         </div>
 
+        {PAYMENTS_ENABLED && (
         <div
           className={`${styles.rightCol} ${
             activeTab === "plan" ? "" : styles.mobileHidden
@@ -147,6 +153,7 @@ export default function SettingsClient({ profile }) {
             </button>
           ) : null}
         </div>
+        )}
       </div>
       <CancelSubscriptionModal
         isOpen={isCancelSubscriptionModalOpen}

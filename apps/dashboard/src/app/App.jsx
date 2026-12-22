@@ -14,6 +14,7 @@ import GestionUsuarios from "@/app/pages/gestion/Usuarios";
 // Layout
 import WithPanelLayout from "@/components/layout/WithPanelLayout";
 import { ToastProvider } from "@/contexts/ToastContext";
+import { PAYMENTS_ENABLED } from "@/constants/features";
 
 const AppRouter = () => {
   return (
@@ -25,8 +26,14 @@ const AppRouter = () => {
             <Route index element={<Navigate to="publicaciones" replace />} />
             <Route path="publicaciones" element={<GestionPublicaciones />} />
             <Route path="anuncios" element={<GestionAnuncios />} />
-            <Route path="planes" element={<GestionPlanesPagos />} />
-            <Route path="planes/:id" element={<PlanEditPage />} />
+            {PAYMENTS_ENABLED ? (
+              <>
+                <Route path="planes" element={<GestionPlanesPagos />} />
+                <Route path="planes/:id" element={<PlanEditPage />} />
+              </>
+            ) : (
+              <Route path="planes/*" element={<Navigate to="/gestion/publicaciones" replace />} />
+            )}
             <Route path="usuarios" element={<GestionUsuarios />} />
           </Route>
         </Route>

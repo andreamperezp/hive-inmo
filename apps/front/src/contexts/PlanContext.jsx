@@ -1,4 +1,5 @@
 "use client";
+import { PAYMENTS_ENABLED } from "@/constants/features";
 import {
   createContext,
   useContext,
@@ -10,8 +11,9 @@ import {
 const PlanContext = createContext(null);
 
 export function PlanProvider({ children, initialPlan = {} }) {
+  // Sin planes pagos, todos tienen acceso completo ("full").
   const [planKey, setPlanKey] = useState(
-    initialPlan?.key || initialPlan?.planKey || null
+    PAYMENTS_ENABLED ? initialPlan?.key || initialPlan?.planKey || null : "full"
   );
   const [status, setStatus] = useState(initialPlan?.status || null);
   const [planName, setPlanName] = useState(
@@ -19,7 +21,11 @@ export function PlanProvider({ children, initialPlan = {} }) {
   );
 
   const setPlan = useCallback((plan) => {
-    setPlanKey(plan?.planKey || plan?.plan?.key || plan?.key || null);
+    setPlanKey(
+      PAYMENTS_ENABLED
+        ? plan?.planKey || plan?.plan?.key || plan?.key || null
+        : "full"
+    );
     setStatus(plan?.status || null);
     setPlanName(plan?.planName || plan?.name || null);
   }, []);

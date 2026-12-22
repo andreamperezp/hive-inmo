@@ -1,4 +1,5 @@
 "use client";
+import { PAYMENTS_ENABLED } from "@/constants/features";
 import styles from "./NavbarDesktop.module.scss";
 import Image from "next/image";
 import Link from "next/link";
@@ -376,7 +377,7 @@ const NavbarDesktop = ({ isSuperAdmin }) => {
             onClose={() => setIsSearchOpen(false)}
             value={searchInputValue}
           />
-          {(!isSuperAdmin ?? user?.roleKey === "super_admin") && (
+          {PAYMENTS_ENABLED && (!isSuperAdmin ?? user?.roleKey === "super_admin") && (
             <div className={styles.buttonContainer}>
               {planKey === "free" ? (
                 <Button

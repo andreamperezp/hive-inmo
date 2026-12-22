@@ -1,5 +1,6 @@
 import { Op } from 'sequelize';
 import dbManager from '../../database/manager.js';
+import { PAYMENTS_ENABLED, UNLIMITED_PLAN_KEY } from '../config/features.js';
 import { formatCommunityResponse, formatCommunityRequestResponse } from '../utils/responseFormatter.js';
 import crypto from 'crypto';
 import emailService from './emailService.js';
@@ -1832,7 +1833,8 @@ class CommunityService {
         }
 
         const roleKey = user.role.key;
-        const plan = user.planActual || 'free';
+        // Sin planes pagos, cualquiera puede crear comunidades sin límite.
+        const plan = PAYMENTS_ENABLED ? (user.planActual || 'free') : UNLIMITED_PLAN_KEY;
 
         // Obtener comunidades existentes
         const existingCommunities = await Community.count({

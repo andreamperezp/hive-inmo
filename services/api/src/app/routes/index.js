@@ -24,6 +24,7 @@ import chatRoutes from './chatRoutes.js';
 import subscriptionSyncRoutes from './subscriptionSyncRoutes.js';
 
 import webhookRoutes from './webhookRoutes.js';
+import { PAYMENTS_ENABLED } from '../config/features.js';
 
 const router = Router();
 
@@ -76,13 +77,13 @@ router.use('/search', searchRoutes);
 router.use('/url-preview', urlPreviewRoutes);
 
 // Subscription routes
-router.use('/', subscriptionRoutes);
+if (PAYMENTS_ENABLED) router.use('/', subscriptionRoutes);
 
 // Subscription sync routes (admin)
-router.use('/subscriptions', subscriptionSyncRoutes);
+if (PAYMENTS_ENABLED) router.use('/subscriptions', subscriptionSyncRoutes);
 
 // Payment routes
-router.use('/', paymentRoutes);
+if (PAYMENTS_ENABLED) router.use('/', paymentRoutes);
 
 // Metrics routes
 router.use('/metrics', metricsRoutes);
@@ -96,7 +97,7 @@ router.use('/chat', chatRoutes);
 
 
 // Webhook routes
-router.use('/webhooks', webhookRoutes);
+if (PAYMENTS_ENABLED) router.use('/webhooks', webhookRoutes);
 
 // Debug routes
 router.use('/debug', debugRoutes);

@@ -33,6 +33,7 @@ import LockIcon from "@/assets/stop-warning.svg?react";
 import DeleteIcon from "@/assets/user-remove.svg?react";
 import SearchIcon from "@/assets/search.svg?react";
 import searchIcon from "@/assets/search.svg";
+import { PAYMENTS_ENABLED } from "@/constants/features";
 const roleOptions = [
   { value: "", label: "Todos" },
   { value: "persona", label: "Persona" },
@@ -194,20 +195,22 @@ const GestionUsuariosPage = () => {
   }, [fetchUsers]);
 
   useEffect(() => {
-    fetchPlansCatalog();
+    if (PAYMENTS_ENABLED) fetchPlansCatalog();
   }, [fetchPlansCatalog]);
   // Mobile Filters Sheet registration
   const UsuariosFilters = () => (
     <div className={sheetStyles.sheetContent}>
-      <Dropdown title="Plan">
-        <FilterOptionList
-          options={planOptions
-            .slice(1)
-            .map((o) => ({ id: o.value || "", label: o.label }))}
-          value={plan || null}
-          onChange={(next) => setPlan(next ?? "")}
-        />
-      </Dropdown>
+      {PAYMENTS_ENABLED && (
+        <Dropdown title="Plan">
+          <FilterOptionList
+            options={planOptions
+              .slice(1)
+              .map((o) => ({ id: o.value || "", label: o.label }))}
+            value={plan || null}
+            onChange={(next) => setPlan(next ?? "")}
+          />
+        </Dropdown>
+      )}
       <Dropdown title="Tipo de cuenta">
         <FilterOptionList
           options={roleOptions
@@ -327,15 +330,19 @@ const GestionUsuariosPage = () => {
           <span className={styles.sector}>{toDisplayAccountType(row.key)}</span>
         ),
       },
-      {
-        key: "plan",
-        label: "PLAN",
-        render: (_value, row) => (
-          <span className={styles.company}>
-            {row.planInfo?.planName || "—"}
-          </span>
-        ),
-      },
+      ...(PAYMENTS_ENABLED
+        ? [
+            {
+              key: "plan",
+              label: "PLAN",
+              render: (_value, row) => (
+                <span className={styles.company}>
+                  {row.planInfo?.planName || "—"}
+                </span>
+              ),
+            },
+          ]
+        : []),
       {
         key: "email",
         label: "CORREO",
@@ -434,13 +441,15 @@ const GestionUsuariosPage = () => {
           Usuarios
         </h2>
         <div className={userStyles.filtersRow}>
-          <Select
-            value={plan}
-            onChange={setPlan}
-            label="Plan"
-            options={planOptions}
-            truncate
-          />
+          {PAYMENTS_ENABLED && (
+            <Select
+              value={plan}
+              onChange={setPlan}
+              label="Plan"
+              options={planOptions}
+              truncate
+            />
+          )}
           <Select
             value={role}
             onChange={setRole}

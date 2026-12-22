@@ -4,6 +4,7 @@ import Dropdown from "@/components/ui/Dropdown/Dropdown";
 import AlertIcon from "@/assets/circle-warning.svg?react";
 import LockIcon from "@/assets/stop-warning.svg?react";
 import DeleteIcon from "@/assets/user-remove.svg?react";
+import { PAYMENTS_ENABLED } from "@/constants/features";
 
 const UserCard = ({ user, onWarning, onBlockToggle, onDelete }) => {
   const formatId = (id, userCode) =>
@@ -49,10 +50,12 @@ const UserCard = ({ user, onWarning, onBlockToggle, onDelete }) => {
             </span>
           </div>
 
-          <div className={styles.field}>
-            <span className={styles.label}>Plan:</span>
-            <span className={styles.value}>{toDisplayPlan(user.typePlan)}</span>
-          </div>
+          {PAYMENTS_ENABLED && (
+            <div className={styles.field}>
+              <span className={styles.label}>Plan:</span>
+              <span className={styles.value}>{toDisplayPlan(user.typePlan)}</span>
+            </div>
+          )}
 
           <div className={styles.field}>
             <span className={styles.label}>Correo:</span>

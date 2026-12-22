@@ -1,4 +1,5 @@
 import { sequelize } from '../../database/connection.js';
+import { PAYMENTS_ENABLED } from '../config/features.js';
 import UserModel from '../../database/models/user.js';
 import RoleModel from '../../database/models/role.js';
 
@@ -13,6 +14,8 @@ User.belongsTo(Role, { foreignKey: 'roleId', as: 'role' });
  * Middleware para validar acceso a chat según plan
  */
 export const validateChatAccess = async (req, res, next) => {
+    // Sin planes pagos, todos pueden chatear con todos.
+    if (!PAYMENTS_ENABLED) return next();
     try {
         const currentUserId = req.user.userId;
         const { participantId } = req.body; // ID del usuario con quien quiere chatear

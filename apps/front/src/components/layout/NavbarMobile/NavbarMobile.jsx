@@ -1,4 +1,5 @@
 "use client";
+import { PAYMENTS_ENABLED } from "@/constants/features";
 import styles from "./NavbarMobile.module.scss";
 import Image from "next/image";
 import Link from "next/link";
@@ -161,7 +162,7 @@ const NavbarMobile = ({ isSuperAdmin }) => {
                 fetchPriority="high"
               />
             </Link>
-            {planKey !== "free" && (
+            {PAYMENTS_ENABLED && planKey !== "free" && (
               <div className={styles.mobile}>
                 <BadgePlan label={planName} />
               </div>
@@ -179,7 +180,7 @@ const NavbarMobile = ({ isSuperAdmin }) => {
           </div>
         </div>
         <div className={styles.rightSection}>
-          {planKey !== "free" && (
+          {PAYMENTS_ENABLED && planKey !== "free" && (
             <div className={styles.tablet}>
               <BadgePlan label={planName} />
             </div>

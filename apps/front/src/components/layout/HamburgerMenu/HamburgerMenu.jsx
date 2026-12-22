@@ -1,4 +1,5 @@
 "use client";
+import { PAYMENTS_ENABLED } from "@/constants/features";
 
 import { useState } from "react";
 import styles from "./HamburgerMenu.module.scss";
@@ -96,7 +97,7 @@ const HamburgerMenu = ({ isSuperAdmin }) => {
                       </Link>
                     );
                   })}
-              {user?.roleKey === "free" && (
+              {PAYMENTS_ENABLED && user?.roleKey === "free" && (
                 <Button
                   variant="accent"
                   style={{

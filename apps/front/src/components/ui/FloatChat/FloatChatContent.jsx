@@ -1,4 +1,5 @@
 "use client";
+import { PAYMENTS_ENABLED } from "@/constants/features";
 
 import { useEffect, useState, useRef, createRef, useMemo } from "react";
 import Link from "next/link";
@@ -911,7 +912,7 @@ const FloatChatContent = () => {
               })}
           </div>
 
-          {isFreePlan && (
+          {PAYMENTS_ENABLED && isFreePlan && (
             <p className="chat-rooms-free-note">
               Con el plan gratuito podés escribirle a Soporte.{" "}
               <Link href="/planes">Ver planes</Link>

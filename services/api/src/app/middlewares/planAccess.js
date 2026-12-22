@@ -1,5 +1,6 @@
 // middlewares/planAccess.js
 import dbManager from '../../database/manager.js';
+import { PAYMENTS_ENABLED, UNLIMITED_PLAN_KEY } from '../config/features.js';
 
 const { User, Role } = dbManager.models;
 
@@ -34,6 +35,9 @@ const PLAN_FEATURES = {
  * Obtener plan actual del usuario
  */
 const getUserPlan = async (userId) => {
+    // Sin planes pagos, todos tienen acceso completo.
+    if (!PAYMENTS_ENABLED) return UNLIMITED_PLAN_KEY;
+
     const user = await User.findByPk(userId, {
         attributes: ['planActual']
     });

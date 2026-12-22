@@ -4,7 +4,12 @@
  * @param {string} observerPlanKey - Plan del usuario que observa (free, basic, full)
  * @returns {Object} Usuario con campos filtrados según plan
  */
+import { PAYMENTS_ENABLED, CONTACT_VISIBILITY_PLAN_KEY } from '../config/features.js';
+
 export const filterUserFieldsByPlan = (user, observerPlanKey = 'free') => {
+    // Sin planes pagos, todos ven lo mismo: perfil completo sin teléfono ni email.
+    if (!PAYMENTS_ENABLED) observerPlanKey = CONTACT_VISIBILITY_PLAN_KEY;
+
     // Copiar objeto completo
     const filtered = { ...user };
 

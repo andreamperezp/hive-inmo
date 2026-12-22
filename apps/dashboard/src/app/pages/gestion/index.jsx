@@ -2,6 +2,7 @@ import React, { useMemo, useCallback } from "react";
 import { useLocation, useNavigate, Outlet } from "react-router";
 import styles from "@/styles/pages/gestion.module.scss";
 import VolverButton from "@/components/gestion/VolverButton/VolverButton";
+import { PAYMENTS_ENABLED } from "@/constants/features";
 
 const GestionPage = () => {
   const location = useLocation();
@@ -11,7 +12,7 @@ const GestionPage = () => {
     () => [
       { key: "publicaciones", label: "Publicaciones" },
       { key: "anuncios", label: "Anuncios" },
-      { key: "planes", label: "Planes y Pagos" },
+      ...(PAYMENTS_ENABLED ? [{ key: "planes", label: "Planes y Pagos" }] : []),
       { key: "usuarios", label: "Usuarios" },
     ],
     []

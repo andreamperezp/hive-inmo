@@ -11,6 +11,7 @@ import databaseManager from "../database/manager.js";
 import corsOptions from './config/cors.js';
 import { globalErrorHandler } from './utils/errorHandler.js';
 import { startCronJobs } from './jobs/subscriptionCron.js';
+import { PAYMENTS_ENABLED } from './config/features.js';
 import { LOCAL_UPLOADS_DIR } from './middlewares/uploadToS3.js';
 
 const app = express();
@@ -50,7 +51,7 @@ if (process.env.NODE_ENV !== 'test') {
                 httpServer.listen(port, async () => {
                     console.log(`🚀 Server running on port ${port}`);
                     await testConnection();
-                    startCronJobs();
+                    if (PAYMENTS_ENABLED) startCronJobs();
                 });
             })
             .catch(error => {
@@ -68,7 +69,7 @@ if (process.env.NODE_ENV !== 'test') {
                 httpServer.listen(port, async () => {
                     console.log(`🚀 Server running on port ${port}`);
                     await testConnection();
-                    startCronJobs();
+                    if (PAYMENTS_ENABLED) startCronJobs();
                 });
             })
             .catch(error => {

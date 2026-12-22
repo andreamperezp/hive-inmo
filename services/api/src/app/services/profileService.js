@@ -1,4 +1,5 @@
 import dbManager from '../../database/manager.js';
+import { PAYMENTS_ENABLED, UNLIMITED_PLAN_KEY } from '../config/features.js';
 import { formatUserResponse } from '../utils/responseFormatter.js';
 
 const { User, Role, BusinessProfile, Contact, UserSubscription, SubscriptionPlan } = dbManager.models;
@@ -98,8 +99,9 @@ class ProfileService {
         return {
             ...formatUserResponse(user, user.role, user.businessProfile),
             contactsCount,
-            planKey: user.planActual || 'free',
-            subscription
+            ...(PAYMENTS_ENABLED
+                ? { planKey: user.planActual || 'free', subscription }
+                : { planKey: UNLIMITED_PLAN_KEY, subscription: { key: UNLIMITED_PLAN_KEY, name: null } })
         };
     }
 

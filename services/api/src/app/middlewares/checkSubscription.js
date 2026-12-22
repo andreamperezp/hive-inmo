@@ -1,10 +1,13 @@
 import { getActiveSubscription, getPlanLevel } from '../utils/subscriptionHelper.js';
+import { PAYMENTS_ENABLED } from '../config/features.js';
 
 /**
  * Verificar que el usuario tenga suscripción activa
  */
 export const requireSubscription = (minPlanKey = 'basic') => {
     return async (req, res, next) => {
+        // Sin planes pagos no se exige suscripción.
+        if (!PAYMENTS_ENABLED) return next();
         try {
             const userId = req.user.userId;
 
@@ -48,6 +51,8 @@ export const requireSubscription = (minPlanKey = 'basic') => {
  */
 export const requireFeature = (featureName) => {
     return async (req, res, next) => {
+        // Sin planes pagos no se exige suscripción.
+        if (!PAYMENTS_ENABLED) return next();
         try {
             const userId = req.user.userId;
 
