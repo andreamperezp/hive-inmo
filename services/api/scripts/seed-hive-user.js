@@ -1,13 +1,18 @@
 #!/usr/bin/env node
-// Crea (o reactiva) el usuario de prueba de Hive, con email verificado.
-// Uso: npm run seed:hive-user
-// Credenciales por defecto (solo entornos de prueba):
-//   HIVE_TEST_EMAIL=prueba@hive.test  HIVE_TEST_PASSWORD=Hive2026!
+// Crea (o reactiva) un usuario de prueba de Hive, con email verificado.
+// Uso:
+//   npm run seed:hive-user   → prueba@hive.test   (plan gratuito, con límites)
+//   npm run seed:hive-full   → completo@hive.test (plan Partner, sin límites)
+// Contraseña por defecto de ambos: Hive2026! (solo entornos de prueba).
+// Se puede cambiar con HIVE_TEST_EMAIL y HIVE_TEST_PASSWORD.
 import bcrypt from 'bcrypt';
 import { randomUUID } from 'crypto';
 import { sequelize } from '../src/database/connection.js';
 
-const email = process.env.HIVE_TEST_EMAIL || 'prueba@hive.test';
+const isFull = process.argv.includes('--full');
+const plan = isFull ? 'full' : 'free';
+const firstName = isFull ? 'Completo' : 'Prueba';
+const email = process.env.HIVE_TEST_EMAIL || (isFull ? 'completo@hive.test' : 'prueba@hive.test');
 const password = process.env.HIVE_TEST_PASSWORD || 'Hive2026!';
 
 const run = async () => {
@@ -25,20 +30,21 @@ const run = async () => {
 
     if (existing) {
       await sequelize.query(
-        `UPDATE users SET password_hash = :passwordHash, email_verified = true, is_active = true, updated_at = NOW()
+        `UPDATE users SET password_hash = :passwordHash, email_verified = true, is_active = true,
+                plan_actual = :plan, plan_payment_date = NOW(), updated_at = NOW()
          WHERE id = :id`,
-        { replacements: { passwordHash, id: existing.id } }
+        { replacements: { passwordHash, plan, id: existing.id } }
       );
-      console.log(`✅ Usuario existente actualizado y verificado: ${email}`);
+      console.log(`✅ Usuario existente actualizado y verificado: ${email} (plan ${plan})`);
     } else {
       await sequelize.query(
         `INSERT INTO users (id, email, password_hash, first_name, last_name, phone, province, city, industry, company, bio,
                             role_id, plan_actual, plan_payment_date, email_verified, is_active, created_at, updated_at)
-         VALUES (:id, :email, :passwordHash, 'Prueba', 'Hive', '+5491100000000', 'Buenos Aires', 'CABA', 'Inmobiliario',
-                 'Hive', 'Usuario de prueba del entorno staging de Hive.', :roleId, 'free', NOW(), true, true, NOW(), NOW())`,
-        { replacements: { id: randomUUID(), email, passwordHash, roleId: role.id } }
+         VALUES (:id, :email, :passwordHash, :firstName, 'Hive', '+5491100000000', 'Buenos Aires', 'CABA', 'Inmobiliario',
+                 'Hive', 'Usuario de prueba del entorno staging de Hive.', :roleId, :plan, NOW(), true, true, NOW(), NOW())`,
+        { replacements: { id: randomUUID(), email, passwordHash, firstName, plan, roleId: role.id } }
       );
-      console.log(`✅ Usuario creado y verificado: ${email}`);
+      console.log(`✅ Usuario creado y verificado: ${email} (plan ${plan})`);
     }
   } catch (error) {
     console.error('❌ No se pudo crear el usuario de prueba:', error.message);
