@@ -1,6 +1,11 @@
 #!/usr/bin/env node
 
+import bcrypt from 'bcrypt';
 import { sequelize } from '../src/database/connection.js';
+
+// Uso: npm run seed:admin            -> crea admin@hive.test si no existe
+//      npm run seed:admin -- --reset -> además vuelve su contraseña a Password123!
+const RESET = process.argv.includes('--reset');
 
 const seedAdmin = async () => {
     try {
@@ -22,8 +27,15 @@ const seedAdmin = async () => {
             const adminSeeder = await import('../src/database/seeders/20250814100002-demo-admin.cjs');
             await adminSeeder.default.up(queryInterface, sequelize.Sequelize);
             console.log('✅ Admin seeded successfully');
+        } else if (RESET) {
+            const hash = await bcrypt.hash('Password123!', 12);
+            await sequelize.query(
+                "UPDATE users SET password_hash = :hash, email_verified = true, is_active = true WHERE email = 'admin@hive.test'",
+                { replacements: { hash } }
+            );
+            console.log('✅ Contraseña de admin@hive.test restablecida a Password123!');
         } else {
-            console.log('ℹ️  Admin already exists.');
+            console.log('ℹ️  Admin already exists. Si no podés entrar, corré: npm run seed:admin -- --reset');
         }
         
     } catch (error) {
