@@ -311,8 +311,10 @@ const FooterMobile = ({ isSuperAdmin }) => {
                   disabled={!canPublish || isSearchOpen}
                   aria-label="Crear publicación"
                 >
-                  <span className={styles.publish}>
-                    <PlusIcon className={styles.publishIcon} aria-hidden="true" />
+                  <span className={styles.iconWrap}>
+                    <span className={styles.publish}>
+                      <PlusIcon className={styles.publishIcon} aria-hidden="true" />
+                    </span>
                   </span>
                   <span className={styles.label}>Publicar</span>
                 </button>

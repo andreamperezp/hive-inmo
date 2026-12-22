@@ -81,10 +81,11 @@
   color: inherit;
 }
 
+// Publicar: círculo ámbar del mismo tamaño que los demás íconos
 .publish {
-  width: 44px;
-  height: 32px;
-  border-radius: 12px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
   background: #f5a623;
   color: #22262a;
   display: flex;
@@ -93,8 +94,8 @@
 }
 
 .publishIcon {
-  width: 20px;
-  height: 20px;
+  width: 16px;
+  height: 16px;
   color: #22262a;
 }
 
