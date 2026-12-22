@@ -24,6 +24,7 @@ import { useSearch, useFooterMenu } from "@/contexts";
 import ArrowRightIcon from "@/assets/arrow-right.svg";
 import { useProfile } from "@/contexts/ProfileContext";
 import { USER_ADS_ENABLED } from "@/constants/features";
+import { getAdminUrl } from "@/utils/adminUrl";
 
 // Barra inferior: lo que más se usa queda al alcance del pulgar.
 // "Publicar" va en el centro (ver render).
@@ -322,7 +323,7 @@ const FooterMobile = ({ isSuperAdmin }) => {
             }
             const IconComponent = item.icon;
             const isItemActive = isActive(item.id);
-            const href = item.external ? `${process.env.NEXT_PUBLIC_ADMIN_URL}/${item.id}` : item.href;
+            const href = item.external ? `${getAdminUrl()}/${item.id}` : item.href;
             return (
               <Link
                 href={href}

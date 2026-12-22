@@ -19,6 +19,7 @@ import RecommendationSearch from "@/components/search/RecommendationSearch/Recom
 import RecentSearches from "@/components/search/RecentSearches/RecentSearches";
 import { useOpenChats } from "@/contexts/OpenChatsContext";
 import { useProfile } from "@/contexts/ProfileContext";
+import { getAdminUrl } from "@/utils/adminUrl";
 
 const NavbarDesktop = ({ isSuperAdmin }) => {
   const pathname = usePathname();
@@ -301,7 +302,7 @@ const NavbarDesktop = ({ isSuperAdmin }) => {
                 if (item.id === "notificaciones") clearNotification();
                 if (item.id === "mensajes") clearNewMessage();
                 if (isAdminView && (item.id === "gestion" || item.id === "mensajes")) {
-                  router.replace(`${process.env.NEXT_PUBLIC_ADMIN_URL}/${item.id}`);
+                  router.replace(`${getAdminUrl()}/${item.id}`);
                 } else {
                   router.push(`/${item.id}`);
                 }

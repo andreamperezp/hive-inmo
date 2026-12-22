@@ -6,6 +6,7 @@ import HamburgerIcon from '@/assets/hamburger.svg?react';
 import CloseIcon from '@/assets/close.svg?react';
 import { MENU_ITEMS_ADMIN } from '@/constants/menuItems';
 import { useLocation, useNavigate } from 'react-router-dom';
+import { getAppUrl } from "@/utils/appUrl";
 
 const HamburgerMenu = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -19,7 +20,7 @@ const HamburgerMenu = () => {
     if (itemId === 'gestion' || itemId === 'mensajes') {
       navigate(`/${itemId}`);
     } else {
-      window.location.href = `${import.meta.env.VITE_APP_URL}/${itemId}`;
+      window.location.href = `${getAppUrl()}/${itemId}`;
     }
   };
 

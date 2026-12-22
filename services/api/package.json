@@ -60,7 +60,7 @@
     "rebrand:db": "node scripts/rebrand-db.js"
   },
   "keywords": [],
-  "author": "Delsud",
+  "author": "hive",
   "license": "ISC",
   "description": "API de hive",
   "dependencies": {

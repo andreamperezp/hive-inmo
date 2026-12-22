@@ -1,7 +1,7 @@
 import sgMail from '@sendgrid/mail';
 
 class Mailer {
-    #emailSender = 'info@grupodelsud.com'; // Mail verificado en Sendgrid (agregar posteriormente el que corresponde)
+    #emailSender = process.env.FROM_EMAIL; // Mail verificado en SendGrid (definir FROM_EMAIL en .env)
 
     constructor() {
         if (!process.env.SENDGRID_API_KEY) {

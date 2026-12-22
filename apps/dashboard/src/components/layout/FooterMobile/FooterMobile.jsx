@@ -6,6 +6,7 @@ import HomeIcon from '@/assets/home.svg?react';
 import MessageIcon from '@/assets/message.svg?react';
 import ManagementIcon from '@/assets/gestiones.svg?react';
 import SearchIcon from '@/assets/search.svg?react';
+import { getAppUrl } from "@/utils/appUrl";
 const FOOTER_ITEMS_ADMIN = [
   {
     id: 'inicio', 
@@ -49,7 +50,7 @@ const FooterMobile = () => {
       navigate(`/${itemId}`);
     } else {
       // Navigate to regular pages
-      window.location.href = `${import.meta.env.VITE_APP_URL}/${itemId}`;
+      window.location.href = `${getAppUrl()}/${itemId}`;
     }
   };
 

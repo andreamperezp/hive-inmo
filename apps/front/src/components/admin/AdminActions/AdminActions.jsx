@@ -8,6 +8,7 @@ import { ConfirmModal, WarningModal, Toast } from "@/components/ui";
 import api from "@/lib/api";
 import { getBase64 } from "@/utils/fileToBase64";
 import { useRouter } from "next/navigation";
+import { getAdminUrl } from "@/utils/adminUrl";
 
 /**
  * Admin quick actions for a given user (warning, block/unblock, delete).
@@ -84,7 +85,7 @@ const AdminActions = ({ user, onAfterAction }) => {
     if (!userId && userId !== 0) throw new Error("userId is required");
     const { data } = await api.delete(`/admin/users/${userId}`);
     setTimeout(() => {
-      router.push(`${process.env.NEXT_PUBLIC_ADMIN_URL}/gestion/usuarios`);
+      router.push(`${getAdminUrl()}/gestion/usuarios`);
     }, 3000);
     return data?.data || data;
   };

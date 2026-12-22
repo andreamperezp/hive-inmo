@@ -6,6 +6,7 @@ import { MENU_ITEMS_ADMIN } from "@/constants/menuItems";
 import { Button, ProfileModal } from "@/components";
 import ConsultIcon from "@/assets/bulb.svg?react";
 import { useLocation, useNavigate } from "react-router-dom";
+import { getAppUrl } from "@/utils/appUrl";
 
 const NavbarDesktop = () => {
   const location = useLocation();
@@ -25,7 +26,7 @@ const NavbarDesktop = () => {
     if (itemId === "gestion" || itemId === "mensajes") {
       navigate(`/${itemId}`);
     } else {
-      window.location.href = `${import.meta.env.VITE_APP_URL}/${itemId}`;
+      window.location.href = `${getAppUrl()}/${itemId}`;
     }
   };
 

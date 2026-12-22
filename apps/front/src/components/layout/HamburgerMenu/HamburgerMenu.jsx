@@ -11,6 +11,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useFooterMenu } from "@/contexts";
 import { useProfile } from "@/contexts/ProfileContext";
+import { getAdminUrl } from "@/utils/adminUrl";
 
 const HamburgerMenu = ({ isSuperAdmin }) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -60,7 +61,7 @@ const HamburgerMenu = ({ isSuperAdmin }) => {
                     if (item.id === "gestion" || item.id === "mensajes") {
                       return (
                         <Link
-                          href={`${process.env.NEXT_PUBLIC_ADMIN_URL}/${item.id}`}
+                          href={`${getAdminUrl()}/${item.id}`}
                           onClick={handleMenuItemClick}
                           key={item.id}
                           className={itemClass(item.id)}

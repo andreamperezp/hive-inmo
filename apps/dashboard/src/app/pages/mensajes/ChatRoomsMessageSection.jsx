@@ -32,6 +32,7 @@ import {
 import { useSocket } from "@/contexts/SocketContext";
 import useSocketRoom from "@/hooks/useSocketRoom";
 import { useToast } from "@/contexts/ToastContext";
+import { getAppUrl } from "@/utils/appUrl";
 
 const ChatRoomsMessageSection = () => {
   const { user } = useAuth();
@@ -842,7 +843,7 @@ const ChatRoomsMessageSection = () => {
                       <ChatBackIcon />
                     </button>
                     <a
-                      href={`${import.meta.env.VITE_APP_URL}/perfil/${
+                      href={`${getAppUrl()}/perfil/${
                         chatSelected.withUser?.id
                       }`}
                       className="header-user-profile"

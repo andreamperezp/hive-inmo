@@ -34,6 +34,7 @@ import DeleteIcon from "@/assets/user-remove.svg?react";
 import SearchIcon from "@/assets/search.svg?react";
 import searchIcon from "@/assets/search.svg";
 import { PAYMENTS_ENABLED } from "@/constants/features";
+import { getAppUrl } from "@/utils/appUrl";
 const roleOptions = [
   { value: "", label: "Todos" },
   { value: "persona", label: "Persona" },
@@ -315,7 +316,7 @@ const GestionUsuariosPage = () => {
         label: "NOMBRE Y APELLIDO",
         render: (_value, row) => (
           <a
-            href={`${import.meta.env.VITE_APP_URL}/perfil/${row.id}`}
+            href={`${getAppUrl()}/perfil/${row.id}`}
             className={styles.name}
             style={{ textDecoration: "underline" }}
           >

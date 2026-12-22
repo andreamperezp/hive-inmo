@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { PROTECTED_PREFIXES, AUTH_PREFIXES } from "@/constants/middleware";
+import { getAdminUrl } from "@/utils/adminUrl";
 
 async function verifyTokenAndProfile(verifyUrl, profileUrl, cookieHeader) {
   try {
@@ -95,7 +96,7 @@ export async function middleware(req) {
   }
   if (isAuthenticated && isAdmin && pathname.startsWith("/mensajes")) {
     return NextResponse.redirect(
-      new URL(`${process.env.NEXT_PUBLIC_ADMIN_URL}/mensajes`, req.url)
+      new URL(`${getAdminUrl()}/mensajes`, req.url)
     );
   }
 

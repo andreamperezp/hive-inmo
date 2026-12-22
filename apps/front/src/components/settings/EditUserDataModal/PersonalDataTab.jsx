@@ -130,12 +130,12 @@ export default function PersonalDataTab({
       />
       {isPersonAccount && (
         <Input
-          label="Empresa"
+          label="Inmobiliaria donde trabajás"
           name="company"
           value={formData.company}
           onChange={onInputChange}
           onBlur={onBlur}
-          placeholder="DELSUD"
+          placeholder="Opcional"
           rounded="none"
           error={errors.company}
         />

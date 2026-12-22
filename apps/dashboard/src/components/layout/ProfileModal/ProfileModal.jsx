@@ -5,6 +5,7 @@ import ProfileIcon from '@/assets/profile.svg?react';
 import { Button, LogoutModal } from '@/components';
 import { useLocation } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
+import { getAppUrl } from "@/utils/appUrl";
 
 const ProfileModal = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -73,7 +74,7 @@ const ProfileModal = () => {
             <Button 
               variant="outline" 
               style={{ width: '100%' }}
-              onClick={() => window.location.href = `${import.meta.env.VITE_APP_URL}/perfil`}
+              onClick={() => window.location.href = `${getAppUrl()}/perfil`}
             >
               Ver perfil
             </Button>
@@ -82,9 +83,9 @@ const ProfileModal = () => {
             <div className={styles.menuSection}>
               <h4 className={styles.sectionTitle}>Cuenta</h4>
               <div className={styles.menuItems}>
-                <button onClick={() => window.location.href = `${import.meta.env.VITE_APP_URL}/configuracion`} className={styles.menuItem}>Ajustes</button>
-                <button onClick={() => window.location.href = `${import.meta.env.VITE_APP_URL}/anuncios`} className={styles.menuItem}>Anuncios</button>
-                {/* <button onClick={() => window.location.href = `${import.meta.env.VITE_APP_URL}/ayuda`} className={styles.menuItem}>Ayuda</button> */}
+                <button onClick={() => window.location.href = `${getAppUrl()}/configuracion`} className={styles.menuItem}>Ajustes</button>
+                <button onClick={() => window.location.href = `${getAppUrl()}/anuncios`} className={styles.menuItem}>Anuncios</button>
+                {/* <button onClick={() => window.location.href = `${getAppUrl()}/ayuda`} className={styles.menuItem}>Ayuda</button> */}
               </div>
             </div>
 

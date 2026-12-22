@@ -42,7 +42,7 @@ export const moderationNotificationTemplate = (firstName, message) => {
                 
                 <div class="actions">
                     <a href="${process.env.FRONTEND_URL || 'http://localhost:3000'}" class="btn btn-accept">Ir a hive</a>
-                    <a href="mailto:info@grupodelsud.com" class="btn btn-secondary">Contactar Soporte</a>
+                    ${process.env.SUPPORT_EMAIL ? `<a href="mailto:${process.env.SUPPORT_EMAIL}" class="btn btn-secondary">Contactar soporte</a>` : ''}
                 </div>
                 
                 <div class="note">
