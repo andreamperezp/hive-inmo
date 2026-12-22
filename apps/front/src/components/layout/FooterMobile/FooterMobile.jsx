@@ -19,6 +19,7 @@ import Link from "next/link";
 import { useSearch, useFooterMenu } from "@/contexts";
 import ArrowRightIcon from "@/assets/arrow-right.svg";
 import { useProfile } from "@/contexts/ProfileContext";
+import { USER_ADS_ENABLED } from "@/constants/features";
 
 const FOOTER_ITEMS = [
   {
@@ -168,7 +169,8 @@ const FooterMobile = ({ isSuperAdmin }) => {
 
   const handleFloatingButtonClick = () => {
     // Si estamos en una página de comunidad, abrir directamente el formulario de posts
-    if (isCommunityPage) {
+    // Sin anuncios de usuarios solo queda "Crear publicación": abrirla directo
+    if (isCommunityPage || !USER_ADS_ENABLED) {
       setIsPostFormOpen(true);
     } else {
       // En otras páginas, mostrar el menú
@@ -366,9 +368,11 @@ const FooterMobile = ({ isSuperAdmin }) => {
               <button className={styles.menuOption} onClick={handlePostClick}>
                 Crear Publicación
               </button>
-              <button className={styles.menuOption} onClick={handleAdClick}>
-                Crear Anuncio
-              </button>
+              {USER_ADS_ENABLED && (
+                <button className={styles.menuOption} onClick={handleAdClick}>
+                  Crear Anuncio
+                </button>
+              )}
             </div>
           )}
           {showFab && !isSearchOpen && (
@@ -393,7 +397,9 @@ const FooterMobile = ({ isSuperAdmin }) => {
         />
       )}
 
-      <AdForm isOpen={isAdFormOpen} onClose={() => setIsAdFormOpen(false)} />
+      {USER_ADS_ENABLED && (
+        <AdForm isOpen={isAdFormOpen} onClose={() => setIsAdFormOpen(false)} />
+      )}
     </>
   );
 };

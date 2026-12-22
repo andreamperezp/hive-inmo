@@ -17,7 +17,8 @@ export default function AdForm({ isOpen, onClose, onSubmit, onRedirecting }) {
   const { showSuccess, showError } = useToast();
   const router = useRouter();
   const fetchPricing = useCallback(async () => {
-    if (!dailyMinutes) return;
+    // Solo pedir precios cuando el formulario está abierto
+    if (!isOpen || !dailyMinutes) return;
 
     try {
       const response = await calculatePricing({
@@ -30,7 +31,7 @@ export default function AdForm({ isOpen, onClose, onSubmit, onRedirecting }) {
       console.error("Error fetching pricing:", error);
       setPricingData(null);
     }
-  }, [dailyMinutes]);
+  }, [isOpen, dailyMinutes]);
 
   useEffect(() => {
     fetchPricing();
