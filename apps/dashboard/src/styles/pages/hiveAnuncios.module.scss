@@ -78,11 +78,14 @@ $mono: "JetBrains Mono", ui-monospace, monospace;
 
 .kpis {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 12px;
   margin-bottom: 16px;
 
-  @media (max-width: 700px) {
+  @media (max-width: 1000px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  @media (max-width: 560px) {
     grid-template-columns: 1fr;
   }
 }
@@ -750,4 +753,36 @@ $mono: "JetBrains Mono", ui-monospace, monospace;
   width: 100%;
   min-width: 0;
   box-sizing: border-box;
+}
+
+// Tarjetas de números como acceso directo
+.kpiLink {
+  border: 1px solid transparent;
+  text-align: left;
+  cursor: pointer;
+  font: inherit;
+  position: relative;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+
+  &:hover {
+    border-color: #e3dccf;
+    box-shadow: 0 4px 14px rgba(34, 38, 42, 0.08);
+  }
+  &:focus-visible {
+    outline: 2px solid $ambar;
+    outline-offset: 2px;
+  }
+}
+
+.kpiOn {
+  border-color: $ambar;
+  box-shadow: 0 0 0 3px rgba(245, 166, 35, 0.18);
+}
+
+.kpiGo {
+  position: absolute;
+  right: 14px;
+  top: 14px;
+  font-size: 12px;
+  color: $acero;
 }

@@ -42,7 +42,7 @@ export default function BusinessFormStage2({
       </div>
 
       <LicenseFields
-        title="martillero responsable"
+        title="Martillero responsable"
         description="Toda inmobiliaria declara al martillero que firma. El equipo de hive lo verifica antes de aprobar la cuenta."
         formData={formData}
         onInputChange={onInputChange}

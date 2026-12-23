@@ -46,7 +46,7 @@ export default async function NotificationsPage() {
       </div>
 
       <div className={styles.mainContent}>
-        <h1 className={styles.mobileTitle}>notificaciones</h1>
+        <h1 className={styles.mobileTitle}>Notificaciones</h1>
         {loadFailed ? (
           <SectionError title="No pudimos traer tus notificaciones" />
         ) : (

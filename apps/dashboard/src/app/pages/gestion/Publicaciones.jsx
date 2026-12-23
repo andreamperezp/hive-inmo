@@ -357,7 +357,7 @@ const GestionPublicacionesPage = () => {
     <div>
       <div className={styles.headerRow}>
         <div className={styles.headerTitle}>
-          <h2 className={styles.titleGestion}>publicaciones</h2>
+          <h2 className={styles.titleGestion}>Publicaciones</h2>
           <p className={styles.headerDesc}>Todo lo que se publica en la red. Revisá reportes y bloqueá lo que no corresponde.</p>
         </div>
         <div className={styles.filtersRow}>

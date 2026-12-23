@@ -12,6 +12,7 @@ const FILTERS = [
   { key: "scheduled", label: "Programados" },
   { key: "paused", label: "Pausados" },
   { key: "finished", label: "Finalizados" },
+  { key: "default", label: "Por defecto" },
 ];
 
 const STATUS = {
@@ -50,6 +51,7 @@ export default function Anuncios() {
   const [failed, setFailed] = useState(false);
   const [editing, setEditing] = useState(null); // null | "new" | anuncio
   const [extending, setExtending] = useState(false);
+  const [sort, setSort] = useState(null); // null | "impressions" | "clicks"
   const [slots, setSlots] = useState([]);
   const [meta, setMeta] = useState({ feedEveryOptions: [3, 5, 10], endingSoonDays: 3 });
   const [busyId, setBusyId] = useState(null);
@@ -110,8 +112,20 @@ export default function Anuncios() {
     );
   }
 
-  const items =
-    filter === "all" ? all : filter === "ending" ? all.filter((a) => a.endingSoon) : all.filter((a) => a.status === filter);
+  const defaults = slots.map((sl) => sl.default).filter(Boolean);
+  const filtered =
+    filter === "all"
+      ? all
+      : filter === "ending"
+        ? all.filter((a) => a.endingSoon)
+        : filter === "default"
+          ? defaults
+          : all.filter((a) => a.status === filter);
+  const items = sort ? [...filtered].sort((x, y) => (y[sort] || 0) - (x[sort] || 0)) : filtered;
+  const goTo = (f, s = null) => {
+    setFilter(f);
+    setSort(s);
+  };
   const edit = (ad, ext = false) => {
     setExtending(ext);
     setEditing(ad);
@@ -121,7 +135,7 @@ export default function Anuncios() {
     <section className={styles.page}>
       <header className={styles.head}>
         <div>
-          <h2 className={styles.title}>anuncios</h2>
+          <h2 className={styles.title}>Anuncios</h2>
           <p className={styles.subtitle}>
             Anuncios de intercambio. Se prenden y apagan solos según su fecha y hora.
           </p>
@@ -142,63 +156,38 @@ export default function Anuncios() {
             </b>{" "}
             Cuando terminen, su espacio vuelve al anuncio por defecto.
           </span>
-          <button type="button" className={styles.link} onClick={() => setFilter("ending")}>
+          <button type="button" className={styles.link} onClick={() => goTo("ending")}>
             Ver cuáles
           </button>
         </div>
       )}
 
-      {slots.length > 0 && (
-        <>
-          <h3 className={styles.sectionTitle}>espacios</h3>
-          <div className={styles.slots}>
-            {slots.map((sl) => {
-              const first = sl.active[0];
-              const ending = sl.active.find((a) => a.endingSoon);
-              return (
-                <div key={sl.placement} className={styles.slotCard}>
-                  <small>{sl.placement === "feed" ? `Feed · cada ${sl.feedEvery} publicaciones` : SLOT_INFO[sl.placement]?.name}</small>
-                  <b>{sl.size}</b>
-                  <div className={styles.slotNow}>
-                    <img src={adImg(first?.imageUrl || sl.default?.imageUrl)} alt="" />
-                    <span>
-                      {sl.active.length > 1
-                        ? `${sl.active.length} activos, rotan`
-                        : first
-                          ? `${first.advertiser} · hasta ${fmtDateTime(first.endsAt)}`
-                          : `${sl.default?.title || "Anuncio de hive"} (por defecto)`}
-                    </span>
-                  </div>
-                  {ending && <span className={`${styles.status} ${styles.ending}`}>{endingLabel(ending.endingSoon)}</span>}
-                  <div className={styles.slotDef}>
-                    Por defecto: <u>{sl.default?.title || "—"}</u> ·{" "}
-                    {sl.default && (
-                      <button type="button" className={styles.link} onClick={() => edit(sl.default)}>
-                        Cambiar
-                      </button>
-                    )}
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-          <h3 className={styles.sectionTitle}>todos los anuncios</h3>
-        </>
-      )}
-
+      {/* Cada número es un acceso directo a la lista filtrada u ordenada */}
       <div className={styles.kpis}>
-        <div className={styles.kpi}>
-          <small>Activos ahora</small>
-          <div>{fmtNum(counts.active)}</div>
-        </div>
-        <div className={styles.kpi}>
-          <small>Vistas este mes</small>
-          <div>{fmtNum(month.impressions)}</div>
-        </div>
-        <div className={styles.kpi}>
-          <small>Clics este mes</small>
-          <div>{fmtNum(month.clicks)}</div>
-        </div>
+        {[
+          { key: "active", label: "Activos ahora", value: counts.active, go: () => goTo("active") },
+          { key: "ending", label: "Por terminar", value: counts.endingSoon, go: () => goTo("ending") },
+          { key: "views", label: "Vistas este mes", value: month.impressions, go: () => goTo("all", "impressions") },
+          { key: "clicks", label: "Clics este mes", value: month.clicks, go: () => goTo("all", "clicks") },
+        ].map((k) => (
+          <button
+            key={k.key}
+            type="button"
+            className={`${styles.kpi} ${styles.kpiLink} ${
+              (k.key === "active" && filter === "active") ||
+              (k.key === "ending" && filter === "ending") ||
+              (k.key === "views" && sort === "impressions") ||
+              (k.key === "clicks" && sort === "clicks")
+                ? styles.kpiOn
+                : ""
+            }`}
+            onClick={k.go}
+          >
+            <small>{k.label}</small>
+            <div>{fmtNum(k.value)}</div>
+            <span className={styles.kpiGo}>{k.key === "views" || k.key === "clicks" ? "Ordenar →" : "Ver →"}</span>
+          </button>
+        ))}
       </div>
 
       <div className={styles.chips}>
@@ -207,10 +196,10 @@ export default function Anuncios() {
             key={f.key}
             type="button"
             className={`${styles.chip} ${filter === f.key ? styles.chipOn : ""}`}
-            onClick={() => setFilter(f.key)}
+            onClick={() => goTo(f.key)}
           >
             {f.label}
-            {filter === f.key ? ` · ${f.key === "all" ? counts.all || 0 : f.key === "ending" ? counts.endingSoon || 0 : counts[f.key] || 0}` : ""}
+            {filter === f.key ? ` · ${f.key === "all" ? counts.all || 0 : f.key === "ending" ? counts.endingSoon || 0 : f.key === "default" ? defaults.length : counts[f.key] || 0}` : ""}
           </button>
         ))}
       </div>
@@ -226,7 +215,7 @@ export default function Anuncios() {
         </div>
       ) : items.length === 0 ? (
         <div className={styles.empty}>
-          {filter === "all" ? "Todavía no hay anuncios. Creá el primero con “Nuevo anuncio”." : "No hay anuncios en este estado."}
+          {filter === "all" ? "Todavía no hay anuncios. Creá el primero con “Nuevo anuncio”." : filter === "ending" ? "Ningún anuncio termina en los próximos días." : "No hay anuncios en este estado."}
         </div>
       ) : (
         <div className={styles.tableWrap}>
@@ -258,10 +247,12 @@ export default function Anuncios() {
                       <div className={styles.muted}>{ad.advertiser}</div>
                     </td>
                     <td className={styles.muted}>{SLOT_INFO[ad.placement]?.short || ad.placement}</td>
-                    <td className={styles.mono}>{fmtDateTime(ad.startsAt)}</td>
-                    <td className={styles.mono}>{fmtDateTime(ad.endsAt)}</td>
+                    <td className={styles.mono}>{fmtDateTime(ad.startsAt) || "—"}</td>
+                    <td className={styles.mono}>{ad.isDefault ? "Siempre" : fmtDateTime(ad.endsAt)}</td>
                     <td>
-                      {ad.endingSoon ? (
+                      {ad.isDefault ? (
+                        <span className={`${styles.status} ${styles.finished}`}>Por defecto</span>
+                      ) : ad.endingSoon ? (
                         <span className={`${styles.status} ${styles.ending}`}>{endingLabel(ad.endingSoon)}</span>
                       ) : (
                         <span className={`${styles.status} ${styles[st.cls]}`}>{st.label}</span>
@@ -272,14 +263,14 @@ export default function Anuncios() {
                     <td className={styles.mono}>{ad.ctr === null ? "—" : `${String(ad.ctr).replace(".", ",")}%`}</td>
                     <td className={styles.actions}>
                       <button type="button" className={styles.link} onClick={() => edit(ad)}>
-                        Editar
+                        {ad.isDefault ? "Cambiar" : "Editar"}
                       </button>
-                      {(ad.endingSoon || ad.status === "finished") && (
+                      {!ad.isDefault && (ad.endingSoon || ad.status === "finished") && (
                         <button type="button" className={styles.link} onClick={() => edit(ad, true)}>
                           Extender
                         </button>
                       )}
-                      {ad.status !== "finished" && !ad.endingSoon && (
+                      {!ad.isDefault && ad.status !== "finished" && !ad.endingSoon && (
                         <button
                           type="button"
                           className={styles.link}

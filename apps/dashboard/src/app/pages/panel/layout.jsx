@@ -20,9 +20,9 @@ const PanelLayout = () => {
     const currentSegment = pathSegments[1]; // ['gestion', '<current>']
 
     const titleMap = {
-      publicaciones: "publicaciones",
-      planes: "planes y pagos",
-      usuarios: "usuarios",
+      publicaciones: "Publicaciones",
+      planes: "Planes y pagos",
+      usuarios: "Usuarios",
     };
 
     return titleMap[currentSegment] || "";

@@ -182,7 +182,7 @@ export default function AdForm({ ad, slots = [], feedEveryOptions = [3, 5, 10], 
       <header className={styles.head}>
         <div>
           <h2 className={styles.title}>
-            {isDefault ? "anuncio por defecto" : extend ? "extender anuncio" : isEdit ? "editar anuncio" : "nuevo anuncio"}
+            {isDefault ? "Anuncio por defecto" : extend ? "Extender anuncio" : isEdit ? "Editar anuncio" : "Nuevo anuncio"}
           </h2>
           <p className={styles.subtitle}>
             {isDefault
@@ -301,7 +301,7 @@ export default function AdForm({ ad, slots = [], feedEveryOptions = [3, 5, 10], 
         <aside className={styles.preview}>
           <div className={styles.pickHead}>
             <div>
-              <h3 className={styles.previewTitle}>{isDefault ? "dónde se muestra" : "¿dónde se muestra?"}</h3>
+              <h3 className={styles.previewTitle}>{isDefault ? "Dónde se muestra" : "¿Dónde se muestra?"}</h3>
               {!isDefault && <small className={styles.muted}>Tocá un espacio de la página para elegirlo.</small>}
             </div>
             <div className={styles.previewTabs}>

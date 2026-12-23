@@ -26,7 +26,8 @@ ni nombre, ni logo, ni colores, ni textos. Todo el trabajo y la comunicación so
 - Radio de tarjetas/botones/inputs: 14px. Easing: `$ease-hive`.
 - Logos en `apps/front/public/images/brand/` (horizontal, isotipo, versiones negativas para fondo oscuro, PNG para PDFs).
 - Botones: `variant="accent"` (ámbar, CTA principal), `default` (carbón), `outline-light` (secundario sobre fondo carbón).
-- Tono de voz: directo y sin humo, sobrio, entre pares. Voseo ("Ingresá"). Títulos en minúscula, nada de MAYÚSCULAS gritadas.
+- Tono de voz: directo y sin humo, sobrio, entre pares. Voseo ("Ingresá"). Títulos con mayúscula inicial y el resto en minúscula ("Nuevo anuncio"), nada de MAYÚSCULAS gritadas.
+- Tarjetas con números o resúmenes (widgets): siempre son un acceso directo clicable a la lista filtrada u ordenada que resumen.
 
 ## Correr la web contra un entorno de prueba
 - Copiar `apps/front/.env.test.example` como `apps/front/.env.local` y reiniciar `npm run dev`.

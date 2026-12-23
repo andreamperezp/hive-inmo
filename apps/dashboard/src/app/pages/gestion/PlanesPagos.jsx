@@ -404,7 +404,7 @@ const GestionPlanesPagosPage = () => {
     <div className={pageStyles.container}>
       <div className={styles.headerRow}>
         <div className={styles.headerTitle}>
-          <h2 className={styles.titleGestion}>planes y pagos</h2>
+          <h2 className={styles.titleGestion}>Planes y pagos</h2>
           <p className={styles.headerDesc}>Planes, precios e historial de pagos.</p>
         </div>
         <div className={pageStyles.filtersRow}>

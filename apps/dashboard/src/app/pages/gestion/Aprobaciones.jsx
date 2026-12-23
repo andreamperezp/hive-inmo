@@ -93,7 +93,7 @@ export default function Aprobaciones() {
 
   return (
     <section className={styles.page}>
-      <h1 className={styles.title}>aprobación de cuentas</h1>
+      <h1 className={styles.title}>Aprobación de cuentas</h1>
       <p className={styles.subtitle}>
         Revisá los datos y la matrícula antes de aprobar. Al aprobar, la cuenta
         queda habilitada y recibe la insignia de verificada.

@@ -438,7 +438,7 @@ const GestionUsuariosPage = () => {
     <div>
       <div className={styles.headerRow}>
         <div className={styles.headerTitle}>
-          <h2 className={styles.titleGestion}>usuarios</h2>
+          <h2 className={styles.titleGestion}>Usuarios</h2>
           <p className={styles.headerDesc}>Todas las cuentas de la red. Buscá, revisá advertencias o bloqueá.</p>
         </div>
         <div className={userStyles.filtersRow}>

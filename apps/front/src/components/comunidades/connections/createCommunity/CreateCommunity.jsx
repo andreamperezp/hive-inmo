@@ -184,7 +184,7 @@ export const CreateCommunity = ({ onClose, isOpen = true }) => {
     <Modal
       isOpen={isOpen}
       onClose={onClose}
-      title="nueva comunidad"
+      title="Nueva comunidad"
       size="large"
       closeOnOverlayClick={true}
       showCloseButton={true}

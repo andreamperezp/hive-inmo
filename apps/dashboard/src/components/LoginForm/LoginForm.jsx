@@ -83,7 +83,7 @@ const LoginForm = () => {
         <img className={styles.logo} src={logoNegativo} alt="hive" width={150} height={40} />
         <div className={styles.intro}>
           <span className={styles.kicker}>Panel de administración</span>
-          <h1 className={styles.title}>todo lo que pasa en hive, en un solo lugar.</h1>
+          <h1 className={styles.title}>Todo lo que pasa en hive, en un solo lugar.</h1>
           <p className={styles.subtitle}>Herramientas para el equipo: revisá cuentas, cargá anuncios y cuidá la comunidad.</p>
           <ul className={styles.features}>
             {FEATURES.map((f) => (
@@ -108,7 +108,7 @@ const LoginForm = () => {
             <i aria-hidden="true" />
             Solo equipo de hive
           </span>
-          <h2 className={styles.formTitle}>ingresá al panel</h2>
+          <h2 className={styles.formTitle}>Ingresá al panel</h2>
           <p className={styles.formSubtitle}>Usá tu cuenta de administrador.</p>
 
           <form onSubmit={handleSubmit} className={styles.form} noValidate>
