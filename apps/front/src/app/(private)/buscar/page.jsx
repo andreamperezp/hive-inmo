@@ -234,7 +234,7 @@ export default async function SearchPage({ searchParams }) {
 
       if (filteredCompanies.length > 0) {
         cards.push({
-          title: "Empresas",
+          title: "Inmobiliarias",
           typeLabel: "empresas",
           count: filteredCompanies.length,
           items: transformCompaniesData(filteredCompanies),

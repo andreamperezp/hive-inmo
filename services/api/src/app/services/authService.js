@@ -290,8 +290,8 @@ class AuthService {
     _getRoleDisplayName(roleKey) {
         const roleNames = {
             persona: 'Persona',
-            empresa: 'Empresa',
-            parque_industrial: 'Parque Industrial',
+            empresa: 'Inmobiliaria',
+            parque_industrial: 'Inmobiliaria',
             super_admin: 'Administrador'
         };
         return roleNames[roleKey] || 'Usuario';

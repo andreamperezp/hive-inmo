@@ -47,9 +47,9 @@ export default function ContactRequestsList() {
               }`.trim(),
         role:
           request.sender.role.key === "empresa"
-            ? "Empresa"
+            ? "Inmobiliaria"
             : request.sender.role.key === "parque_industrial"
-            ? "Parque Industrial"
+            ? "Inmobiliaria"
             : "Persona",
         avatar: request.sender.avatarUrl,
         bannerUrl: request.sender.bannerUrl || null,
@@ -95,9 +95,9 @@ export default function ContactRequestsList() {
               }`.trim(),
         role:
           request.sender.role.key === "empresa"
-            ? "Empresa"
+            ? "Inmobiliaria"
             : request.sender.role.key === "parque_industrial"
-            ? "Parque Industrial"
+            ? "Inmobiliaria"
             : "Persona",
         avatar: request.sender.avatarUrl,
         bannerUrl: request.sender.bannerUrl || null,

@@ -38,7 +38,7 @@ const UserProfile = async ({style = {}, showInMobile = false, showContacts = fal
           </Link>
         </h3>
         <p className={styles.userSubtitle}>
-          {user?.roleKey === 'persona' ? "Persona" : user?.roleKey === 'empresa' ? "Empresa" : user?.roleKey === 'parque_industrial' ? "Parque Industrial" : "Administrador"}
+          {user?.roleKey === 'persona' ? "Persona" : user?.roleKey === 'empresa' ? "Inmobiliaria" : user?.roleKey === 'parque_industrial' ? "Inmobiliaria" : "Administrador"}
         </p>
         {showContacts && (
           <div className={styles.contacts}>

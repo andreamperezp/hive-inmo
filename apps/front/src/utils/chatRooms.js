@@ -5,7 +5,7 @@ export const SUPPORT_ROLE = "super_admin";
 
 export const ROLE_LABELS = {
   persona: "Persona",
-  empresa: "Empresa",
+  empresa: "Inmobiliaria",
   parque_industrial: "Parque",
 };
 

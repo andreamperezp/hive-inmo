@@ -57,9 +57,9 @@ export default function ContactSuggestionCard({
       : `${firstName} ${lastName ?? ""}`.trim();
   const roleDisplay =
     role.key === "empresa"
-      ? "Empresa"
+      ? "Inmobiliaria"
       : role.key === "parque_industrial"
-      ? "Parque Industrial"
+      ? "Inmobiliaria"
       : "Persona";
   const [isContactModalOpen, setIsContactModalOpen] = useState(false);
   const { showSuccess, showError } = useToast();

@@ -13,8 +13,8 @@ const UserCard = ({ user, onWarning, onBlockToggle, onDelete }) => {
   const toDisplayAccountType = (key) => {
     const map = {
       persona: "Persona",
-      empresa: "Empresa",
-      parque_industrial: "Parque Industrial",
+      empresa: "Inmobiliaria",
+      parque_industrial: "Inmobiliaria",
     };
     return map[key] || "Persona";
   };

@@ -45,8 +45,8 @@ const toDisplayAccountType = (key) => {
   if (!key) return "Persona";
   const map = {
     persona: "Persona",
-    empresa: "Empresa",
-    parque_industrial: "Parque Industrial",
+    empresa: "Inmobiliaria",
+    parque_industrial: "Inmobiliaria",
   };
   return map[key] || "Persona";
 };
@@ -54,8 +54,7 @@ const toDisplayAccountType = (key) => {
 const roleOptions = [
   { value: "", label: "Tipo de cuenta" },
   { value: "persona", label: "Persona" },
-  { value: "empresa", label: "Empresa" },
-  { value: "parque_industrial", label: "Parque Industrial" },
+  { value: "empresa", label: "Inmobiliaria" },
 ];
 
 const transformRequest = (request) => {

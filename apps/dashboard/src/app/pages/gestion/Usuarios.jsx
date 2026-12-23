@@ -39,7 +39,6 @@ const roleOptions = [
   { value: "", label: "Todos" },
   { value: "persona", label: "Persona" },
   { value: "empresa", label: "Inmobiliaria" },
-  { value: "parque_industrial", label: "Parque Industrial" },
 ];
 
 // const sectorOptions = [
@@ -54,7 +53,7 @@ const toDisplayAccountType = (key) => {
   const map = {
     persona: "Persona",
     empresa: "Inmobiliaria",
-    parque_industrial: "Parque Industrial",
+    parque_industrial: "Inmobiliaria",
   };
   return map[key] || "Persona";
 };

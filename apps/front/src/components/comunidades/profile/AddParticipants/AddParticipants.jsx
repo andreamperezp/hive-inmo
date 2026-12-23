@@ -40,7 +40,7 @@ export default function AddParticipants({ communityId }) {
         contact.role?.key === "empresa"
           ? contact.firstName
           : `${contact.firstName} ${contact.lastName ?? ""}`.trim(),
-      role: contact.role?.key === "empresa" ? "Empresa" : "Persona",
+      role: contact.role?.key === "empresa" ? "Inmobiliaria" : "Persona",
       avatar: contact.avatarUrl,
       bannerImage: contact.bannerUrl || null,
       province: contact.province,

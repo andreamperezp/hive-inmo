@@ -86,7 +86,7 @@ export default function ContactModal({
 
   const getCompanyInfo = () => {
     if (contact.company) return contact.company;
-    if (contact.role?.key === "parque_industrial") return "Parque Industrial";
+    if (contact.role?.key === "parque_industrial") return "Inmobiliaria";
     return null;
   };
 

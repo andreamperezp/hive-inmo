@@ -62,7 +62,7 @@ export default function ContactCard({ id, name, role, avatar, onSendMessage, onD
 
         <Link href={`/perfil/${id}`} className={styles.contactInfo}>
           <h3 className={styles.name}>{name}</h3>
-          <p className={styles.role}>{role === 'parque_industrial' ? 'Parque Industrial' : role === 'empresa' ? 'Empresa' : 'Persona'}</p>
+          <p className={styles.role}>{role === 'parque_industrial' ? 'Inmobiliaria' : role === 'empresa' ? 'Inmobiliaria' : 'Persona'}</p>
         </Link>
         
         <div className={styles.actionButtons}>
@@ -97,7 +97,7 @@ export default function ContactCard({ id, name, role, avatar, onSendMessage, onD
           </div>
           <div className={styles.mobileContactInfo}>
             <h3 className={styles.mobileName}>{name}</h3>
-            <p className={styles.mobileRole}>{role === 'parque_industrial' ? 'Parque Industrial' : role === 'empresa' ? 'Empresa' : 'Persona'}</p>
+            <p className={styles.mobileRole}>{role === 'parque_industrial' ? 'Inmobiliaria' : role === 'empresa' ? 'Inmobiliaria' : 'Persona'}</p>
           </div>
         </Link>
         

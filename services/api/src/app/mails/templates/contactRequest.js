@@ -17,15 +17,15 @@ export const contactRequestTemplate = (
 ) => {
   const roleText =
     senderRole === "empresa"
-      ? "Empresa"
+      ? "Inmobiliaria"
       : senderRole === "parque_industrial"
-      ? "Parque Industrial"
+      ? "Inmobiliaria"
       : "Usuario";
   const verifiedText =
     senderRole === "empresa"
-      ? "Empresa verificada"
+      ? "Inmobiliaria verificada"
       : senderRole === "parque_industrial"
-      ? "Parque verificado"
+      ? "Inmobiliaria verificada"
       : "Usuario verificado";
 
   return `

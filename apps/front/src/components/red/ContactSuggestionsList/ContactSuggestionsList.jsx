@@ -84,7 +84,7 @@ export default function ContactSuggestionsList({ forceEmpty = false }) {
         suggestion.role.key === "empresa"
           ? suggestion.firstName
           : `${suggestion.firstName} ${suggestion.lastName ?? ""}`.trim();
-      const role = suggestion.role.key === "empresa" ? "Empresa" : "Persona";
+      const role = suggestion.role.key === "empresa" ? "Inmobiliaria" : "Persona";
 
       return (
         name.toLowerCase().includes(searchTerm.toLowerCase()) ||

@@ -18,15 +18,15 @@ export const communityJoinRequestTemplate = (
 ) => {
   const roleText =
     userRole === "empresa"
-      ? "Empresa"
+      ? "Inmobiliaria"
       : userRole === "parque_industrial"
-      ? "Parque Industrial"
+      ? "Inmobiliaria"
       : "Usuario";
   const verifiedText =
     userRole === "empresa"
-      ? "Empresa verificada"
+      ? "Inmobiliaria verificada"
       : userRole === "parque_industrial"
-      ? "Parque verificado"
+      ? "Inmobiliaria verificada"
       : "Usuario verificado";
 
   return `
