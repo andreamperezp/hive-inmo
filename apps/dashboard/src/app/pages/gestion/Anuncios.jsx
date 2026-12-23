@@ -2,10 +2,12 @@ import React, { useCallback, useEffect, useState } from "react";
 import styles from "@/styles/pages/hiveAnuncios.module.scss";
 import { listAds, setAdPaused } from "@/services/hiveAds";
 import { useToast } from "@/contexts/ToastContext";
-import AdForm from "./AdForm";
+import AdForm, { adImg } from "./AdForm";
+import { SLOT_INFO } from "@/components/gestion/anuncios/PagePicker/PagePicker";
 
 const FILTERS = [
   { key: "all", label: "Todos" },
+  { key: "ending", label: "Por terminar" },
   { key: "active", label: "Activos" },
   { key: "scheduled", label: "Programados" },
   { key: "paused", label: "Pausados" },
@@ -19,9 +21,23 @@ const STATUS = {
   finished: { label: "Finalizado", cls: "finished" },
 };
 
-const PLACEMENT = { feed: "En el feed", sidebar: "Banner lateral" };
-
-const fmtDay = (d) => (d ? `${d.slice(8, 10)}/${d.slice(5, 7)}/${d.slice(2, 4)}` : "");
+// Fecha y hora en Argentina: 23/12/26 09:00
+const fmtDateTime = (d) => {
+  if (!d) return "";
+  const parts = new Intl.DateTimeFormat("es-AR", {
+    timeZone: "America/Argentina/Buenos_Aires",
+    day: "2-digit",
+    month: "2-digit",
+    year: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false,
+  }).formatToParts(new Date(d));
+  const g = (t) => parts.find((p) => p.type === t)?.value || "";
+  return `${g("day")}/${g("month")}/${g("year")} ${g("hour")}:${g("minute")}`;
+};
+const endingLabel = (e) =>
+  !e ? "" : e.hours ? `Termina en ${e.hours} ${e.hours === 1 ? "hora" : "horas"}` : `Termina en ${e.days} ${e.days === 1 ? "día" : "días"}`;
 const fmtNum = (n) => Number(n || 0).toLocaleString("es-AR");
 
 export default function Anuncios() {
@@ -33,6 +49,9 @@ export default function Anuncios() {
   const [loading, setLoading] = useState(true);
   const [failed, setFailed] = useState(false);
   const [editing, setEditing] = useState(null); // null | "new" | anuncio
+  const [extending, setExtending] = useState(false);
+  const [slots, setSlots] = useState([]);
+  const [meta, setMeta] = useState({ feedEveryOptions: [3, 5, 10], endingSoonDays: 3 });
   const [busyId, setBusyId] = useState(null);
 
   const load = useCallback(async () => {
@@ -43,6 +62,8 @@ export default function Anuncios() {
       setAll(res.data || []);
       setCounts(res.counts || {});
       setMonth(res.month || { impressions: 0, clicks: 0 });
+      setSlots(res.slots || []);
+      setMeta({ feedEveryOptions: res.feedEveryOptions || [3, 5, 10], endingSoonDays: res.endingSoonDays || 3 });
     } catch {
       setFailed(true);
     } finally {
@@ -71,17 +92,30 @@ export default function Anuncios() {
     return (
       <AdForm
         ad={editing === "new" ? null : editing}
-        onCancel={() => setEditing(null)}
+        slots={slots}
+        feedEveryOptions={meta.feedEveryOptions}
+        endingSoonDays={meta.endingSoonDays}
+        extend={extending}
+        onCancel={() => {
+          setEditing(null);
+          setExtending(false);
+        }}
         onSaved={async (msg) => {
           showSuccess(msg);
           setEditing(null);
+          setExtending(false);
           await load();
         }}
       />
     );
   }
 
-  const items = filter === "all" ? all : all.filter((a) => a.status === filter);
+  const items =
+    filter === "all" ? all : filter === "ending" ? all.filter((a) => a.endingSoon) : all.filter((a) => a.status === filter);
+  const edit = (ad, ext = false) => {
+    setExtending(ext);
+    setEditing(ad);
+  };
 
   return (
     <section className={styles.page}>
@@ -89,13 +123,68 @@ export default function Anuncios() {
         <div>
           <h2 className={styles.title}>anuncios</h2>
           <p className={styles.subtitle}>
-            Cargá los anuncios de intercambio. Se muestran solos entre la fecha de inicio y la de fin.
+            Anuncios de intercambio. Se prenden y apagan solos según su fecha y hora.
           </p>
         </div>
         <button type="button" className={styles.primary} onClick={() => setEditing("new")}>
           + Nuevo anuncio
         </button>
       </header>
+
+      {counts.endingSoon > 0 && (
+        <div className={styles.alert} role="status">
+          ⏳
+          <span>
+            <b>
+              {counts.endingSoon === 1
+                ? `1 anuncio termina en los próximos ${meta.endingSoonDays} días.`
+                : `${counts.endingSoon} anuncios terminan en los próximos ${meta.endingSoonDays} días.`}
+            </b>{" "}
+            Cuando terminen, su espacio vuelve al anuncio por defecto.
+          </span>
+          <button type="button" className={styles.link} onClick={() => setFilter("ending")}>
+            Ver cuáles
+          </button>
+        </div>
+      )}
+
+      {slots.length > 0 && (
+        <>
+          <h3 className={styles.sectionTitle}>espacios</h3>
+          <div className={styles.slots}>
+            {slots.map((sl) => {
+              const first = sl.active[0];
+              const ending = sl.active.find((a) => a.endingSoon);
+              return (
+                <div key={sl.placement} className={styles.slotCard}>
+                  <small>{sl.placement === "feed" ? `Feed · cada ${sl.feedEvery} publicaciones` : SLOT_INFO[sl.placement]?.name}</small>
+                  <b>{sl.size}</b>
+                  <div className={styles.slotNow}>
+                    <img src={adImg(first?.imageUrl || sl.default?.imageUrl)} alt="" />
+                    <span>
+                      {sl.active.length > 1
+                        ? `${sl.active.length} activos, rotan`
+                        : first
+                          ? `${first.advertiser} · hasta ${fmtDateTime(first.endsAt)}`
+                          : `${sl.default?.title || "Anuncio de hive"} (por defecto)`}
+                    </span>
+                  </div>
+                  {ending && <span className={`${styles.status} ${styles.ending}`}>{endingLabel(ending.endingSoon)}</span>}
+                  <div className={styles.slotDef}>
+                    Por defecto: <u>{sl.default?.title || "—"}</u> ·{" "}
+                    {sl.default && (
+                      <button type="button" className={styles.link} onClick={() => edit(sl.default)}>
+                        Cambiar
+                      </button>
+                    )}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+          <h3 className={styles.sectionTitle}>todos los anuncios</h3>
+        </>
+      )}
 
       <div className={styles.kpis}>
         <div className={styles.kpi}>
@@ -121,7 +210,7 @@ export default function Anuncios() {
             onClick={() => setFilter(f.key)}
           >
             {f.label}
-            {filter === f.key ? ` · ${f.key === "all" ? counts.all || 0 : counts[f.key] || 0}` : ""}
+            {filter === f.key ? ` · ${f.key === "all" ? counts.all || 0 : f.key === "ending" ? counts.endingSoon || 0 : counts[f.key] || 0}` : ""}
           </button>
         ))}
       </div>
@@ -146,8 +235,9 @@ export default function Anuncios() {
               <tr>
                 <th />
                 <th>Anuncio</th>
-                <th>Ubicación</th>
-                <th>Fechas</th>
+                <th>Espacio</th>
+                <th>Inicio</th>
+                <th>Fin</th>
                 <th>Estado</th>
                 <th>Vistas</th>
                 <th>Clics</th>
@@ -161,27 +251,35 @@ export default function Anuncios() {
                 return (
                   <tr key={ad.id}>
                     <td>
-                      <img className={styles.thumb} src={ad.imageUrl} alt="" />
+                      <img className={styles.thumb} src={adImg(ad.imageUrl)} alt="" />
                     </td>
                     <td>
                       <b>{ad.title}</b>
                       <div className={styles.muted}>{ad.advertiser}</div>
                     </td>
-                    <td className={styles.muted}>{PLACEMENT[ad.placement]}</td>
-                    <td className={styles.mono}>
-                      {fmtDay(ad.startsAt)} → {fmtDay(ad.endsAt)}
-                    </td>
+                    <td className={styles.muted}>{SLOT_INFO[ad.placement]?.short || ad.placement}</td>
+                    <td className={styles.mono}>{fmtDateTime(ad.startsAt)}</td>
+                    <td className={styles.mono}>{fmtDateTime(ad.endsAt)}</td>
                     <td>
-                      <span className={`${styles.status} ${styles[st.cls]}`}>{st.label}</span>
+                      {ad.endingSoon ? (
+                        <span className={`${styles.status} ${styles.ending}`}>{endingLabel(ad.endingSoon)}</span>
+                      ) : (
+                        <span className={`${styles.status} ${styles[st.cls]}`}>{st.label}</span>
+                      )}
                     </td>
                     <td className={styles.mono}>{fmtNum(ad.impressions)}</td>
                     <td className={styles.mono}>{fmtNum(ad.clicks)}</td>
                     <td className={styles.mono}>{ad.ctr === null ? "—" : `${String(ad.ctr).replace(".", ",")}%`}</td>
                     <td className={styles.actions}>
-                      <button type="button" className={styles.link} onClick={() => setEditing(ad)}>
+                      <button type="button" className={styles.link} onClick={() => edit(ad)}>
                         Editar
                       </button>
-                      {ad.status !== "finished" && (
+                      {(ad.endingSoon || ad.status === "finished") && (
+                        <button type="button" className={styles.link} onClick={() => edit(ad, true)}>
+                          Extender
+                        </button>
+                      )}
+                      {ad.status !== "finished" && !ad.endingSoon && (
                         <button
                           type="button"
                           className={styles.link}

@@ -52,3 +52,12 @@
     font-size: 12px;
   }
 }
+
+.tall {
+  margin-top: 16px;
+
+  .card img,
+  .placeholder {
+    aspect-ratio: 1 / 2;
+  }
+}

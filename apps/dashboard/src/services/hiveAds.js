@@ -1,4 +1,4 @@
-// Etapa 3: anuncios de intercambio cargados por el equipo (solo super_admin)
+// Anuncios de intercambio cargados por el equipo (solo super_admin)
 import { api } from "@/utils/api";
 
 const fail = (error, fallback) => {
@@ -49,4 +49,10 @@ export async function deleteAd(id) {
   } catch (error) {
     throw fail(error, "No pudimos eliminar el anuncio");
   }
+}
+
+// Cantidad de anuncios que terminan pronto (número del menú)
+export async function getEndingSoonCount() {
+  const { data } = await api.get("/admin/ads/ending-soon");
+  return Number(data?.count || 0);
 }

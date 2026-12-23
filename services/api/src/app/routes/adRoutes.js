@@ -14,6 +14,9 @@ const handle = (fn) => async (req, res, next) => {
             return res.status(422).json({ error: 'Validation Error', message: 'Revisá los campos marcados', fields: error.fields });
         }
         if (error.message === 'Ad not found') return res.status(404).json({ error: 'Not Found', message: error.message });
+        if (error.message === 'Default ad') {
+            return res.status(422).json({ error: 'Validation Error', message: 'El anuncio por defecto no se puede pausar ni eliminar: solo cambiarlo' });
+        }
         if (error.message === 'Invalid event') return res.status(422).json({ error: 'Validation Error', message: error.message });
         next(error);
     }
@@ -40,6 +43,9 @@ adminAdRoutes.use(authenticateToken);
 adminAdRoutes.use(requireRole(['super_admin']));
 adminAdRoutes.get('/', handle(async (req, res) => {
     res.status(200).json(await adService.list({ status: req.query.status }));
+}));
+adminAdRoutes.get('/ending-soon', handle(async (req, res) => {
+    res.status(200).json({ count: await adService.endingSoonCount() });
 }));
 adminAdRoutes.get('/:id', checkId, handle(async (req, res) => {
     res.status(200).json({ data: await adService.get(req.params.id) });

@@ -2,7 +2,7 @@
 
 import { serverApi } from "@/lib/api";
 
-const EMPTY = { feed: [], sidebar: [], feedEvery: 5 };
+const EMPTY = { feed: [], left: null, rightTop: null, rightBottom: null, feedEvery: 5 };
 
 // Anuncios vigentes cargados por el equipo de hive desde el panel.
 export async function getActiveAds() {

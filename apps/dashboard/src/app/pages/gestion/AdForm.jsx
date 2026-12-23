@@ -2,16 +2,46 @@ import React, { useMemo, useRef, useState } from "react";
 import styles from "@/styles/pages/hiveAnuncios.module.scss";
 import { createAd, updateAd, deleteAd } from "@/services/hiveAds";
 import { useToast } from "@/contexts/ToastContext";
+import { getAppUrl } from "@/utils/appUrl";
+import PagePicker, { SLOT_INFO } from "@/components/gestion/anuncios/PagePicker/PagePicker";
 
 const MAX_MB = 10;
 const TYPES = ["image/jpeg", "image/png", "image/webp"];
 
-const todayISO = () => new Date().toISOString().slice(0, 10);
-const plusDays = (iso, n) => {
-  const d = new Date(`${iso}T12:00:00`);
-  d.setDate(d.getDate() + n);
-  return d.toISOString().slice(0, 10);
+const DAY = 24 * 60 * 60 * 1000;
+// Fecha y hora para <input type="datetime-local"> (hora de esta computadora)
+const toLocalInput = (date) => {
+  if (!date) return "";
+  const d = new Date(date);
+  if (Number.isNaN(d.getTime())) return "";
+  const p = (n) => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`;
 };
+const startOfNextHour = () => {
+  const d = new Date();
+  d.setMinutes(0, 0, 0);
+  d.setHours(d.getHours() + 1);
+  return d;
+};
+const endOfDayIn = (from, days) => {
+  const d = new Date(from.getTime() + days * DAY);
+  d.setHours(23, 59, 0, 0);
+  return d;
+};
+// Cuánto tiempo va a estar activo, en palabras
+const durationText = (a, b) => {
+  const ms = new Date(b) - new Date(a);
+  if (!(ms > 0)) return "";
+  const totalHours = Math.round(ms / (60 * 60 * 1000));
+  const days = Math.floor(totalHours / 24);
+  const hours = totalHours % 24;
+  const parts = [];
+  if (days) parts.push(`${days} ${days === 1 ? "día" : "días"}`);
+  if (hours) parts.push(`${hours} ${hours === 1 ? "hora" : "horas"}`);
+  return parts.join(" y ") || "menos de 1 hora";
+};
+// Las imágenes por defecto viven en la web de hive
+export const adImg = (url) => (url && url.startsWith("/") ? `${getAppUrl()}${url}` : url);
 const domainOf = (url) => {
   try {
     return new URL(url).hostname.replace(/^www\./, "");
@@ -19,14 +49,6 @@ const domainOf = (url) => {
     return "";
   }
 };
-const initials = (name = "") =>
-  name
-    .split(/\s+/)
-    .filter((w) => w && !/^(de|del|la|las|los|el|y|e)$/i.test(w))
-    .slice(0, 2)
-    .map((w) => w[0]?.toUpperCase())
-    .join("") || "AD";
-
 const Field = ({ label, error, children, hint }) => (
   <label className={styles.field}>
     <span className={styles.label}>{label}</span>
@@ -36,25 +58,33 @@ const Field = ({ label, error, children, hint }) => (
   </label>
 );
 
-export default function AdForm({ ad, onCancel, onSaved }) {
+export default function AdForm({ ad, slots = [], feedEveryOptions = [3, 5, 10], endingSoonDays = 3, extend = false, onCancel, onSaved }) {
   const { showError } = useToast();
   const isEdit = !!ad;
+  const isDefault = !!ad?.isDefault;
+  const feedSlot = slots.find((sl) => sl.placement === "feed");
   const [form, setForm] = useState(() => ({
     placement: ad?.placement || "feed",
+    feedEvery: feedSlot?.feedEvery || 5,
     advertiser: ad?.advertiser || "",
     linkUrl: ad?.linkUrl || "",
     body: ad?.body || "",
     title: ad?.title || "",
     ctaText: ad?.ctaText || "Ver más",
-    startsAt: ad?.startsAt || todayISO(),
-    endsAt: ad?.endsAt || plusDays(todayISO(), 30),
+    startsAt: toLocalInput(ad?.startsAt || startOfNextHour()),
+    // "Extender": propone 7 días más desde el fin actual (o desde hoy si ya terminó)
+    endsAt: toLocalInput(
+      extend && ad?.endsAt
+        ? endOfDayIn(new Date(Math.max(new Date(ad.endsAt).getTime(), Date.now())), 7)
+        : ad?.endsAt || endOfDayIn(startOfNextHour(), 30)
+    ),
   }));
   const [image, setImage] = useState(null); // data URL nueva
   const [imageName, setImageName] = useState("");
   const [errors, setErrors] = useState({});
   const [saving, setSaving] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
-  const [previewTab, setPreviewTab] = useState("desktop");
+  const [device, setDevice] = useState("desktop");
   const fileRef = useRef(null);
 
   const set = (k) => (e) => {
@@ -87,9 +117,14 @@ export default function AdForm({ ad, onCancel, onSaved }) {
     if (!form.title.trim()) er.title = "Requerido";
     if (form.placement === "feed" && !form.body.trim()) er.body = "Requerido";
     if (!/^https?:\/\/\S+\.\S+/.test(form.linkUrl.trim())) er.linkUrl = "Tiene que empezar con http:// o https://";
-    if (!form.startsAt) er.startsAt = "Requerido";
-    if (!form.endsAt) er.endsAt = "Requerido";
-    if (form.startsAt && form.endsAt && form.endsAt < form.startsAt) er.endsAt = "Tiene que ser igual o posterior al inicio";
+    if (!isDefault) {
+      if (!form.startsAt) er.startsAt = "Requerido";
+      if (!form.endsAt) er.endsAt = "Requerido";
+      const a = new Date(form.startsAt);
+      const b = new Date(form.endsAt);
+      if (form.startsAt && form.endsAt && b <= a) er.endsAt = "Tiene que ser posterior al inicio";
+      else if (form.endsAt && b <= new Date()) er.endsAt = "Tiene que ser una fecha y hora futura";
+    }
     if (!isEdit && !image) er.image = "Requerida";
     return er;
   };
@@ -101,10 +136,19 @@ export default function AdForm({ ad, onCancel, onSaved }) {
     if (Object.keys(er).length) return;
     setSaving(true);
     try {
-      const payload = { ...form, ...(image ? { image } : {}) };
+      const { startsAt, endsAt, feedEvery, ...rest } = form;
+      const payload = {
+        ...rest,
+        ...(isDefault
+          ? form.placement === "feed"
+            ? { feedEvery }
+            : {}
+          : { startsAt: new Date(startsAt).toISOString(), endsAt: new Date(endsAt).toISOString() }),
+        ...(image ? { image } : {}),
+      };
       if (isEdit) await updateAd(ad.id, payload);
       else await createAd(payload);
-      onSaved(isEdit ? "Cambios guardados" : "Anuncio creado");
+      onSaved(isDefault ? "Anuncio por defecto actualizado" : isEdit ? "Cambios guardados" : "Anuncio creado");
     } catch (err) {
       if (err.fields) setErrors(err.fields);
       showError(err.message);
@@ -127,7 +171,7 @@ export default function AdForm({ ad, onCancel, onSaved }) {
   const preview = useMemo(
     () => ({
       ...form,
-      imageUrl: image || ad?.imageUrl || "",
+      imageUrl: image || adImg(ad?.imageUrl) || "",
       domain: domainOf(form.linkUrl),
     }),
     [form, image, ad]
@@ -137,31 +181,19 @@ export default function AdForm({ ad, onCancel, onSaved }) {
     <section className={styles.page}>
       <header className={styles.head}>
         <div>
-          <h2 className={styles.title}>{isEdit ? "editar anuncio" : "nuevo anuncio"}</h2>
-          <p className={styles.subtitle}>Completá los datos. A la derecha ves cómo lo van a ver los usuarios.</p>
+          <h2 className={styles.title}>
+            {isDefault ? "anuncio por defecto" : extend ? "extender anuncio" : isEdit ? "editar anuncio" : "nuevo anuncio"}
+          </h2>
+          <p className={styles.subtitle}>
+            {isDefault
+              ? `Se muestra en “${SLOT_INFO[form.placement]?.name}” cuando no hay otro anuncio vigente. Se puede cambiar, no eliminar.`
+              : "Elegí el lugar en la página de la derecha y completá los datos."}
+          </p>
         </div>
       </header>
 
       <div className={styles.formGrid}>
         <form className={styles.formCard} onSubmit={submit} noValidate>
-          <span className={styles.label}>¿Dónde se muestra?</span>
-          <div className={styles.segment}>
-            {[
-              { k: "feed", t: "En el feed", d: "Como una publicación, cada 5 posteos" },
-              { k: "sidebar", t: "Banner lateral", d: "Columna derecha, solo en computadora" },
-            ].map((o) => (
-              <button
-                key={o.k}
-                type="button"
-                className={`${styles.segOption} ${form.placement === o.k ? styles.segOn : ""}`}
-                onClick={() => setForm((f) => ({ ...f, placement: o.k }))}
-              >
-                <b>{o.t}</b>
-                <small>{o.d}</small>
-              </button>
-            ))}
-          </div>
-
           <div className={styles.two}>
             <Field label="Anunciante*" error={errors.advertiser}>
               <input className={styles.input} value={form.advertiser} onChange={set("advertiser")} maxLength={120} placeholder="Ej.: Escribanía Ruiz" />
@@ -202,23 +234,56 @@ export default function AdForm({ ad, onCancel, onSaved }) {
               }}
             >
               📷 Arrastrá o elegí una imagen · JPG, PNG o WEBP ·{" "}
-              {form.placement === "feed" ? "horizontal (1200 × 660 recomendado)" : "cuadrada (600 × 600 recomendado)"}
+              {SLOT_INFO[form.placement]?.imageHint}
               {imageName && <b className={styles.fileName}>{imageName} ✓</b>}
             </div>
             <input ref={fileRef} type="file" accept={TYPES.join(",")} hidden onChange={(e) => pickFile(e.target.files?.[0])} />
           </Field>
 
-          <div className={styles.two}>
-            <Field label="Fecha de inicio*" error={errors.startsAt}>
-              <input type="date" className={`${styles.input} ${styles.mono}`} value={form.startsAt} onChange={set("startsAt")} />
-            </Field>
-            <Field label="Fecha de fin*" error={errors.endsAt}>
-              <input type="date" className={`${styles.input} ${styles.mono}`} value={form.endsAt} min={form.startsAt} onChange={set("endsAt")} />
-            </Field>
-          </div>
+          {isDefault ? (
+            form.placement === "feed" && (
+              <Field label="En el feed, un anuncio cada">
+                <div className={styles.chips}>
+                  {feedEveryOptions.map((n) => (
+                    <button
+                      key={n}
+                      type="button"
+                      className={`${styles.chip} ${Number(form.feedEvery) === n ? styles.chipOn : ""}`}
+                      onClick={() => setForm((f) => ({ ...f, feedEvery: n }))}
+                    >
+                      {n} publicaciones
+                    </button>
+                  ))}
+                </div>
+              </Field>
+            )
+          ) : (
+            <>
+              <div className={styles.two}>
+                <Field label="Inicio*" error={errors.startsAt}>
+                  <input type="datetime-local" className={`${styles.input} ${styles.mono}`} value={form.startsAt} onChange={set("startsAt")} />
+                </Field>
+                <Field label="Fin*" error={errors.endsAt} hint={extend ? "Sumamos 7 días. Ajustalo si querés." : undefined}>
+                  <input type="datetime-local" className={`${styles.input} ${styles.mono}`} value={form.endsAt} min={form.startsAt} onChange={set("endsAt")} autoFocus={extend} />
+                </Field>
+              </div>
+              {durationText(form.startsAt, form.endsAt) && (
+                <p className={styles.durHint}>
+                  Activo {durationText(form.startsAt, form.endsAt)}. Te avisamos {endingSoonDays} días antes de que termine.
+                </p>
+              )}
+              <div className={styles.defBox}>
+                <b>Cuando termine</b>
+                <span>
+                  El espacio vuelve solo a su anuncio por defecto:{" "}
+                  <u>{slots.find((sl) => sl.placement === form.placement)?.default?.title || "anuncio de hive"}</u>
+                </span>
+              </div>
+            </>
+          )}
 
           <div className={styles.formFoot}>
-            {isEdit && (
+            {isEdit && !isDefault && (
               <button type="button" className={styles.danger} onClick={() => setConfirmDelete(true)} disabled={saving}>
                 Eliminar
               </button>
@@ -234,62 +299,47 @@ export default function AdForm({ ad, onCancel, onSaved }) {
         </form>
 
         <aside className={styles.preview}>
-          <h3 className={styles.previewTitle}>vista previa</h3>
-          {form.placement === "feed" ? (
-            <>
-              <div className={styles.previewTabs}>
-                {[
-                  { k: "desktop", t: "Computadora" },
-                  { k: "mobile", t: "Celular" },
-                ].map((t) => (
-                  <button
-                    key={t.k}
-                    type="button"
-                    className={`${styles.chip} ${previewTab === t.k ? styles.chipOn : ""}`}
-                    onClick={() => setPreviewTab(t.k)}
-                  >
-                    {t.t}
-                  </button>
-                ))}
-              </div>
-              <div className={previewTab === "mobile" ? styles.phone : ""}>
-                <article className={styles.spCard}>
-                  <div className={styles.spHead}>
-                    <div className={styles.spAvatar}>{initials(preview.advertiser)}</div>
-                    <div>
-                      <div className={styles.spName}>{preview.advertiser || "Anunciante"}</div>
-                      <div className={styles.spTag}>
-                        <i />
-                        Publicidad
-                      </div>
-                    </div>
-                  </div>
-                  <p className={styles.spBody}>{preview.body || "Texto de la publicación"}</p>
-                  <div className={styles.spMedia}>
-                    {preview.imageUrl ? <img src={preview.imageUrl} alt="" /> : <div className={styles.spPlaceholder}>Imagen del anuncio</div>}
-                  </div>
-                  <div className={styles.spCta}>
-                    <div>
-                      <b>{preview.title || "Título"}</b>
-                      {preview.domain && <small>{preview.domain}</small>}
-                    </div>
-                    <span>{preview.ctaText || "Ver más"}</span>
-                  </div>
-                </article>
-              </div>
-            </>
-          ) : (
-            <div className={styles.sbWrap}>
-              <div className={styles.sbLabel}>Publicidad</div>
-              <div className={styles.sbCard}>
-                {preview.imageUrl ? <img src={preview.imageUrl} alt="" /> : <div className={styles.sbPlaceholder}>Imagen del anuncio</div>}
-                <div className={styles.sbText}>
-                  <b>{preview.title || "Título"}</b>
-                  <span>{preview.advertiser || "Anunciante"}</span>
-                </div>
-              </div>
+          <div className={styles.pickHead}>
+            <div>
+              <h3 className={styles.previewTitle}>{isDefault ? "dónde se muestra" : "¿dónde se muestra?"}</h3>
+              {!isDefault && <small className={styles.muted}>Tocá un espacio de la página para elegirlo.</small>}
             </div>
-          )}
+            <div className={styles.previewTabs}>
+              {[
+                { k: "desktop", t: "Computadora" },
+                { k: "mobile", t: "Celular" },
+              ].map((t) => (
+                <button
+                  key={t.k}
+                  type="button"
+                  className={`${styles.chip} ${device === t.k ? styles.chipOn : ""}`}
+                  onClick={() => setDevice(t.k)}
+                >
+                  {t.t}
+                </button>
+              ))}
+            </div>
+          </div>
+          <PagePicker
+            device={device}
+            placement={form.placement}
+            locked={isDefault}
+            ad={preview}
+            feedEvery={isDefault && form.placement === "feed" ? form.feedEvery : feedSlot?.feedEvery || 5}
+            onPick={(k) => {
+              setForm((f) => ({ ...f, placement: k }));
+              setErrors((er) => ({ ...er, placement: undefined, body: undefined }));
+            }}
+          />
+          {!isDefault && (() => {
+            const others = (slots.find((sl) => sl.placement === form.placement)?.active || []).filter((x) => x.id !== ad?.id);
+            return others.length > 0 ? (
+              <p className={styles.hint}>
+                Ya {others.length === 1 ? "hay 1 anuncio activo" : `hay ${others.length} anuncios activos`} en este espacio: van rotando.
+              </p>
+            ) : null;
+          })()}
+          {errors.placement && <small className={styles.error}>{errors.placement}</small>}
         </aside>
       </div>
 

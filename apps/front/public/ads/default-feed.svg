@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="660" viewBox="0 0 1200 660">
+<rect width="1200" height="660" fill="#22262A"/>
+<circle cx="1110" cy="80" r="330" fill="none" stroke="#F5A623" stroke-opacity=".35" stroke-width="56"/>
+<rect x="96" y="90" width="150" height="34" rx="17" fill="#F5A623"/>
+<rect x="96" y="138" width="110" height="34" rx="17" fill="#F5A623"/>
+<text x="96" y="330" font-family="Plus Jakarta Sans, Inter, sans-serif" font-weight="800" font-size="92" fill="#FAF7F2">creá tu comunidad</text>
+<text x="96" y="400" font-family="Inter, sans-serif" font-size="38" fill="#FAF7F2" fill-opacity=".75">Juntá a los colegas de tu zona o de tu rubro.</text>
+<rect x="96" y="470" width="390" height="96" rx="28" fill="#F5A623"/>
+<text x="291" y="531" text-anchor="middle" font-family="Plus Jakarta Sans, Inter, sans-serif" font-weight="700" font-size="36" fill="#22262A">Ver comunidades</text>
+</svg>

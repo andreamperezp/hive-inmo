@@ -17,8 +17,31 @@ const USER_COLUMNS = {
     license_number: { type: DataTypes.STRING(40), allowNull: true },
 };
 
+// Anuncios v2: fechas con hora, 4 espacios y anuncio por defecto por espacio.
+async function ensureAdsSchema(sequelize, qi) {
+    let ads;
+    try {
+        ads = await qi.describeTable('ads');
+    } catch {
+        return; // la crea sync()
+    }
+    const TZ = 'America/Argentina/Buenos_Aires';
+    if (String(ads.starts_at?.type).toUpperCase() === 'DATE') {
+        await sequelize.query(`ALTER TABLE ads ALTER COLUMN starts_at TYPE TIMESTAMPTZ USING (starts_at::timestamp AT TIME ZONE '${TZ}')`);
+        await sequelize.query(`ALTER TABLE ads ALTER COLUMN ends_at TYPE TIMESTAMPTZ USING ((ends_at::timestamp + interval '23 hours 59 minutes') AT TIME ZONE '${TZ}')`);
+        console.log('🧱 ads: fechas con hora');
+    }
+    await sequelize.query('ALTER TABLE ads ALTER COLUMN starts_at DROP NOT NULL');
+    await sequelize.query('ALTER TABLE ads ALTER COLUMN ends_at DROP NOT NULL');
+    if (!ads.is_default) await qi.addColumn('ads', 'is_default', { type: DataTypes.BOOLEAN, allowNull: false, defaultValue: false });
+    if (!ads.feed_every) await qi.addColumn('ads', 'feed_every', { type: DataTypes.INTEGER, allowNull: true });
+    // El banner lateral de antes pasa a ser el cuadrado de arriba a la derecha
+    await sequelize.query("UPDATE ads SET placement = 'right_top' WHERE placement = 'sidebar'");
+}
+
 export default async function ensureSchema(sequelize) {
     const qi = sequelize.getQueryInterface();
+    await ensureAdsSchema(sequelize, qi);
     let table;
     try {
         table = await qi.describeTable('users');

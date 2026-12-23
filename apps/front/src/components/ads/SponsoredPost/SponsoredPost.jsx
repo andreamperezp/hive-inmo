@@ -16,7 +16,9 @@ export default function SponsoredPost({ ad, preview = false }) {
   if (!ad) return null;
   const linkProps = preview
     ? {}
-    : { href: ad.linkUrl, target: "_blank", rel: "noopener noreferrer sponsored", onClick };
+    : ad.linkUrl?.startsWith("/")
+      ? { href: ad.linkUrl, onClick } // sección de hive: misma pestaña
+      : { href: ad.linkUrl, target: "_blank", rel: "noopener noreferrer sponsored", onClick };
   const Tag = preview ? "div" : "a";
 
   return (

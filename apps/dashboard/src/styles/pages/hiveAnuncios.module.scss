@@ -243,7 +243,7 @@ $mono: "JetBrains Mono", ui-monospace, monospace;
 // ----- Formulario -----
 .formGrid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 380px;
+  grid-template-columns: minmax(0, 1fr) minmax(420px, 1.15fr);
   gap: 24px;
   align-items: start;
 
@@ -601,4 +601,153 @@ $mono: "JetBrains Mono", ui-monospace, monospace;
     color: $acero;
     font-size: 14px;
   }
+}
+
+// ----- Anuncios v2 -----
+.pickHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 10px;
+  margin-bottom: 10px;
+
+  .previewTitle {
+    margin: 0;
+  }
+}
+
+.defBox {
+  margin-top: 14px;
+  background: #faf7f2;
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-size: 13px;
+  color: #22262a;
+
+  b {
+    display: block;
+    margin-bottom: 2px;
+  }
+  u {
+    text-underline-offset: 3px;
+  }
+}
+
+.alert {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  background: #fdf1da;
+  border-left: 4px solid #f5a623;
+  border-radius: 12px;
+  padding: 12px 16px;
+  margin-bottom: 18px;
+  font-size: 13.5px;
+  color: #22262a;
+
+  .link {
+    margin-left: auto;
+    font-weight: 600;
+  }
+}
+
+.sectionTitle {
+  font: 700 16px "Plus Jakarta Sans", sans-serif;
+  color: #22262a;
+  margin: 22px 0 10px;
+}
+
+.slots {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+
+  @media (max-width: 1200px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  @media (max-width: 640px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.slotCard {
+  background: #fff;
+  border: 1px solid #ece4d6;
+  border-radius: 14px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  > small {
+    color: #6e747a;
+    font-size: 12px;
+  }
+  > b {
+    font: 500 13px "JetBrains Mono", monospace;
+    margin-top: -6px;
+  }
+}
+
+.slotNow {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 12.5px;
+  color: #22262a;
+  min-height: 36px;
+
+  img {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    object-fit: cover;
+    flex: none;
+    background: #efe9df;
+  }
+}
+
+.slotDef {
+  margin-top: auto;
+  padding-top: 8px;
+  border-top: 1px solid #f3eee5;
+  font-size: 12px;
+  color: #6e747a;
+
+  u {
+    color: #22262a;
+    text-underline-offset: 3px;
+  }
+}
+
+.ending {
+  background: #fdf1da;
+  color: #22262a;
+
+  &::before {
+    content: "";
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #f5a623;
+    margin-right: 6px;
+    vertical-align: 1px;
+  }
+}
+
+.durHint {
+  font-size: 12.5px;
+  color: #6e747a;
+  margin: 8px 0 0;
+}
+
+.two > * {
+  min-width: 0;
+}
+
+.input[type="datetime-local"] {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
 }

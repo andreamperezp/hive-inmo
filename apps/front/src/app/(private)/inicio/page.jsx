@@ -6,18 +6,19 @@ import { getActiveAds } from "@/actions/ads/hiveAds";
 
 export default async function DashboardPage() {
   const [user, ads] = await Promise.all([getMyProfile(), getActiveAds()]);
-  const sidebarAd = ads.sidebar[0];
 
   return (
     <div className={styles.container + " container-padding"}>
       <div className={styles.leftSidebar}>
         <UserProfile showContacts />
+        {ads.left && <SidebarAd ad={ads.left} shape="tall" />}
       </div>
       <div className={styles.mainContent}>
         <Feed user={user} feedAds={ads.feed} feedEvery={ads.feedEvery} />
       </div>
       <div className={styles.rightSidebar}>
-        {sidebarAd && <SidebarAd ad={sidebarAd} />}
+        {ads.rightTop && <SidebarAd ad={ads.rightTop} />}
+        {ads.rightBottom && <SidebarAd ad={ads.rightBottom} />}
         <div className={styles.footer}>
           <FooterFeed />
         </div>

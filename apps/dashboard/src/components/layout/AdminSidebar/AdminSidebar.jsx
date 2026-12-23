@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { NavLink, useLocation } from "react-router-dom";
 import { useAuth } from "@/contexts/AuthContext";
 import { getAccountsForReview } from "@/services/accountReview";
+import { getEndingSoonCount } from "@/services/hiveAds";
 import { getAppUrl } from "@/utils/appUrl";
 import { PAYMENTS_ENABLED } from "@/constants/features";
 import LogoutModal from "../LogoutModal/LogoutModal";
@@ -28,6 +29,7 @@ const ITEMS = [
   },
   {
     to: "/gestion/anuncios",
+    badge: "ending",
     label: "Anuncios",
     icon: (
       <>
@@ -64,6 +66,7 @@ const AdminSidebar = () => {
   const { user } = useAuth();
   const location = useLocation();
   const [pending, setPending] = useState(0);
+  const [ending, setEnding] = useState(0);
   const [open, setOpen] = useState(false);
   const [logoutOpen, setLogoutOpen] = useState(false);
 
@@ -72,6 +75,10 @@ const AdminSidebar = () => {
     let alive = true;
     getAccountsForReview({ status: "pending", limit: 1 })
       .then((res) => alive && setPending(res?.counts?.pending || 0))
+      .catch(() => {});
+    // Anuncios que terminan en los próximos días
+    getEndingSoonCount()
+      .then((n) => alive && setEnding(n))
       .catch(() => {});
     return () => {
       alive = false;
@@ -112,6 +119,11 @@ const AdminSidebar = () => {
               <Icon d={it.icon} />
               {it.label}
               {it.badge === "pending" && pending > 0 && <b className={styles.badge}>{pending}</b>}
+              {it.badge === "ending" && ending > 0 && (
+                <b className={styles.badge} title="Anuncios por terminar">
+                  {ending}
+                </b>
+              )}
             </NavLink>
           ))}
         </nav>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">
+<rect width="600" height="600" fill="#22262A"/>
+<circle cx="552" cy="72" r="228" fill="none" stroke="#F5A623" stroke-opacity=".35" stroke-width="30"/>
+<rect x="54" y="48" width="96" height="21" rx="10" fill="#F5A623"/>
+<rect x="54" y="78" width="72" height="21" rx="10" fill="#F5A623"/>
+<text x="54" y="260" font-family="Plus Jakarta Sans, Inter, sans-serif" font-weight="800" font-size="57" fill="#FAF7F2">sumate a una</text><text x="54" y="326" font-family="Plus Jakarta Sans, Inter, sans-serif" font-weight="800" font-size="57" fill="#FAF7F2">comunidad</text>
+<text x="54" y="404" font-family="Inter, sans-serif" font-size="27" fill="#FAF7F2" fill-opacity=".75">Colegas de tu zona y de tu rubro.</text>
+<rect x="54" y="456" width="300" height="72" rx="24" fill="#F5A623"/>
+<text x="204" y="503" text-anchor="middle" font-family="Plus Jakarta Sans, Inter, sans-serif" font-weight="700" font-size="27" fill="#22262A">Ver comunidades</text>
+</svg>
