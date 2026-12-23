@@ -12,8 +12,28 @@ const FILTERS = [
   { key: "scheduled", label: "Programados" },
   { key: "paused", label: "Pausados" },
   { key: "finished", label: "Finalizados" },
-  { key: "default", label: "Por defecto" },
 ];
+
+// Mini mapa de la página: marca en ámbar dónde va cada espacio
+const MiniMap = ({ placement }) => {
+  const on = (k) => (placement === k ? styles.mapOn : "");
+  return (
+    <div className={styles.miniMap} aria-hidden="true">
+      <div>
+        <i className={on("left")} />
+      </div>
+      <div>
+        <i />
+        <i className={on("feed")} />
+        <i />
+      </div>
+      <div>
+        <i className={on("right_top")} />
+        <i className={on("right_bottom")} />
+      </div>
+    </div>
+  );
+};
 
 const STATUS = {
   active: { label: "Activo", cls: "active" },
@@ -52,6 +72,7 @@ export default function Anuncios() {
   const [editing, setEditing] = useState(null); // null | "new" | anuncio
   const [extending, setExtending] = useState(false);
   const [sort, setSort] = useState(null); // null | "impressions" | "clicks"
+  const [tab, setTab] = useState("paid"); // "paid" (de anunciantes) | "default" (por defecto)
   const [slots, setSlots] = useState([]);
   const [meta, setMeta] = useState({ feedEveryOptions: [3, 5, 10], endingSoonDays: 3 });
   const [busyId, setBusyId] = useState(null);
@@ -118,11 +139,10 @@ export default function Anuncios() {
       ? all
       : filter === "ending"
         ? all.filter((a) => a.endingSoon)
-        : filter === "default"
-          ? defaults
-          : all.filter((a) => a.status === filter);
+        : all.filter((a) => a.status === filter);
   const items = sort ? [...filtered].sort((x, y) => (y[sort] || 0) - (x[sort] || 0)) : filtered;
   const goTo = (f, s = null) => {
+    setTab("paid");
     setFilter(f);
     setSort(s);
   };
@@ -162,6 +182,85 @@ export default function Anuncios() {
         </div>
       )}
 
+      <div className={styles.tabs} role="tablist">
+        {[
+          { k: "paid", t: "De anunciantes", n: counts.all || 0 },
+          { k: "default", t: "Por defecto", n: defaults.length },
+        ].map((t) => (
+          <button
+            key={t.k}
+            type="button"
+            role="tab"
+            aria-selected={tab === t.k}
+            className={`${styles.tab} ${tab === t.k ? styles.tabOn : ""}`}
+            onClick={() => setTab(t.k)}
+          >
+            {t.t}
+            <i>{t.n}</i>
+          </button>
+        ))}
+      </div>
+
+      {tab === "default" ? (
+        <>
+          <div className={styles.infoBox}>
+            <span className={styles.infoIcon}>ⓘ</span>
+            <div>
+              <b>Qué son los anuncios por defecto</b>
+              Son los anuncios de hive que ocupan cada espacio cuando no hay un anunciante activo. Así ningún espacio queda vacío.
+              <ul>
+                <li>Hay uno por espacio y siempre están disponibles: no tienen fechas.</li>
+                <li>Se pueden cambiar, pero no pausar ni eliminar.</li>
+              </ul>
+            </div>
+          </div>
+          <div className={styles.defGrid}>
+            {slots.map((sl) => {
+              const d = sl.default;
+              if (!d) return null;
+              const paid = sl.active.length;
+              return (
+                <article key={sl.placement} className={styles.defCard}>
+                  <div className={styles.defPreview}>
+                    <img className={styles[`prev_${sl.placement}`]} src={adImg(d.imageUrl)} alt="" />
+                  </div>
+                  <div className={styles.defBody}>
+                    <div className={styles.defWhere}>
+                      <span>{sl.placement === "feed" ? `Feed · cada ${sl.feedEvery} publicaciones` : SLOT_INFO[sl.placement]?.name}</span>
+                      <MiniMap placement={sl.placement} />
+                    </div>
+                    <h3>{d.title}</h3>
+                    {paid ? (
+                      <span className={`${styles.defState} ${styles.defHidden}`}>
+                        Oculto: {paid === 1 ? "hay 1 anunciante activo" : `hay ${paid} anunciantes activos`}
+                      </span>
+                    ) : (
+                      <span className={`${styles.defState} ${styles.defShown}`}>Se está mostrando ahora</span>
+                    )}
+                    <div className={styles.defStats}>
+                      <span>
+                        <b>{fmtNum(d.impressions)}</b>vistas
+                      </span>
+                      <span>
+                        <b>{fmtNum(d.clicks)}</b>clics
+                      </span>
+                      <span>
+                        <b>{sl.size}</b>imagen
+                      </span>
+                    </div>
+                    <div className={styles.defFoot}>
+                      <button type="button" className={styles.secondary} onClick={() => edit(d)}>
+                        Cambiar anuncio
+                      </button>
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </>
+      ) : (
+      <>
       {/* Cada número es un acceso directo a la lista filtrada u ordenada */}
       <div className={styles.kpis}>
         {[
@@ -199,7 +298,7 @@ export default function Anuncios() {
             onClick={() => goTo(f.key)}
           >
             {f.label}
-            {filter === f.key ? ` · ${f.key === "all" ? counts.all || 0 : f.key === "ending" ? counts.endingSoon || 0 : f.key === "default" ? defaults.length : counts[f.key] || 0}` : ""}
+            {filter === f.key ? ` · ${f.key === "all" ? counts.all || 0 : f.key === "ending" ? counts.endingSoon || 0 : counts[f.key] || 0}` : ""}
           </button>
         ))}
       </div>
@@ -287,6 +386,8 @@ export default function Anuncios() {
             </tbody>
           </table>
         </div>
+      )}
+      </>
       )}
     </section>
   );
