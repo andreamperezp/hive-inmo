@@ -1,5 +1,6 @@
 import { createContext, useContext, useState, useEffect, useCallback } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
+import { API_URL } from "@/utils/apiUrl";
 
 const AuthContext = createContext();
 
@@ -12,13 +13,13 @@ export function AuthProvider({ children }) {
   const verifyUser = useCallback(async () => {
     try {
       // Primer intento
-      let res = await fetch(`${import.meta.env.VITE_API_URL}/auth/verify`, { 
+      let res = await fetch(`${API_URL}/auth/verify`, { 
         credentials: 'include',
         cache: 'no-store'
       });
       // Si falla el primer intento, se intento
       if (!res.ok) {
-        res = await fetch(`${import.meta.env.VITE_API_URL}/auth/verify`, { 
+        res = await fetch(`${API_URL}/auth/verify`, { 
           credentials: 'include',
           cache: 'no-store'
         });
@@ -46,7 +47,7 @@ export function AuthProvider({ children }) {
 
   const logout = async () => {
     try {
-      await fetch(`${import.meta.env.VITE_API_URL}/auth/logout`, {
+      await fetch(`${API_URL}/auth/logout`, {
         method: 'POST',
         credentials: 'include'
       });

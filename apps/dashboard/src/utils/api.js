@@ -1,8 +1,9 @@
 import axios from "axios";
+import { API_URL } from "@/utils/apiUrl";
 
 // Base configuration for Vite (client-only)
 const baseConfig = {
-  baseURL: import.meta.env.VITE_API_URL,
+  baseURL: API_URL,
   timeout: 10000,
   headers: {
     "Content-Type": "application/json",
