@@ -1,20 +1,16 @@
 @use "../variables" as *;
 
 .hive-chats-messages {
-  padding: 0 105px;
-  min-height: calc(100dvh - 131px);
+  padding: 0;
+  min-height: calc(100dvh - 80px);
 
   h1 {
     font-family: $font-epilogue;
-    font-size: 37px;
+    font-size: 28px;
     font-weight: 700;
     color: $black;
-    text-transform: uppercase;
   }
 
-  @media (max-width: 1505px) {
-    padding: 0 20px;
-  }
 
   @media (max-width: 1366px) {
     min-height: calc(100dvh - 180px);

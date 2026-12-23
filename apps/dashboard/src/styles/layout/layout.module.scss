@@ -1,5 +1,14 @@
 .main {
-  padding: 25px 16px;
+  min-height: 100vh;
+  background: #faf7f2;
+  padding: 28px 36px 48px;
+  margin-left: 248px;
+
+  @media (max-width: 1023px) {
+    margin-left: 0;
+    padding: 20px 16px 40px;
+    min-height: calc(100vh - 56px);
+  }
 }
 
 .titleContainer {
@@ -14,13 +23,10 @@
 }
 
 .titleGestion {
-  font-family: 'Epilogue', sans-serif;
+  font-family: var(--font-jakarta, "Plus Jakarta Sans"), sans-serif;
   font-weight: 700;
-  font-style: normal; // requested: Bold -> use font-weight
-  font-size: 27px;
-  line-height: 120%;
-  letter-spacing: 0;
-  text-transform: uppercase;
+  font-size: 24px;
+  line-height: 1.15;
   margin: 0;
   @media (min-width: 1199px) {
     display: none;

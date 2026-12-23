@@ -727,7 +727,7 @@ const ChatRoomsMessageSection = () => {
   return (
     <section className="hive-chat-rooms-messages-section">
       <div className="hive-chat-title-header">
-        <h1>Mensajes</h1>
+        <h1>mensajes</h1>
         {totalUnreadMessages > 0 && (
           <div className="hive-chat-title-unread-messages">
             {totalUnreadMessages}

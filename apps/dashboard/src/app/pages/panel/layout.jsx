@@ -1,9 +1,7 @@
 import { useEffect } from "react";
 import { Outlet, useNavigate, useLocation } from "react-router";
 import { useAuth } from "@/contexts/AuthContext";
-import FooterMobile from "@/components/layout/FooterMobile/FooterMobile";
-import NavbarMobile from "@/components/layout/NavbarMobile/NavbarMobile";
-import NavbarDesktop from "@/components/layout/NavbarDesktop/NavbarDesktop";
+import AdminSidebar from "@/components/layout/AdminSidebar/AdminSidebar";
 import styles from "@/styles/layout/layout.module.scss";
 import { FiltersProvider } from "@/contexts/FiltersContext";
 import FiltersTrigger from "@/components/gestion/filters/FiltersTrigger";
@@ -22,14 +20,12 @@ const PanelLayout = () => {
     const currentSegment = pathSegments[1]; // ['gestion', '<current>']
 
     const titleMap = {
-      publicaciones: "Publicaciones",
-      anuncios: "Anuncios",
-      planes: "Planes y Pagos",
-      usuarios: "Usuarios",
-      mensajes: "Mensajes",
+      publicaciones: "publicaciones",
+      planes: "planes y pagos",
+      usuarios: "usuarios",
     };
 
-    return titleMap[currentSegment] || "Usuarios";
+    return titleMap[currentSegment] || "";
   };
 
   useEffect(() => {
@@ -52,11 +48,10 @@ const PanelLayout = () => {
   return (
     <SocketProvider>
       <FiltersProvider>
-        <NavbarDesktop />
-        <NavbarMobile />
+        <AdminSidebar />
 
         <main className={styles.main}>
-          {location.pathname !== "/mensajes" && (
+          {getPageTitle() && (
             <div className={styles.titleContainer}>
               <h2 className={styles.titleGestion}>{getPageTitle()}</h2>
               <FiltersTrigger
@@ -68,7 +63,6 @@ const PanelLayout = () => {
           <Outlet context={{ user }} />
         </main>
         <FiltersSheet />
-        <FooterMobile />
       </FiltersProvider>
     </SocketProvider>
   );

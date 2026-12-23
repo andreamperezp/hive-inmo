@@ -4,10 +4,12 @@
 .table {
   width: 100%;
   border-collapse: collapse;
-  border-radius: 8px;
+  border-radius: 16px;
   overflow: hidden;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-  background: #efefef;
+  border: 1px solid #ece4d6;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: #fff;
   table-layout: fixed;
 
   // Fixed column widths - responsive percentages
@@ -240,41 +242,43 @@
 }
 
 .header {
-  background: $blue-800;
-  color: $white-50;
-  border: 1px solid #22262A;
+  background: #fbf9f5;
+  color: #6e747a;
   th {
-    padding: 16px 12px;
-    text-align: center;
-    font-weight: 600;
-    font-size: 14px;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
+    padding: 12px 14px;
+    text-align: left;
+    font-family: Inter, sans-serif;
+    font-weight: 500;
+    font-size: 12px;
+    border-bottom: 1px solid #ece4d6;
   }
 }
 
 .body {
   tr {
-    &:nth-child(even) {
-      background: $gray-50;
+    background: #fff;
+    transition: background 0.15s ease;
+
+    &:hover {
+      background: #fdfbf7;
     }
 
-    &:nth-child(odd) {
-      background: $white-50;
+    &:last-child td {
+      border-bottom: 0;
     }
   }
 
   td {
-    padding: 16px 12px;
+    padding: 13px 14px;
     border: none;
-    font-family: $font-roboto;
-    font-weight: 500;
-    font-size: 14px;
-    line-height: 100%;
-    letter-spacing: 0%;
-    color: $black-300;
+    border-bottom: 1px solid #f3eee5;
+    font-family: Inter, sans-serif;
+    font-weight: 400;
+    font-size: 13.5px;
+    line-height: 1.35;
+    color: #22262a;
     vertical-align: middle;
-    text-align: center;
+    text-align: left;
   }
 }
 
@@ -286,40 +290,38 @@
   border-radius: 20px;
   font-size: 12px;
   font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: 0.3px;
 
   &.active {
-    background: rgba(20, 174, 92, 0.1);
-    color: $green-600;
-    border: 1px solid rgba(20, 174, 92, 0.2);
+    background: #fdf1da;
+    color: #22262a;
 
     &::before {
       content: "";
       width: 6px;
       height: 6px;
       border-radius: 50%;
-      background: $green-500;
+      background: #f5a623;
     }
   }
 
   &.blocked {
-    background: rgba(229, 62, 62, 0.1);
-    color: $red-500;
-    border: 1px solid rgba(229, 62, 62, 0.2);
+    background: #22262a;
+    color: #fff;
 
     &::before {
       content: "";
       width: 6px;
       height: 6px;
       border-radius: 50%;
-      background: $red-500;
+      background: #fff;
     }
   }
 }
 
 .detailLink {
-  font-family: Roboto;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-family: Inter, sans-serif;
   font-weight: 500;
   font-style: normal;
   font-size: 14px;
@@ -337,7 +339,9 @@
 }
 
 .id {
-  color: $blue-700;
+  color: #6e747a;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12.5px;
 }
 
 .name {

@@ -13,7 +13,7 @@ const NoChatRoomsSection = () => {
 
     return (
         <section className="hive-chats-no-rooms-section">
-            <h1>Mensajes</h1>
+            <h1>mensajes</h1>
 
             <div className="no-rooms-chat-banner">
                 <MessageIcon />

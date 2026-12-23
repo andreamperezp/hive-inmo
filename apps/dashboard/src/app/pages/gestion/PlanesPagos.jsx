@@ -403,9 +403,10 @@ const GestionPlanesPagosPage = () => {
   return (
     <div className={pageStyles.container}>
       <div className={styles.headerRow}>
-        <h2 className={styles.headerTitle + " " + styles.titleGestion}>
-          Planes y Pagos
-        </h2>
+        <div className={styles.headerTitle}>
+          <h2 className={styles.titleGestion}>planes y pagos</h2>
+          <p className={styles.headerDesc}>Planes, precios e historial de pagos.</p>
+        </div>
         <div className={pageStyles.filtersRow}>
           <Select
             value={subscription}
@@ -440,7 +441,7 @@ const GestionPlanesPagosPage = () => {
                         width: "10px",
                         height: "10px",
                         borderRadius: "50%",
-                        backgroundColor: "#34C759",
+                        backgroundColor: "#F5A623",
                         display: "inline-block",
                       }}
                     />

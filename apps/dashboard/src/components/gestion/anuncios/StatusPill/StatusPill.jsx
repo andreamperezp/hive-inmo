@@ -45,7 +45,7 @@ const StatusPill = ({ status, isPaused = false, paymentStatus, endDate }) => {
       return {
         className: styles.statusPillActive,
         label: "ACTIVA",
-        dotColor: "#34C759",
+        dotColor: "#F5A623",
       };
     }
 

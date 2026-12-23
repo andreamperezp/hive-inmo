@@ -251,8 +251,8 @@ const GestionPublicacionesPage = () => {
       <Dropdown title="Estado">
         <FilterOptionList
           options={[
-            { id: "approved", label: "Activa", color: "#34C759" },
-            { id: "rejected", label: "Bloqueada", color: "#FF383C" },
+            { id: "approved", label: "Activa", color: "#F5A623" },
+            { id: "rejected", label: "Bloqueada", color: "#22262A" },
           ]}
           value={estado || null}
           onChange={(next) => handleEstadoChange(next ?? "")}
@@ -287,12 +287,12 @@ const GestionPublicacionesPage = () => {
     },
     {
       key: "status",
-      label: "ESTADO",
+      label: "Estado",
       render: (value, row) => <StatusPill status={row.approvalStatus} />,
     },
     {
       key: "name",
-      label: "NOMBRE Y APELLIDO",
+      label: "Nombre",
       render: (value, row) => (
         <span className={styles.name}>
           {row.author.firstName} {row.author.lastName || ""}
@@ -301,14 +301,14 @@ const GestionPublicacionesPage = () => {
     },
     {
       key: "email",
-      label: "CORREO",
+      label: "Correo",
       render: (value, row) => (
         <span className={styles.email}>{row.author.email}</span>
       ),
     },
     {
       key: "contact",
-      label: "CONTACTO",
+      label: "Contacto",
       render: (value, row) => (
         <span className={styles.contact}>{row.author.phone}</span>
       ),
@@ -322,21 +322,21 @@ const GestionPublicacionesPage = () => {
     },
     {
       key: "company",
-      label: "EMPRESA",
+      label: "Inmobiliaria",
       render: (value, row) => (
         <span className={styles.company}>{row.author.empresa || "N/A"}</span>
       ),
     },
     {
       key: "date",
-      label: "FECHA",
+      label: "Fecha",
       render: (value, row) => (
         <span className={styles.date}>{formatDate(row.created_at)}</span>
       ),
     },
     {
       key: "detail",
-      label: "DETALLE",
+      label: "",
       render: (value, row) => (
         <button
           className={pubStyles.detailLink}
@@ -356,9 +356,10 @@ const GestionPublicacionesPage = () => {
   return (
     <div>
       <div className={styles.headerRow}>
-        <h2 className={styles.headerTitle + " " + styles.titleGestion}>
-          Publicaciones
-        </h2>
+        <div className={styles.headerTitle}>
+          <h2 className={styles.titleGestion}>publicaciones</h2>
+          <p className={styles.headerDesc}>Todo lo que se publica en la red. Revisá reportes y bloqueá lo que no corresponde.</p>
+        </div>
         <div className={styles.filtersRow}>
           <Input
             type="date"
@@ -395,7 +396,7 @@ const GestionPublicacionesPage = () => {
                         width: "10px",
                         height: "10px",
                         borderRadius: "50%",
-                        backgroundColor: "#34C759",
+                        backgroundColor: "#F5A623",
                         display: "inline-block",
                       }}
                     />

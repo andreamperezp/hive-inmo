@@ -1,20 +1,17 @@
 .page {
   display: block;
-  max-width: 1600px;
+  max-width: 1400px;
   width: 100%;
   margin: 0 auto;
 }
 
 // Gestion page headings
 .titleGestion {
-  font-family: 'Epilogue', sans-serif;
+  font-family: "Plus Jakarta Sans", sans-serif;
   font-weight: 700;
-  padding-top: 24px;
-  font-style: normal; // requested: Bold -> use font-weight
-  font-size: 37px;
-  line-height: 120%;
-  letter-spacing: 0;
-  text-transform: uppercase;
+  font-size: 28px;
+  line-height: 1.15;
+  color: #22262a;
   @media (max-width: 1199px) {
     display: none;
   }
@@ -23,14 +20,27 @@
 // Header row with title and filters
 .headerRow {
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: space-between;
   gap: 16px;
 }
 
 .headerTitle {
-  margin: 0; // keep layout tight
-  margin-bottom: 12px;
+  margin: 0 0 16px;
+
+  .titleGestion {
+    margin: 0;
+  }
+
+  @media (max-width: 1199px) {
+    display: none;
+  }
+}
+
+.headerDesc {
+  margin: 4px 0 0;
+  color: #6e747a;
+  font-size: 14px;
 }
 
 .filtersRow {

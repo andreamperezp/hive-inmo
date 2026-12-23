@@ -10,7 +10,7 @@ const PaymentPill = ({ status }) => {
       return {
         className: styles.paymentPillPaid,
         label: 'Pagado',
-        dotColor: '#34C759'
+        dotColor: '#F5A623'
       };
     }
     

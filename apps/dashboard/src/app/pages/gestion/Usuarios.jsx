@@ -312,7 +312,7 @@ const GestionUsuariosPage = () => {
       },
       {
         key: "name",
-        label: "NOMBRE Y APELLIDO",
+        label: "Nombre",
         render: (_value, row) => (
           <a
             href={`${getAppUrl()}/perfil/${row.id}`}
@@ -325,7 +325,7 @@ const GestionUsuariosPage = () => {
       },
       {
         key: "accountType",
-        label: "TIPO DE CUENTA",
+        label: "Tipo",
         render: (_value, row) => (
           <span className={styles.sector}>{toDisplayAccountType(row.key)}</span>
         ),
@@ -334,7 +334,7 @@ const GestionUsuariosPage = () => {
         ? [
             {
               key: "plan",
-              label: "PLAN",
+              label: "Plan",
               render: (_value, row) => (
                 <span className={styles.company}>
                   {row.planInfo?.planName || "—"}
@@ -345,14 +345,14 @@ const GestionUsuariosPage = () => {
         : []),
       {
         key: "email",
-        label: "CORREO",
+        label: "Correo",
         render: (_value, row) => (
           <span className={styles.email}>{row.email}</span>
         ),
       },
       {
         key: "phone",
-        label: "CONTACTO",
+        label: "Contacto",
         render: (_value, row) => (
           <span className={styles.contact}>{row.phone || "—"}</span>
         ),
@@ -366,14 +366,14 @@ const GestionUsuariosPage = () => {
       },
       {
         key: "company",
-        label: "EMPRESA",
+        label: "Inmobiliaria",
         render: (_value, row) => (
           <span className={styles.company}>{row.company || "N/A"}</span>
         ),
       },
       {
         key: "warnings",
-        label: "ADVERTENCIAS",
+        label: "Advert.",
         render: (_value, row) => (
           <span className={styles.contact}>
             {row.moderationStats?.warningCount ?? 0}
@@ -382,7 +382,7 @@ const GestionUsuariosPage = () => {
       },
       {
         key: "blocks",
-        label: "BLOQUEOS",
+        label: "Bloqueos",
         render: (_value, row) => (
           <span className={styles.contact}>
             {row.moderationStats?.blockCount ?? 0}
@@ -391,7 +391,7 @@ const GestionUsuariosPage = () => {
       },
       {
         key: "actions",
-        label: "ACCIONES",
+        label: "Acciones",
         render: (_v, row) => (
           <div style={{ display: "flex", gap: 8, justifyContent: "center" }}>
             <button
@@ -437,9 +437,10 @@ const GestionUsuariosPage = () => {
   return (
     <div>
       <div className={styles.headerRow}>
-        <h2 className={styles.headerTitle + " " + styles.titleGestion}>
-          Usuarios
-        </h2>
+        <div className={styles.headerTitle}>
+          <h2 className={styles.titleGestion}>usuarios</h2>
+          <p className={styles.headerDesc}>Todas las cuentas de la red. Buscá, revisá advertencias o bloqueá.</p>
+        </div>
         <div className={userStyles.filtersRow}>
           {PAYMENTS_ENABLED && (
             <Select
@@ -532,6 +533,7 @@ const GestionUsuariosPage = () => {
 
       <div className={styles.paginationContainer}>
         <Pagination
+            itemName="Cuentas"
           totalItems={totalItems}
           pageSize={pageSize}
           currentPage={currentPage}
@@ -622,10 +624,10 @@ const GestionUsuariosPage = () => {
           cancelText="Cancelar"
           confirmVariant="secondary"
           iconSize={40}
-          iconStyle={{ color: "#FF383C" }}
+          iconStyle={{ color: "#22262A" }}
           confirmButtonStyle={{
             backgroundColor: "#E6E6E6",
-            color: "#FF383C",
+            color: "#22262A",
             borderColor: "#E6E6E6",
           }}
         />
