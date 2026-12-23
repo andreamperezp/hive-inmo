@@ -78,7 +78,7 @@ export default function ConsultFormModal({ isOpen, onClose }) {
     {
       value: "contabilidad",
       label:
-        "Contabilidad: Gestión de la contabilidad financiera y administrativa de la empresa.",
+        "Contabilidad: Gestión de la contabilidad financiera y administrativa de la inmobiliaria.",
     },
     {
       value: "recursos_humanos",

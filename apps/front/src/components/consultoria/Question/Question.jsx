@@ -11,7 +11,7 @@ export default function Question() {
         "Apertura a nuevos mercados y negocios",
         "Gestión del comercio exterior",
         "Búsqueda de financiamiento externo",
-        "Radicación y relocalización de empresas",
+        "Radicación de proyectos inmobiliarios",
       ],
     },
     {

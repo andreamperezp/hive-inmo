@@ -138,14 +138,14 @@ export default function CommunityInfo({ community, isOwner, membershipStatus, cl
                 </div>
               </div>
               <div className={styles.contactRow}>
-                <span className={styles.contactLabel}>Sector</span>
+                <span className={styles.contactLabel}>Rubro</span>
                 <div className={styles.inputGroup}>
                   <select
                     value={selectedSector}
                     onChange={(e) => setSelectedSector(e.target.value)}
                     className={styles.contactInput}
                   >
-                    <option value="">Seleccionar sector</option>
+                    <option value="">Elegí un rubro</option>
                     {INTEREST_SECTORS.map((sector) => (
                       <option key={sector} value={sector}>
                         {sector}
@@ -159,7 +159,7 @@ export default function CommunityInfo({ community, isOwner, membershipStatus, cl
             <>
               <div className={styles.contactRow}>
                 
-                <span className={styles.contactLabel}>Sector</span>
+                <span className={styles.contactLabel}>Rubro</span>
                 <span>{selectedSector || 'No especificado'}</span>
               </div>
               <div className={styles.contactRowAround}>

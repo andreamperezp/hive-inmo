@@ -78,11 +78,11 @@ export default function UserCard({
           <span className={styles.value}>{formatPhone(user.phone)}</span>
         </div>
         <div className={styles.row}>
-          <span className={styles.label}>Rubro/Industria:</span>
+          <span className={styles.label}>Rubro:</span>
           <span className={styles.value}>{user.industry || "N/A"}</span>
         </div>
         <div className={styles.row}>
-          <span className={styles.label}>Empresa:</span>
+          <span className={styles.label}>Inmobiliaria:</span>
           <span className={styles.value}>{user.company || "N/A"}</span>
         </div>
       </div>

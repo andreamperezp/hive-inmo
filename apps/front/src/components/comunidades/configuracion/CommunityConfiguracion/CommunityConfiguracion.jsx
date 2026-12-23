@@ -266,7 +266,7 @@ export default function CommunityConfiguracion({ community, isOwner = false }) {
                 onChange={handleInputChange}
                 className={`${styles.input} ${errors.name ? styles.inputError : ""
                   }`}
-                placeholder="Parque Industrial Olavarría"
+                placeholder="Martilleros de Zona Norte"
                 maxLength={50}
               />
               {errors.name && (
@@ -283,7 +283,7 @@ export default function CommunityConfiguracion({ community, isOwner = false }) {
                 value={formData.sector}
                 onChange={handleSelectChange}
                 options={optionSector}
-                placeholder="Seleccionar sector"
+                placeholder="Elegí un rubro"
                 error={errors.sector}
               />
             </div>

@@ -18,7 +18,7 @@ export default function CallToAction() {
     },
     {
       title: "Contabilidad",
-      desc: "Gestión de la contabilidad financiera y administrativa de la empresa.",
+      desc: "Gestión de la contabilidad financiera y administrativa de la inmobiliaria.",
     },
     {
       title: "Recursos humanos",
@@ -33,55 +33,24 @@ export default function CallToAction() {
 
   const parquesItems = [
     {
-      title: "Gestión de inquilinos",
-      desc: "Administración de contratos de alquiler, cobro de rentas y gestión de incidencias.",
+      title: "Administración de alquileres",
+      desc: "Contratos, cobranzas y seguimiento de cada propiedad.",
     },
     {
-      title: "Mantenimiento",
-      desc: "Gestión del mantenimiento preventivo y correctivo de las instalaciones del parque.",
+      title: "Tasaciones",
+      desc: "Valuación de propiedades con criterios de mercado.",
     },
     {
-      title: "Seguridad",
-      desc: "Implementación de medidas de seguridad para el parque y sus inquilinos.",
+      title: "Desarrollos",
+      desc: "Acompañamiento en proyectos desde el terreno hasta la venta.",
     },
     {
-      title: "Comunicación",
-      desc: "Comunicación efectiva con los inquilinos y las autoridades locales.",
-    },
-    {
-      title: "Marketing",
-      desc: "Promoción del parque industrial para atraer nuevas inversiones.",
-    },
-    {
-      title: "Creación y gestión de emprendimientos",
+      title: "Marketing inmobiliario",
+      desc: "Difusión de propiedades y de la marca de la inmobiliaria.",
     },
     {
       title: "Búsqueda de oportunidades",
       desc: "Identificación de terrenos con potencial para el desarrollo inmobiliario.",
-    },
-    {
-      title: "Análisis de mercado",
-      desc: "Estudio de la demanda y la competencia para determinar la viabilidad del proyecto.",
-    },
-    {
-      title: "Desarrollo del proyecto",
-      desc: "Diseño y planificación del proyecto inmobiliario.",
-    },
-    {
-      title: "Financiamiento",
-      desc: "Obtención de financiamiento para el desarrollo del proyecto.",
-    },
-    {
-      title: "Construcción",
-      desc: "Gestión de la construcción del proyecto inmobiliario.",
-    },
-    {
-      title: "Comercialización",
-      desc: "Venta o alquiler de las unidades inmobiliarias.",
-    },
-    {
-      title: "Gestión de la propiedad",
-      desc: "Administración",
     },
   ];
 
@@ -99,7 +68,7 @@ export default function CallToAction() {
         <div className={styles.leftColumn}>
           <AnimatedDiv animation="fadeInUp" delay={200}>
             <article className={styles.card}>
-              <div className={`${styles.tag} ${styles.tagLeft}`}>Empresas</div>
+              <div className={`${styles.tag} ${styles.tagLeft}`}>Gestión de la inmobiliaria</div>
               <ul className={styles.list}>
                 {empresasItems.map((item, index) => (
                   <li
@@ -131,7 +100,7 @@ export default function CallToAction() {
             <div className={styles.empresasImage} aria-hidden>
               <Image
                 src={LogoRounded}
-                alt="Empresas"
+                alt=""
                 width={530}
                 height={343}
               />
@@ -143,7 +112,7 @@ export default function CallToAction() {
           <AnimatedDiv animation="fadeInUp" delay={300}>
             <article className={styles.card}>
               <div className={`${styles.tag} ${styles.tagRight}`}>
-                Parques industriales
+                Negocio inmobiliario
               </div>
               <ul className={styles.list}>
                 {parquesItems.map((item, index) => (

@@ -21,18 +21,16 @@ export default function Hero() {
           <div className={styles.contentContainer}>
             <AnimatedDiv animation="fadeInUp" delay={200}>
               <h1 className={styles.title}>
-                soluciones para todo
+                servicios para
                 <br />
-                tipo de industria
+                el sector inmobiliario
               </h1>
             </AnimatedDiv>
 
             <AnimatedDiv animation="fadeInUp" delay={400}>
               <p className={styles.subtitle}>
-                hive ofrece una amplia gama de servicios de consultoría, atentos
-                a las necesidades de empresas y parques industriales. Nuestra
-                trayectoria y el trabajo con nuestros socios estratégicos nos
-                avalan
+                Servicios de consultoría para inmobiliarias, martilleros y
+                desarrolladores, junto a socios especializados en cada área.
               </p>
             </AnimatedDiv>
 

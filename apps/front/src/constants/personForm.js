@@ -132,7 +132,7 @@ export const FIELD_LABELS = {
   EMPRESA: "Inmobiliaria donde trabajás",
   OCUPACION: "Ocupación*",
   OCUPACION_OTRA: "¿Cuál es tu ocupación?*",
-  SECTORES_INTERES: "¿Cuáles son tus sectores industriales de interés?"
+  SECTORES_INTERES: "¿Qué rubros te interesan?"
 }
 
 export const FIELD_PLACEHOLDERS = {

@@ -184,7 +184,7 @@ export const CreateCommunity = ({ onClose, isOpen = true }) => {
     <Modal
       isOpen={isOpen}
       onClose={onClose}
-      title="NUEVA COMUNIDAD"
+      title="nueva comunidad"
       size="large"
       closeOnOverlayClick={true}
       showCloseButton={true}
@@ -203,7 +203,7 @@ export const CreateCommunity = ({ onClose, isOpen = true }) => {
             onChange={handleInputChange}
             className={`${styles.input} ${errors.name ? styles.inputError : ""
               }`}
-            placeholder="Parque Industrial Olavarría"
+            placeholder="Martilleros de Zona Norte"
             maxLength={50}
           />
           {errors.name && <span className={styles.error}>{errors.name}</span>}
@@ -211,14 +211,14 @@ export const CreateCommunity = ({ onClose, isOpen = true }) => {
 
         <div className={styles.formGroup}>
           <label htmlFor="sector" className={styles.label}>
-            Sector*
+            Rubro*
           </label>
           <Select
             label=""
             value={formData.sector}
             onChange={handleSelectChange}
             options={optionSector}
-            placeholder="Seleccionar sector"
+            placeholder="Elegí un rubro"
             required
             error={errors.sector}
           />
@@ -336,7 +336,7 @@ export const CreateCommunity = ({ onClose, isOpen = true }) => {
                     onChange={handleInputChange}
                     className={`${styles.textarea} ${errors.about ? styles.inputError : ""
                       }`}
-                    placeholder="Describe la comunidad"
+                    placeholder="Contá de qué se trata la comunidad"
                     rows="5"
                     maxLength={500}
                   />

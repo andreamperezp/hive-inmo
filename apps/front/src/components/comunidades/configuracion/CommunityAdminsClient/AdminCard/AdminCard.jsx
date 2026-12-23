@@ -71,11 +71,11 @@ export default function AdminCard({ admin, onChangeRole }) {
           <span className={styles.value}>{formatPhone(admin.phone)}</span>
         </div>
         <div className={styles.row}>
-          <span className={styles.label}>Rubro/Industria:</span>
+          <span className={styles.label}>Rubro:</span>
           <span className={styles.value}>{admin.industry || "N/A"}</span>
         </div>
         <div className={styles.row}>
-          <span className={styles.label}>Empresa:</span>
+          <span className={styles.label}>Inmobiliaria:</span>
           <span className={styles.value}>{admin.company || "N/A"}</span>
         </div>
         <div className={styles.row}>

@@ -20,14 +20,11 @@ export const AboutComunity = memo(({ count }) => {
     <div className={styles.container}>
       <p className={styles.title}>¿Qué son nuestras comunidades?</p>
       <p className={styles.description}>
-        Asociación de Empresarios de Campollano, representa y aglutina a todas las empresas
-        instaladas en el Parque Empresarial de Campollano, el Parque de referencia industrial en
-        Castilla-La Mancha.
+        Son espacios para reunirte con colegas del sector inmobiliario por zona, rubro o interés:
+        compartir novedades, resolver dudas y hacer contactos.
       </p>
       <p className={styles.description}>
-        ADECA nació el 14 de noviembre de 1980, y sigue teniendo el mismo objetivo que hace 40
-        años: la defensa de los intereses de las empresas de Campollano, así como ofrecerles el
-        máximo de servicios para su normal funcionamiento.
+        Podés sumarte a las que te interesen o crear la tuya si tu cuenta está verificada.
       </p>
     </div>
   );

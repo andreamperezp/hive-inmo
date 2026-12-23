@@ -262,7 +262,7 @@ const NavbarDesktop = ({ isSuperAdmin }) => {
             <div className={styles.searchWrap}>
               <InputDesktop
                 variant="dark"
-                placeholder="Buscar personas, empresas o comunidades"
+                placeholder="Buscar personas, inmobiliarias o comunidades"
                 onSearch={handleSearchSubmit}
                 onInputChange={handleSearchInputChange}
                 onInputClick={handleSearchInputClick}

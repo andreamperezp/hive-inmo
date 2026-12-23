@@ -7,7 +7,6 @@ const SearchNavigation = ({ summary }) => {
     { key: 'posts', label: 'Publicaciones', count: summary.posts },
     { key: 'people', label: 'Personas', count: summary.people },
     { key: 'companies', label: 'Inmobiliarias', count: summary.companies },
-    { key: 'industrial_parks', label: 'Parques Industriales', count: summary.industrial_parks },
     { key: 'communities', label: 'Comunidades', count: summary.communities }
   ];
 

@@ -119,9 +119,9 @@ export const FORM_LABELS = {
   TITLE: "crear cuenta",
   SUBTITLE_STAGE_1_2: "Elegí el tipo de cuenta y completá tus datos",
   SUBTITLE_STAGE_3_BUSINESS: "Detallá los datos para mostrar en el perfil de tu inmobiliaria",
-  SUBTITLE_STAGE_3_INDUSTRIAL: "Detallá los datos para mostrar en el perfil de tu parque industrial",
+  SUBTITLE_STAGE_3_INDUSTRIAL: "Detallá los datos para mostrar en el perfil de tu inmobiliaria",
   ACCOUNT_TYPE: "¿Qué tipo de cuenta querés crear?",
-  SECTORS_LABEL: "¿Cuáles son tus sectores industriales de interés?",
+  SECTORS_LABEL: "¿Qué rubros te interesan?",
   REPRESENTANTE_AUTORIZADO_TEXT: "Confirmo que represento a esta inmobiliaria y que puedo gestionar su página en su nombre. La inmobiliaria y yo aceptamos las condiciones adicionales de las páginas.",
   DESCRIPCION_INFO: "Contá en pocas palabras a qué se dedica tu inmobiliaria. Lo podés cambiar más adelante."
 }

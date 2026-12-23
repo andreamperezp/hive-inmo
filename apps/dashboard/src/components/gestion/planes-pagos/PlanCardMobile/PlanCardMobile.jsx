@@ -124,7 +124,7 @@ const PlanCardMobile = ({ user, onEdit, onHistory }) => {
         </div>
 
         <div className={styles.field}>
-          <span className={styles.label}>Empresa:</span>
+          <span className={styles.label}>Inmobiliaria:</span>
           <span className={styles.value}>{user.company || "—"}</span>
         </div>
       </div>

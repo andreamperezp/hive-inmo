@@ -44,7 +44,7 @@ const PostCard = ({ post, onDetailClick }) => {
         </div>
 
         <div className={styles.field}>
-          <span className={styles.label}>Empresa:</span>
+          <span className={styles.label}>Inmobiliaria:</span>
           <span className={styles.value}>{post.author.company || "N/A"}</span>
         </div>
       </div>
