@@ -253,8 +253,8 @@ export default async function SearchPage({ searchParams }) {
 
       if (filteredParks.length > 0) {
         cards.push({
-          title: "Parques Industriales",
-          typeLabel: "parques industriales",
+          title: "Inmobiliarias",
+          typeLabel: "inmobiliarias",
           count: filteredParks.length,
           items: transformIndustrialParksData(filteredParks),
           itemActionText: "Seguir",

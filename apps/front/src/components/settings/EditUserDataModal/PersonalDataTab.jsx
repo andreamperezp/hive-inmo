@@ -23,7 +23,7 @@ export default function PersonalDataTab({
   return (
     <div className={styles.formContent}>
       <Input
-        label={isPersonAccount ? "Nombre" : "Nombre de la empresa/parque"}
+        label={isPersonAccount ? "Nombre" : "Nombre de la inmobiliaria"}
         name="firstName"
         value={formData.firstName}
         onChange={onInputChange}

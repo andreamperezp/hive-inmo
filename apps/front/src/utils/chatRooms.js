@@ -6,7 +6,7 @@ export const SUPPORT_ROLE = "super_admin";
 export const ROLE_LABELS = {
   persona: "Persona",
   empresa: "Inmobiliaria",
-  parque_industrial: "Parque",
+  parque_industrial: "Inmobiliaria",
 };
 
 export const isSupportChat = (chat) => chat?.withUser?.role === SUPPORT_ROLE;
