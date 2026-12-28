@@ -149,6 +149,7 @@ export const globalErrorHandler = (err, req, res, next) => {
         err.message === 'Basic plan users can create maximum 2 communities' ||
         err.message === 'Free plan users can create maximum 1 community' ||
         err.message === 'Invalid role for creating communities' ||
+        err.message === 'Solo las inmobiliarias pueden crear comunidades privadas' ||
         err.message === 'Usuario no encontrado' ||
         err.message === 'El archivo Excel está vacío o no tiene datos válidos' ||
         err.message === 'Solo se permiten archivos Excel (.xlsx, .xls)' ||

@@ -69,7 +69,7 @@ export default function ContactModal({
       onClose();
     } catch (error) {
       console.error("Error sending contact request:", error);
-      showError("Error al enviar la solicitud de contacto");
+      showError("No se pudo enviar la solicitud de contacto.", 3000, () => handleSendRequest());
     } finally {
       setSubmitting(false);
     }

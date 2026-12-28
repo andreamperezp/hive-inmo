@@ -29,6 +29,13 @@
 
   .toastContent {
     position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    p {
+      flex: 1;
+    }
   }
 
   p {
@@ -39,6 +46,30 @@
     line-height: 1.45;
     color: #ffffff;
     text-align: left;
+  }
+
+  .retryButton {
+    flex: none;
+    min-height: 36px;
+    padding: 0 14px;
+    border: 0;
+    border-radius: 18px;
+    background: #f5a623;
+    color: #22262a;
+    font-family: "Inter", sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+
+    &:hover {
+      background: #c47b10;
+      color: #ffffff;
+    }
+
+    &:focus-visible {
+      outline: 2px solid #ffffff;
+      outline-offset: 2px;
+    }
   }
 
   .linkButton {

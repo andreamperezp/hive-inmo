@@ -179,7 +179,7 @@ const PostCard = ({
       }
 
       // Finalmente, error genérico
-      showError("Error al dar me gusta a la publicación");
+      showError("No se pudo dar me gusta a la publicación.", 3000, () => handleLike());
       console.error("Error toggling like:", error);
     } finally {
       setIsLiking(false);

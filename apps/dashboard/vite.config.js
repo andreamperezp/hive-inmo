@@ -19,6 +19,9 @@ export default defineConfig({
     preprocessorOptions: {
       scss: {
         api: 'modern-compiler', // or "modern"
+        // Avisos de Sass por sintaxis vieja: no cambian cómo se ve el panel.
+        silenceDeprecations: ['mixed-decls', 'import', 'global-builtin', 'color-functions', 'legacy-js-api'],
+        quietDeps: true,
         additionalData: `@use "/src/styles/_variables.scss" as *;\n`
       }
     }

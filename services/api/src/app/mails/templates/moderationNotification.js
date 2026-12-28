@@ -1,5 +1,6 @@
 import { EMAIL_ASSETS } from '../../config/assets.js';
 import { loadTemplateCSS } from '../utils/cssLoader.js';
+import { supportEmail } from '../../utils/supportEmail.js';
 
 export const moderationNotificationSubject = 'Moderación de Contenido - hive';
 
@@ -42,7 +43,7 @@ export const moderationNotificationTemplate = (firstName, message) => {
                 
                 <div class="actions">
                     <a href="${process.env.FRONTEND_URL || 'http://localhost:3000'}" class="btn btn-accept">Ir a hive</a>
-                    ${process.env.SUPPORT_EMAIL ? `<a href="mailto:${process.env.SUPPORT_EMAIL}" class="btn btn-secondary">Contactar soporte</a>` : ''}
+                    <a href="mailto:${supportEmail()}" class="btn btn-secondary">Contactar soporte</a>
                 </div>
                 
                 <div class="note">

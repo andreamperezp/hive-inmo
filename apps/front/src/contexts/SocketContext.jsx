@@ -11,7 +11,8 @@ export const SocketProvider = ({ children }) => {
     const [socket, setSocket] = useState(null);
 
     useEffect(() => {
-        const newSocket = io(process.env.NEXT_PUBLIC_MICROSERVICE_CHAT_NOTIFICATION_SOCKET_URL, {
+        const newSocket = io(process.env.NEXT_PUBLIC_MICROSERVICE_CHAT_NOTIFICATION_SOCKET_URL
+            || (process.env.NODE_ENV === "production" ? undefined : "http://localhost:4001"), {
             withCredentials: true,
             transports: ["websocket", "polling"],
         });

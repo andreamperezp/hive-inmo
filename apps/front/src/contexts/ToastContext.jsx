@@ -21,10 +21,12 @@ export const ToastProvider = ({ children }) => {
     duration: 3000,
     linkToPost: null,
     linkLabel: "Ver publicación compartida",
+    onRetry: null,
   });
 
-  const showToast = (status, textSuccess, textError, duration = 3000, linkToPost = null, linkLabel = "Ver publicación compartida") => {
+  const showToast = (status, textSuccess, textError, duration = 3000, linkToPost = null, linkLabel = "Ver publicación compartida", onRetry = null) => {
     setToast({
+      onRetry,
       show: true,
       status,
       textSuccess,
@@ -43,8 +45,13 @@ export const ToastProvider = ({ children }) => {
     showToast(200, message, "", duration, linkToPost, linkLabel);
   };
 
-  const showError = (message, duration = 3000) => {
-    showToast(404, "", message, duration);
+  /**
+   * Muestra un error. Si se pasa onRetry, el aviso suma el botón "Reintentar"
+   * y se queda más tiempo en pantalla para que se pueda tocar.
+   * Uso: showError("No se pudo enviar.", 3000, () => enviar())
+   */
+  const showError = (message, duration = 3000, onRetry = null) => {
+    showToast(404, "", message, onRetry ? Math.max(duration, 7000) : duration, null, undefined, onRetry);
   };
 
   return (
@@ -59,6 +66,7 @@ export const ToastProvider = ({ children }) => {
         duration={toast.duration}
         linkToPost={toast.linkToPost}
         linkLabel={toast.linkLabel}
+        onRetry={toast.onRetry}
       />
     </ToastContext.Provider>
   );

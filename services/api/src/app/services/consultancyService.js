@@ -1,5 +1,6 @@
 import dbManager from '../../database/manager.js';
 import axios from 'axios';
+import { chatServiceUrl, chatServiceKey } from '../utils/chatServiceConfig.js';
 import { formatConsultancyMessage } from '../utils/consultancyMessageFormatters.js';
 
 
@@ -25,8 +26,8 @@ class ConsultancyService {
 
         // Crear chat de consultoría en microservicio
         let chatId = null;
-        const API_KEY = process.env.NOTIFICATION_API_KEY;
-        const NOTIFICATION_MICROSERVICE_URL = process.env.NOTIFICATION_SERVICE_URL;
+        const API_KEY = chatServiceKey();
+        const NOTIFICATION_MICROSERVICE_URL = chatServiceUrl();
 
         try {
             const chatResponse = await axios.post(`${NOTIFICATION_MICROSERVICE_URL}/consultancy/chat`, {

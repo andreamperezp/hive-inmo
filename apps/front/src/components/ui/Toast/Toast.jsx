@@ -13,6 +13,7 @@ import styles from "./Toast.module.scss";
  * @param {string} props.textError - Text to show when the status is Error
  * @param {number} props.duration - Duration of the toast to be visible
  * @param {string|null} props.linkToPost - Optional link to redirect to the shared post
+ * @param {function|null} props.onRetry - Optional: en errores muestra "Reintentar" y la vuelve a ejecutar
  * @returns {JSX.Element} The toast component
  */
 const Toast = ({
@@ -24,6 +25,7 @@ const Toast = ({
   duration,
   linkToPost,
   linkLabel = "Ver publicación compartida",
+  onRetry = null,
 }) => {
   const [loadingBarWidth, setLoadingBarWidth] = useState(0);
 
@@ -75,6 +77,18 @@ const Toast = ({
             </>
           )}
         </p>
+        {status !== 200 && onRetry && (
+          <button
+            type="button"
+            className={styles.retryButton}
+            onClick={() => {
+              setShowToast(false);
+              onRetry();
+            }}
+          >
+            Reintentar
+          </button>
+        )}
       </div>
       <hr
         className={styles["loading-bar"]}

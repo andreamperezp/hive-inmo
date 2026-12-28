@@ -206,7 +206,7 @@ const PostForm = ({ isOpen, onClose, onSubmit }) => {
         } else if (error?.message?.includes("Solo el creador, administradores y moderadores pueden publicar")) {
           showError(error.message);
         } else {
-          showError("Error al crear la publicación");
+          showError("No se pudo crear la publicación.", 3000, () => handleSubmit({ preventDefault() {} }));
         }
       } finally {
         setLoading(false);

@@ -1,6 +1,7 @@
 import bcrypt from 'bcrypt';
 import jwt from 'jsonwebtoken';
 import { v4 as uuidv4 } from 'uuid';
+import { chatServiceUrl, chatServiceKey } from '../utils/chatServiceConfig.js';
 import dbManager from '../../database/manager.js';
 import tokenService from './tokenService.js';
 import emailService from './emailService.js';
@@ -265,11 +266,11 @@ class AuthService {
     async _createAdminChatRoom(userId) {
         try {
             const ADMIN_ID = '550e8400-e29b-41d4-a716-446655440000';
-            const response = await fetch(`${process.env.NOTIFICATION_SERVICE_URL}/chat/create`, {
+            const response = await fetch(`${chatServiceUrl()}/chat/create`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
-                    'Authorization': `Bearer ${process.env.NOTIFICATION_API_KEY}`
+                    'Authorization': `Bearer ${chatServiceKey()}`
                 },
                 body: JSON.stringify({
                     user1: userId,

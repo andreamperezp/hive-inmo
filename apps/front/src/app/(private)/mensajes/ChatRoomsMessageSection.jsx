@@ -798,15 +798,15 @@ const ChatRoomsMessageSection = () => {
 
       setChatIdToSelect(chatId);
 
-      if (role !== roleGroupsOption) {
+      if (role && role !== roleGroupsOption) {
         setRoleGroupsOption(role);
       }
-
+    } catch {
+      // Sin mensajes todavía: no se abre ninguna conversación, solo se carga la lista.
+    } finally {
       if (!checkTheLatestChatMessageSent) {
         setCheckTheLatestChatMessageSent(true);
       }
-    } catch (error) {
-      console.error(error);
     }
   };
 

@@ -1,15 +1,17 @@
 /**
  * Información de contacto común para templates de email.
- * Solo se muestra si SUPPORT_EMAIL está configurado.
+ * El correo sale de utils/supportEmail.js (hoy es de prueba: ver el aviso ahí).
  */
+import { supportEmail } from '../../utils/supportEmail.js';
+
 export const contactInfo = () => {
-  const email = process.env.SUPPORT_EMAIL;
+  const email = supportEmail();
   if (!email) return "";
   return `
         <!-- CONTACTO -->
         <div class="card">
             <h2 style="color: #22262A" class="title">
-                CONTACTO
+                Contacto
             </h2>
             <hr class="divider" />
                 <strong class="contact-item">

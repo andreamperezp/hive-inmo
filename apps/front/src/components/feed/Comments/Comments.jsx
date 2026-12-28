@@ -114,7 +114,7 @@ const Comments = ({ postId, initialComments = [], isVisible, onToggle }) => {
       if (blockError.isBlocked) {
         showError(getBlockedCommunityMessage("comentar en este post"));
       } else {
-        showError("No se pudo publicar el comentario. Intenta nuevamente.");
+        showError("No se pudo publicar el comentario.", 3000, () => handleCommentSubmit({ preventDefault() {} }));
       }
     } finally {
       setSubmitting(false);

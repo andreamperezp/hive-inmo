@@ -14,6 +14,8 @@ export const PAYMENTS_ENABLED = false;
 // /crear-anuncio). En hive los anuncios los carga el equipo desde el panel.
 export const USER_ADS_ENABLED = false;
 
-// Correo de soporte que se muestra a los usuarios. Si no está configurado
-// (NEXT_PUBLIC_SUPPORT_EMAIL), no se muestra ningún correo.
-export const SUPPORT_EMAIL = process.env.NEXT_PUBLIC_SUPPORT_EMAIL || "";
+// Correo de soporte que se muestra a los usuarios (menú, configuración y textos legales).
+// Se puede cambiar con NEXT_PUBLIC_SUPPORT_EMAIL.
+// ⚠️ PRODUCCIÓN: este correo es SOLO DE PRUEBA. Antes de publicar, reemplazarlo por el
+// correo de soporte oficial de hive (acá o en NEXT_PUBLIC_SUPPORT_EMAIL).
+export const SUPPORT_EMAIL = process.env.NEXT_PUBLIC_SUPPORT_EMAIL || "andreaperez@grupodelsud.com";

@@ -1,5 +1,5 @@
-const NOTIFICATION_SERVICE_URL = process.env.NOTIFICATION_SERVICE_URL || 'http://localhost:4001/api/chat-notification/v1';
-const API_KEY = process.env.NOTIFICATION_API_KEY || 'your-api-key';
+import { chatServiceUrl, chatServiceKey } from '../utils/chatServiceConfig.js';
+
 
 class NotificationService {
     /**
@@ -7,11 +7,11 @@ class NotificationService {
      */
     async sendNotification(payload) {
         try {
-            const response = await fetch(`${NOTIFICATION_SERVICE_URL}/notifications`, {
+            const response = await fetch(`${chatServiceUrl()}/notifications`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
-                    'Authorization': `Bearer ${API_KEY}`
+                    'Authorization': `Bearer ${chatServiceKey()}`
                 },
                 body: JSON.stringify(payload)
             });

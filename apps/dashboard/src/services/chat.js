@@ -1,8 +1,15 @@
 import axios from "axios";
 
+// En local, si no hay variables, usa el chat en localhost:4001 con la clave de prueba.
+// En producción estas variables son obligatorias.
+const CHAT_URL = import.meta.env.VITE_MICROSERVICE_CHAT_NOTIFICATION_URL
+  || (import.meta.env.DEV ? "http://localhost:4001/api/chat-notification/v1" : undefined);
+const CHAT_KEY = import.meta.env.VITE_MICROSERVICE_CHAT_NOTIFICATION_API_KEY
+  || (import.meta.env.DEV ? "hive-local-chat" : undefined);
+
 // Dedicated client for Chat/Notification microservice
 const chatApi = axios.create({
-  baseURL: import.meta.env.VITE_MICROSERVICE_CHAT_NOTIFICATION_URL,
+  baseURL: CHAT_URL,
   timeout: 15000,
   headers: {
     "Content-Type": "application/json",
@@ -12,7 +19,7 @@ const chatApi = axios.create({
 // Attach static API key if provided
 chatApi.interceptors.request.use(
   (config) => {
-    const apiKey = import.meta.env.VITE_MICROSERVICE_CHAT_NOTIFICATION_API_KEY;
+    const apiKey = CHAT_KEY;
     if (apiKey) {
       config.headers = config.headers || {};
       config.headers.Authorization = `Bearer ${apiKey}`;

@@ -1,4 +1,4 @@
-require('dotenv').config();
+require('./localEnv');
 
 module.exports = {
   development: {

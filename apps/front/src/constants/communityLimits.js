@@ -1,3 +1,4 @@
+import { PAYMENTS_ENABLED } from "./features";
 /**
  * Límites de comunidades creadas según plan y rol
  * @type {Record<string, Record<string, number | null>>}
@@ -47,7 +48,8 @@ export function canCreateCommunity(planKey, userRole, currentCount) {
 
 /**
  * Verifica si el usuario puede crear comunidades privadas
- * Solo empresas/parques con plan distinto de 'free' pueden crear comunidades privadas
+ * Solo las inmobiliarias (rol 'empresa') pueden crear comunidades privadas.
+ * Con pagos activos, además necesitan un plan distinto de 'free'.
  * @param {Object} profile - Objeto de perfil del usuario
  * @param {Object} profile.role - Rol del usuario
  * @param {string} profile.role.key - Clave del rol (persona, empresa, parque_industrial)
@@ -57,7 +59,7 @@ export function canCreateCommunity(planKey, userRole, currentCount) {
 export function canCreatePrivateCommunity(profile) {
   const roleKey = profile?.role?.key || profile?.roleKey;
   const planKey = profile?.planKey;
-  const isBusinessOrPark = roleKey === 'empresa' || roleKey === 'parque_industrial';
-  const hasValidPlan = planKey && planKey !== 'free';
-  return isBusinessOrPark && hasValidPlan;
+  const isInmobiliaria = roleKey === 'empresa';
+  const hasValidPlan = !PAYMENTS_ENABLED || (planKey && planKey !== 'free');
+  return isInmobiliaria && hasValidPlan;
 }

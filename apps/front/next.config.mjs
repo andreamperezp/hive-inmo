@@ -17,7 +17,7 @@ const nextConfig = {
   sassOptions: {
     additionalData: `@use "src/styles/_variables.scss" as *;`,
     // Evita avisos de deprecación de Sass en consola (en Windows PowerShell se muestran como error)
-    silenceDeprecations: ["import", "legacy-js-api"],
+    silenceDeprecations: ["import", "legacy-js-api", "mixed-decls", "global-builtin", "color-functions"],
     quietDeps: true,
   },
   

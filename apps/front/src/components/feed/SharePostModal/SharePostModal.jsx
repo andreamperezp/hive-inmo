@@ -103,7 +103,7 @@ const SharePostModal = ({ isOpen, onClose, post, onSubmit }) => {
         }
 
         // Finalmente, error genérico
-        showError("Error al compartir el post");
+        showError("No se pudo compartir la publicación.", 3000, () => handleSubmit({ preventDefault() {} }));
       } finally {
         setLoading(false);
       }

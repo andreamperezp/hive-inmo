@@ -9,12 +9,19 @@ import notificationService from './notificationService.js';
 
 const { User, Role, Community, CommunityRequest, CommunityInvitation, CommunityAdmin, CommunityMember, Post, BusinessProfile, CommunityMembershipHistory } = dbManager.models;
 
+// Solo las inmobiliarias (rol 'empresa') pueden tener comunidades privadas.
+const PRIVATE_COMMUNITY_ROLE = 'empresa';
+const PRIVATE_COMMUNITY_ERROR = 'Solo las inmobiliarias pueden crear comunidades privadas';
+
 class CommunityService {
     /**
      * Crear nueva comunidad
      */
     async createCommunity(communityData, userId) {
         const user = await this._validateCommunityCreator(userId);
+        if (communityData.visibility === 'private' && user.role?.key !== PRIVATE_COMMUNITY_ROLE) {
+            throw new Error(PRIVATE_COMMUNITY_ERROR);
+        }
         const [avatarUrl, bannerUrl] = await Promise.all([
             this._processFileUpload(communityData.avatarUrl, 'communities', `community-${userId}-avatar`),
             this._processFileUpload(communityData.bannerUrl, 'communities', `community-${userId}-banner`)
@@ -123,6 +130,15 @@ class CommunityService {
         await this._validateAdminPermissions(communityId, userId);
 
         const oldVisibility = community.visibility;
+
+        // Solo las comunidades creadas por una inmobiliaria pueden pasar a privadas.
+        if (updateData.visibility === 'private' && oldVisibility !== 'private') {
+            const creator = await User.findByPk(community.creatorId, { include: [{ model: Role, as: 'role' }] });
+            if (creator?.role?.key !== PRIVATE_COMMUNITY_ROLE) {
+                throw new Error(PRIVATE_COMMUNITY_ERROR);
+            }
+        }
+
         const updatedCommunity = await community.update(updateData);
 
         if (updateData.visibility && updateData.visibility !== oldVisibility) {

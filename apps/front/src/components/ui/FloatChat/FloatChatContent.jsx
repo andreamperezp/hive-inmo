@@ -211,7 +211,7 @@ const FloatChatContent = () => {
 
   const handleSelectChat = (chat) => {
     if (chatsSelected.length === 3) {
-      showError("Solo puedes tener hasta 3 chats abiertos en simultaneo");
+      showError("Podés tener hasta 3 chats abiertos a la vez.");
       return;
     }
 

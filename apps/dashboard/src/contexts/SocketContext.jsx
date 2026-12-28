@@ -14,10 +14,11 @@ export const SocketProvider = ({ children }) => {
       // Evita crear múltiples conexiones si ya existe una
       if (socket) return;
   
-      const socketUrl = import.meta.env.VITE_MICROSERVICE_CHAT_NOTIFICATION_SOCKET_URL;
+      const socketUrl = import.meta.env.VITE_MICROSERVICE_CHAT_NOTIFICATION_SOCKET_URL
+        || (import.meta.env.DEV ? "http://localhost:4001" : undefined);
   
       if (!socketUrl) {
-        console.error("❌ No se encontró la variable VITE_MICROSERVICE_CHAT_NOTIFICATION_URL");
+        console.error("❌ No se encontró la variable VITE_MICROSERVICE_CHAT_NOTIFICATION_SOCKET_URL");
         return;
       }
   

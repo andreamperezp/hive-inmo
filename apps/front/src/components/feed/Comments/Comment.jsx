@@ -174,7 +174,7 @@ const Comment = ({
       if (blockError.isBlocked) {
         showError(getBlockedCommunityMessage("responder comentarios"));
       } else {
-        showError("No se pudo enviar la respuesta. Intenta nuevamente.");
+        showError("No se pudo enviar la respuesta. Intentá de nuevo.");
       }
     } finally {
       setSubmittingReply(false);
@@ -219,7 +219,7 @@ const Comment = ({
       if (blockError.isBlocked) {
         showError(getBlockedCommunityMessage("responder respuestas"));
       } else {
-        showError("No se pudo enviar la respuesta. Intenta nuevamente.");
+        showError("No se pudo enviar la respuesta. Intentá de nuevo.");
       }
     }
   };

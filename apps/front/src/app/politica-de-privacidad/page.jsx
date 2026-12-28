@@ -1,15 +1,19 @@
+import { SUPPORT_EMAIL } from '@/constants/features';
 import styles from './PoliticaDePrivacidad.module.scss';
 
 export default function PoliticaPage() {
   return (
     <main className={styles.page}>
+      {/* TODO legal antes de publicar: sumar razón social, CUIT y domicilio legal de hive,
+          y confirmar la jurisdicción (hoy dice La Plata, heredada del texto anterior).
+          El correo de soporte sale de SUPPORT_EMAIL (hoy es de prueba). */}
       <div className={`container ${styles.container}`}>
         <div className={styles.content}>
           <h1 className={styles.title}>POLÍTICAS DE PRIVACIDAD</h1>
           
           <section className={styles.section}>
             <p className={styles.intro}>
-              La presente Política de Privacidad (la "Política") conforme se explica a continuación, es implementada por COMUNIDAD (en adelante, en forma indistinta el "Sitio" o "COMUNIDAD" o "Plataforma") cuyo titular es BASVIL S.A.S., CUIT N° 30718886119, con domicilio legal en 37 N° 125, La Plata, República Argentina (en adelante, "COMUNIDAD") como titular del sitio web de hive
+              La presente Política de Privacidad (la "Política") conforme se explica a continuación, es implementada por hive (en adelante, en forma indistinta el "Sitio", "hive" o "Plataforma"), titular del sitio web de hive y responsable del tratamiento de los datos
             </p>
             <p className={styles.intro}>
               Quienes visiten, naveguen y/o ingresen en la Plataforma habiendo aceptado los términos y condiciones disponible en el sitio (en adelante el "Usuario" o, los "Usuarios" implica el conocimiento y plena aceptación con respecto a todas y cada una de las disposiciones contenidas en las presentes Políticas de Privacidad por parte de dicho Usuario. La Política de Privacidad se complementa íntegramente con los términos y condiciones.
@@ -18,29 +22,29 @@ export default function PoliticaPage() {
               Esta Política fue implementada con el objetivo de garantizar el derecho fundamental de los Usuarios a la protección de sus datos de carácter personal en todo de conformidad con la Ley Nacional 25.326, y concordantes y decreto reglamentario y/o cualquiera que en el futuro las reemplace y/o modifique, tomando como base el Reglamento General de Protección de Datos de la Unión Europea o "RGPD").
             </p>
             <p className={styles.intro}>
-              Procesaremos cualquier información personal que nos proporcione o que tengamos de otro modo en relación con usted de la manera establecida en esta Política de Privacidad. La información podrá proporcionarse a través del sitio (el "Sitio web"), llamadas telefónicas o cualquier otro medio. Asimismo, COMUNIDAD podrá requerirle en todo momento información a los Usuarios para prestarle todo o parte del Servicio.
+              Procesaremos cualquier información personal que nos proporcione o que tengamos de otro modo en relación con usted de la manera establecida en esta Política de Privacidad. La información podrá proporcionarse a través del sitio (el "Sitio web"), llamadas telefónicas o cualquier otro medio. Asimismo, hive podrá requerirle en todo momento información a los Usuarios para prestarle todo o parte del Servicio.
             </p>
             <p className={styles.intro}>
-              Toda información que reciba COMUNIDAD de sus Usuarios será debidamente resguardada y no podrá comunicarse, modificarse o divulgarse salvo los casos previstos en la presente, los términos y condiciones o en la legislación vigente. COMUNIDAD actuará, en todo momento, de buena fe con sujeción a los principios de confianza, transparencia y protección de datos personales aplicables al tratamiento de datos de sus usuarios, brindando seguridad y confidencialidad.
+              Toda información que reciba hive de sus Usuarios será debidamente resguardada y no podrá comunicarse, modificarse o divulgarse salvo los casos previstos en la presente, los términos y condiciones o en la legislación vigente. hive actuará, en todo momento, de buena fe con sujeción a los principios de confianza, transparencia y protección de datos personales aplicables al tratamiento de datos de sus usuarios, brindando seguridad y confidencialidad.
             </p>
             <p className={styles.intro}>
-              Al aceptar la política de privacidad, usted acepta que comprende y establece que presta consentimiento expreso para el tratamiento y uso de su información personal según lo establecido en esta Política de Privacidad, incluido el consentimiento para que COMUNIDAD y nuestros subsidiarias y/o agentes que tengan vinculación con COMUNIDAD, ya sea de forma directa o indirecta, utilicen sus datos con fines específicos.
+              Al aceptar la política de privacidad, usted acepta que comprende y establece que presta consentimiento expreso para el tratamiento y uso de su información personal según lo establecido en esta Política de Privacidad, incluido el consentimiento para que hive y nuestros subsidiarias y/o agentes que tengan vinculación con hive, ya sea de forma directa o indirecta, utilicen sus datos con fines específicos.
             </p>
             <p className={styles.intro}>
-              El Usuario que no acepte, se halle en desacuerdo, o incurriere en incumplimiento de las disposiciones fijadas por COMUNIDAD en estas Políticas de Privacidad, no contará con autorización para acceder al Sitio y/o Aplicación, continuar con el uso del Servicio ni de los contenidos que existen o puedan existir en el Sitio y/o la Aplicación, debiendo abstenerse de acceder y/o utilizar el Sitio y/o la Aplicación y/o el Servicio.
+              El Usuario que no acepte, se halle en desacuerdo, o incurriere en incumplimiento de las disposiciones fijadas por hive en estas Políticas de Privacidad, no contará con autorización para acceder al Sitio y/o Aplicación, continuar con el uso del Servicio ni de los contenidos que existen o puedan existir en el Sitio y/o la Aplicación, debiendo abstenerse de acceder y/o utilizar el Sitio y/o la Aplicación y/o el Servicio.
             </p>
             <p className={styles.intro}>
-              Al utilizar, ingresar, visitar, brindar información y/o registrarse en el Sitio, COMUNIDAD podrá acceder, recolectar o requerirle que proporcione ciertos Datos Personales a los Usuarios, los cuales serán resguardados por COMUNIDAD.
+              Al utilizar, ingresar, visitar, brindar información y/o registrarse en el Sitio, hive podrá acceder, recolectar o requerirle que proporcione ciertos Datos Personales a los Usuarios, los cuales serán resguardados por hive.
             </p>
           </section>
 
           <section className={styles.section}>
             <h2 className={styles.heading}>CAMBIOS EN LA POLÍTICA DE PRIVACIDAD</h2>
             <p>
-              Actualizaremos la presente Política de Privacidad cuando sea necesario. COMUNIDAD enviará a los Usuarios los avisos sobre los cambios y modificaciones sustanciales de dichas políticas a través del correo electrónico o de otro medio que asegure la notificación correspondiente, y en caso de ser necesario, recolectará nuevamente el consentimiento de los Usuarios, titulares de Datos para el procesamiento de sus Datos Personales.
+              Actualizaremos la presente Política de Privacidad cuando sea necesario. hive enviará a los Usuarios los avisos sobre los cambios y modificaciones sustanciales de dichas políticas a través del correo electrónico o de otro medio que asegure la notificación correspondiente, y en caso de ser necesario, recolectará nuevamente el consentimiento de los Usuarios, titulares de Datos para el procesamiento de sus Datos Personales.
             </p>
             <p>
-              En ningún caso COMUNIDAD modificará las políticas ni prácticas para hacerlas menos eficaces en la protección de los datos personales de los Usuarios cuyos datos son tratados conforme esta Política.
+              En ningún caso hive modificará las políticas ni prácticas para hacerlas menos eficaces en la protección de los datos personales de los Usuarios cuyos datos son tratados conforme esta Política.
             </p>
           </section>
 
@@ -77,16 +81,16 @@ export default function PoliticaPage() {
           <section className={styles.section}>
             <h2 className={styles.heading}>PROTECCIÓN DE DATOS. CESION DE DATOS PERSONALES</h2>
             <p>
-              COMUNIDAD está obligado a mantener secreto profesional respecto de estos y a una absoluta confidencialidad (artículo 10 de la Ley 25.326). Tal obligación subsistirá aun después de finalizada su relación. COMUNIDAD podrá ser relevado de dicha obligación por resolución judicial y cuando medien razones fundadas relativas a la seguridad pública, la defensa nacional o la salud pública.
+              hive está obligado a mantener secreto profesional respecto de estos y a una absoluta confidencialidad (artículo 10 de la Ley 25.326). Tal obligación subsistirá aun después de finalizada su relación. hive podrá ser relevado de dicha obligación por resolución judicial y cuando medien razones fundadas relativas a la seguridad pública, la defensa nacional o la salud pública.
             </p>
             <p>
-              COMUNIDAD mantiene sus datos personales de forma confidencial y limita el acceso a sus datos personales a aquellas personas que específicamente los necesitan para llevar a cabo sus actividades vinculadas a los Servicios que prestamos.
+              hive mantiene sus datos personales de forma confidencial y limita el acceso a sus datos personales a aquellas personas que específicamente los necesitan para llevar a cabo sus actividades vinculadas a los Servicios que prestamos.
             </p>
             <p>
-              Sin perjuicio de lo expuesto todos los usuarios, mediante la aceptación de los términos y condiciones (y por consiguiente la presente política de privacidad), autorizan a la COMUNIDAD a ceder sus datos personales a otras empresas –tanto dependientes como no dependientes de COMUNIDAD-, a tratar los datos personales suministrados en la solicitud y cuenta de usuario, así como todos los datos personales que COMUNIDAD obtenga durante la vigencia de su participación en el sitio -y aun después de ella o culminada la misma en los términos de la Normativa Aplicable, autorizando a cederlos a terceros y a emplearlos con fines publicitarios y/o comerciales, así como a su cesión trasnacional.
+              Sin perjuicio de lo expuesto todos los usuarios, mediante la aceptación de los términos y condiciones (y por consiguiente la presente política de privacidad), autorizan a hive a ceder sus datos personales a otras empresas –tanto dependientes como no dependientes de hive-, a tratar los datos personales suministrados en la solicitud y cuenta de usuario, así como todos los datos personales que hive obtenga durante la vigencia de su participación en el sitio -y aun después de ella o culminada la misma en los términos de la Normativa Aplicable, autorizando a cederlos a terceros y a emplearlos con fines publicitarios y/o comerciales, así como a su cesión trasnacional.
             </p>
             <p>
-              Independientemente de la jurisdicción que se trate, COMUNIDAD se compromete a cumplir con toda la normativa vigente y aplicable con relación a la transferencia nacional e internacional de datos personales, velando en todo momento por la protección de los derechos de los Usuarios.
+              Independientemente de la jurisdicción que se trate, hive se compromete a cumplir con toda la normativa vigente y aplicable con relación a la transferencia nacional e internacional de datos personales, velando en todo momento por la protección de los derechos de los Usuarios.
             </p>
             <p>
               A modo de ejemplo ponemos una lista no taxativa de casos en los que podremos ceder sus datos personales, persiguiendo fines determinados como ser:
@@ -109,7 +113,7 @@ export default function PoliticaPage() {
           <section className={styles.section}>
             <h2 className={styles.heading}>CONSERVACIÓN DE DATOS</h2>
             <p>
-              Los datos personales serán conservados mientras poseas la calidad de usuario y/o utilices los servicios que COMUNIDAD pudiera presentarle. Una vez finalizado el contrato –baja de usuario por las causales mencionadas en los términos y condiciones- COMUNIDAD conservará sus datos por 5 años. Los datos serán suprimidos conforme a lo dispuesto en la normativa de protección de datos lo que implica su bloqueo, estando disponibles tan solo a solicitud de Jueces y tribunales, el Ministerio Fiscal o las Administraciones Públicas competentes durante el plazo de prescripción de las acciones que pudieran derivar y, transcurrido éste, su completa eliminación.
+              Los datos personales serán conservados mientras poseas la calidad de usuario y/o utilices los servicios que hive pudiera presentarle. Una vez finalizado el contrato –baja de usuario por las causales mencionadas en los términos y condiciones- hive conservará sus datos por 5 años. Los datos serán suprimidos conforme a lo dispuesto en la normativa de protección de datos lo que implica su bloqueo, estando disponibles tan solo a solicitud de Jueces y tribunales, el Ministerio Fiscal o las Administraciones Públicas competentes durante el plazo de prescripción de las acciones que pudieran derivar y, transcurrido éste, su completa eliminación.
             </p>
             <p>
               En cualquier caso, si al finalizar la vigencia del Contrato y el plazo indicado precedentemente existieran litigios pendientes, los datos podrán conservarse durante la tramitación de los mismos, en tanto no recaiga resolución definitiva (fecha en la que se procederá a su bloqueo y posterior borrado), si bien sólo podrán utilizarse a fines probatorios.
@@ -121,10 +125,10 @@ export default function PoliticaPage() {
               Si se realiza algún cambio sustancial en esta Política de Privacidad, daremos aviso para informarle con anticipación por correo electrónico, aviso en el sitio web u otros canales de comunicación acordados. Le comunicaremos los cambios con anticipación, dándole una cantidad de tiempo adecuada para que los considere y comprenda antes de que entren en vigencia.
             </p>
             <p>
-              Si se niega a aceptar los cambios a la Política de privacidad, o no acepta los cambios dentro del período de tiempo, es posible que no podamos continuar brindando algunos o todos los productos y servicios. En ningún caso COMUNIDAD modificará las políticas ni prácticas para hacerlas menos eficaces en la protección de los datos personales de los Usuarios cuyos datos son tratados conforme esta Política y el Contrato.
+              Si se niega a aceptar los cambios a la Política de privacidad, o no acepta los cambios dentro del período de tiempo, es posible que no podamos continuar brindando algunos o todos los productos y servicios. En ningún caso hive modificará las políticas ni prácticas para hacerlas menos eficaces en la protección de los datos personales de los Usuarios cuyos datos son tratados conforme esta Política y el Contrato.
             </p>
             <p>
-              Desde COMUNIDAD, tomaremos todas las precauciones razonables técnicas y organizacionales existentes a los fines de evitar la pérdida, mal uso o alteración de su información personal. De todas maneras, usted reconoce que la transmisión de datos en internet es inherentemente insegura y que no se puede garantizar absolutamente la seguridad de los mismos.
+              Desde hive, tomaremos todas las precauciones razonables técnicas y organizacionales existentes a los fines de evitar la pérdida, mal uso o alteración de su información personal. De todas maneras, usted reconoce que la transmisión de datos en internet es inherentemente insegura y que no se puede garantizar absolutamente la seguridad de los mismos.
             </p>
           </section>
 
@@ -156,7 +160,7 @@ export default function PoliticaPage() {
           <section className={styles.section}>
             <h2 className={styles.heading}>CANCELACIÓN DE CUENTA</h2>
             <p>
-              Tenga en cuenta que después de cancelar una Cuenta, toda información que COMUNIDAD haya obtenido de la Cuenta no se eliminan permanentemente. Almacenamos la información del Usuario para permitirle reabrir su Cuenta en cualquier momento. Sin embargo, no ofrecemos ninguna garantía, y no tendremos ninguna responsabilidad u obligación de garantizar, que toda la información de la cuenta y el progreso relacionado con los servicios estarán disponibles o accesibles o que todas las funciones podrán recuperarse o reanudarse.
+              Tenga en cuenta que después de cancelar una Cuenta, toda información que hive haya obtenido de la Cuenta no se eliminan permanentemente. Almacenamos la información del Usuario para permitirle reabrir su Cuenta en cualquier momento. Sin embargo, no ofrecemos ninguna garantía, y no tendremos ninguna responsabilidad u obligación de garantizar, que toda la información de la cuenta y el progreso relacionado con los servicios estarán disponibles o accesibles o que todas las funciones podrán recuperarse o reanudarse.
             </p>
             <p>
               Tras la cancelación de la Cuenta o la ejecución de una solicitud de eliminación la información anónima del Usuario puede persistir internamente en nuestras copias de seguridad, archivos de almacenamiento o bases de datos similares, y aún puede usarse de forma anónima para nuestro soporte interno, administración y mantenimiento de registros, persiguiendo los mismos fines ya descriptos.
@@ -165,7 +169,7 @@ export default function PoliticaPage() {
               También podemos mantener cierta información en copias de seguridad o registros de archivo si así lo exige la ley o si es relevante para prevenir fraudes o violaciones futuras de nuestras políticas o para fines comerciales legítimos cuando lo permita la ley aplicable. Todos los datos retenidos seguirán estando sujetos a nuestra Política vigente en ese momento.
             </p>
             <p>
-              Después de la cancelación de una Cuenta, para reactivar su Cuenta y potencialmente recuperar información anterior y continuar donde la dejó el Usuario correspondiente, deberá ponerse en contacto con nosotros a los correos de referencia de nuestro soporte, utilizando la dirección de correo electrónico asociada con su Cuenta.
+              Después de la cancelación de una Cuenta, para reactivar su Cuenta y potencialmente recuperar información anterior y continuar donde la dejó el Usuario correspondiente, deberá ponerse en contacto con nosotros al correo de soporte {SUPPORT_EMAIL}, utilizando la dirección de correo electrónico asociada con su Cuenta.
             </p>
           </section>
 
@@ -176,15 +180,15 @@ export default function PoliticaPage() {
             </p>
             <ul className={styles.list}>
               <li>Tenemos su consentimiento para hacerlo;</li>
-              <li>Tenemos un contrato con usted y es necesario tratar sus datos personales para llevar a cabo nuestro contrato con usted, incluso para proporcionarle los beneficios de la Plataforma COMUNIDAD y operar nuestro negocio;</li>
-              <li>El tratamiento responde a nuestros legítimos intereses comerciales (en aquellas jurisdicciones en las que el interés comercial legítimo es una base legítima para el tratamiento), como el funcionamiento de nuestras empresas, la mejora y el desarrollo de la Plataforma COMUNIDAD, la comunicación con usted, la comercialización de nuestras ofertas y servicios y la personalización de su experiencia, así como la detección de actividades ilegales; o</li>
+              <li>Tenemos un contrato con usted y es necesario tratar sus datos personales para llevar a cabo nuestro contrato con usted, incluso para proporcionarle los beneficios de la Plataforma hive y operar nuestro negocio;</li>
+              <li>El tratamiento responde a nuestros legítimos intereses comerciales (en aquellas jurisdicciones en las que el interés comercial legítimo es una base legítima para el tratamiento), como el funcionamiento de nuestras empresas, la mejora y el desarrollo de la Plataforma hive, la comunicación con usted, la comercialización de nuestras ofertas y servicios y la personalización de su experiencia, así como la detección de actividades ilegales; o</li>
               <li>Tenemos que cumplir con los requisitos legales, incluyendo las leyes y reglamentos aplicables.</li>
             </ul>
             <p>
               Los datos personales se utiliza para los siguientes fines, entre ellos:
             </p>
             <ul className={styles.list}>
-              <li>Proporcionarle la Plataforma COMUNIDAD, crear su cuenta y gestionar nuestra relación con usted.</li>
+              <li>Proporcionarle la Plataforma hive, crear su cuenta y gestionar nuestra relación con usted.</li>
               <li>Mejorar y desarrollar nuestros productos y servicios analizando cómo se utilizan y cómo se interactúa con ellos, así como evaluando el uso y las interacciones con nuestra Plataforma y ciertos contenidos que nuestros usuarios envían o muestran a través de la Plataforma, incluyendo la realización de análisis de datos para desarrollar conocimientos sobre usted, sus necesidades y preferencias para que podamos hacer predicciones, recomendaciones y productos más informados para nuestros usuarios.</li>
               <li>Dirigir y gestionar nuestro negocio, incluyendo la resolución de disputas financieras y de facturación.</li>
               <li>Evaluar su elegibilidad para ofertas financieras u otras ofertas de marketing, productos y servicios</li>
@@ -192,13 +196,13 @@ export default function PoliticaPage() {
               <li>Proteger contra el mal uso o el abuso de nuestros servicios y garantizar el cumplimiento de nuestras condiciones, incluso en relación con el contenido que nuestros usuarios envían o muestran a través de la Plataforma</li>
               <li>Comercializar nuestros servicios, productos y experiencias, incluyendo la entrega de regalos y materiales promocionales, recomendaciones de productos y otras comunicaciones no transaccionales por correo electrónico, correo postal, teléfono, SMS o notificaciones push, de acuerdo con sus preferencias de marketing</li>
               <li>Personalizar su experiencia y adaptar las recomendaciones, la publicidad y las ofertas que se le presentan, incluso mediante el desarrollo de conocimientos sobre usted y sus necesidades basados en sus interacciones con los productos, servicios y ofertas de nuestra plataforma</li>
-              <li>Combinar y disociar la información sobre sus interacciones con COMUNIDAD para crear estadísticas agregadas y anónimas para su uso en la investigación y para la comercialización, promoción, mejora y desarrollo de nuestra plataforma</li>
+              <li>Combinar y disociar la información sobre sus interacciones con hive para crear estadísticas agregadas y anónimas para su uso en la investigación y para la comercialización, promoción, mejora y desarrollo de nuestra plataforma</li>
               <li>Proporcionarle apoyo y resolver disputas</li>
               <li>Llevar a cabo investigaciones, incluso asociándose con instituciones académicas</li>
               <li>Cumplir con nuestros requisitos legales y reglamentarios</li>
               <li>Autenticar su identidad.</li>
               <li>Gestionar las inscripciones y la asistencia a los eventos, incluido el envío de comunicaciones relacionadas con ellos</li>
-              <li>Proteger los derechos, la propiedad, la seguridad o la protección de la plataforma de COMUNIDAD, de nuestros usuarios, empleados u otros y evitar actividades fraudulentas o ilegales</li>
+              <li>Proteger los derechos, la propiedad, la seguridad o la protección de la plataforma de hive, de nuestros usuarios, empleados u otros y evitar actividades fraudulentas o ilegales</li>
               <li>Ejercer nuestros derechos en el curso de procedimientos judiciales, administrativos o de arbitraje</li>
               <li>Hacer cumplir, remediar o aplicar nuestras condiciones de servicio u otros acuerdos y/o</li>
               <li>Tratar sus datos para otros fines compatibles con los fines divulgados, siempre y cuando lo permita la legislación aplicable.</li>
@@ -225,10 +229,10 @@ export default function PoliticaPage() {
           <section className={styles.section}>
             <h2 className={styles.heading}>USO DE COOKIES</h2>
             <p>
-              Las cookies son pequeños archivos de texto que se guardan en su ordenador. Estos archivos se pueden rastrear si su terminal ya se ha comunicado con nuestra web. La lectura de cookies nos permite personalizar nuestras páginas web para usted y facilitarle el uso. COMUNIDAD puede utilizar cookies y componentes activos (por ejemplo, JavaScript) para realizar un seguimiento de las preferencias del visitante y, de este modo, poder diseñar las páginas web de manera óptima.
+              Las cookies son pequeños archivos de texto que se guardan en su ordenador. Estos archivos se pueden rastrear si su terminal ya se ha comunicado con nuestra web. La lectura de cookies nos permite personalizar nuestras páginas web para usted y facilitarle el uso. hive puede utilizar cookies y componentes activos (por ejemplo, JavaScript) para realizar un seguimiento de las preferencias del visitante y, de este modo, poder diseñar las páginas web de manera óptima.
             </p>
             <p>
-              COMUNIDAD podrá integrar contenidos y servicios de otros proveedores (por ejemplo, YouTube, Facebook, Twitter), los que, a su vez, pueden utilizar cookies y componentes activos. Robert Bosch no influye en el tratamiento de los datos personales a través de estos proveedores.
+              hive podrá integrar contenidos y servicios de otros proveedores (por ejemplo, YouTube, Facebook, Twitter), los que, a su vez, pueden utilizar cookies y componentes activos. Robert Bosch no influye en el tratamiento de los datos personales a través de estos proveedores.
             </p>
             <h3 className={styles.subheading}>Desactivación y eliminación de cookies</h3>
             <p>
@@ -248,10 +252,10 @@ export default function PoliticaPage() {
               La validez, vigencia e interpretación de este Convenio se regirán exclusivamente por las leyes de la República Argentina. En caso de reclamo o conflicto proveniente de una transacción Las partes solucionarán de buena fe, por medio de consulta mutua, toda cuestión o disputa que surja de o en relación con este Convenio y tratarán de llegar a un acuerdo satisfactorio sobre dichas cuestiones o disputas.
             </p>
             <p>
-              Las mismas deberán canalizarse por escrito al correo: indicando: su reclamo en forma detallada y lo pretendido en términos positivos, nombre y apellido completo, tipo y número de documento, dirección exacta de residencia, teléfono y correo electrónico. COMUNIDAD tendrá 30 días para analizar el reclamo y brindar una respuesta a la Persona Usuaria.
+              Las mismas deberán canalizarse por escrito al correo {SUPPORT_EMAIL}, indicando: su reclamo en forma detallada y lo pretendido en términos positivos, nombre y apellido completo, tipo y número de documento, dirección exacta de residencia, teléfono y correo electrónico. hive tendrá 30 días para analizar el reclamo y brindar una respuesta a la Persona Usuaria.
             </p>
             <p>
-              En caso de no arribarse a una solución de acuerdo a lo establecido precedentemente o el usuario no esté de acuerdo con la solución dada por COMUNIDAD, las partes acuerdan expresamente que cualquier controversia, divergencia, reclamo, o duda en la interpretación y/o en la aplicación de este Convenio, será sometida a la jurisdicción exclusiva de los Tribunales de la Ciudad de La Plata, con renuncia a cualquier otro fuero o jurisdicción. A estos efectos COMUNIDAD, tiene su domicilio legal en …, quedando establecido que las comunicaciones y emplazamientos con motivo del presente contrato se efectuarán por vía electrónica, exclusivamente.
+              En caso de no arribarse a una solución de acuerdo a lo establecido precedentemente o el usuario no esté de acuerdo con la solución dada por hive, las partes acuerdan expresamente que cualquier controversia, divergencia, reclamo, o duda en la interpretación y/o en la aplicación de este Convenio, será sometida a la jurisdicción exclusiva de los Tribunales de la Ciudad de La Plata, con renuncia a cualquier otro fuero o jurisdicción. A estos efectos, queda establecido que las comunicaciones y emplazamientos con motivo del presente contrato se efectuarán por vía electrónica, exclusivamente.
             </p>
           </section>
 

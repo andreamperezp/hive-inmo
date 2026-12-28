@@ -2,14 +2,22 @@
 
 import axios from "axios";
 
+// En local, si no hay variables, usa el chat en localhost:4001 con la clave de prueba.
+// En producción estas variables son obligatorias.
+const isProd = process.env.NODE_ENV === "production";
+const CHAT_URL = process.env.MICROSERVICE_CHAT_NOTIFICATION_URL
+    || (isProd ? undefined : "http://localhost:4001/api/chat-notification/v1");
+const CHAT_KEY = process.env.MICROSERVICE_CHAT_NOTIFICATION_API_KEY
+    || (isProd ? undefined : "hive-local-chat");
+
 const api = axios.create({
-    baseURL: process.env.MICROSERVICE_CHAT_NOTIFICATION_URL
+    baseURL: CHAT_URL
 });
 
 // Interceptor para incluir el token en cada solicitud
 api.interceptors.request.use(
     (config) => {
-        const token = process.env.MICROSERVICE_CHAT_NOTIFICATION_API_KEY;
+        const token = CHAT_KEY;
         if (token) {
             config.headers.Authorization = `Bearer ${token}`;
         }

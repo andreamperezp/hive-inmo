@@ -57,7 +57,8 @@
     "version:major": "node scripts/version-bump.js major",
     "version:tag": "node scripts/version-bump.js patch --tag",
     "changelog": "echo 'Actualizar CHANGELOG.md manualmente'",
-    "rebrand:db": "node scripts/rebrand-db.js"
+    "rebrand:db": "node scripts/rebrand-db.js",
+    "seed:chat-demo": "node scripts/seed-chat-demo.js"
   },
   "keywords": [],
   "author": "hive",

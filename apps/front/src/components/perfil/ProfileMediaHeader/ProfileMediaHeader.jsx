@@ -47,7 +47,7 @@ const ProfileMediaHeader = ({
       if (!file) return;
 
       if (!ACCEPTED_MIME_TYPES.includes(file.type)) {
-        showError("Invalid file type. Use JPEG, JPG, PNG or WEBP.");
+        showError("Formato inválido. Usá JPEG, JPG, PNG o WEBP.");
         return;
       }
 
@@ -75,7 +75,7 @@ const ProfileMediaHeader = ({
       if (!file) return;
 
       if (!ACCEPTED_MIME_TYPES.includes(file.type)) {
-        showError("Formato inválido. Usa JPEG, JPG, PNG o WEBP.");
+        showError("Formato inválido. Usá JPEG, JPG, PNG o WEBP.");
         return;
       }
 
