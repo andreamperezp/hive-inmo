@@ -21,3 +21,30 @@ La rama `main` parte del código **tal como fue entregado** (commit base).
 ## Entornos
 - `main` → producción futura
 - `staging` → dominio de prueba del refactor
+
+## Correr en local (computadora nueva)
+
+Se necesita instalar una sola vez:
+- **Git**: https://git-scm.com/download/win
+- **Node.js 22 LTS**: https://nodejs.org
+- **PostgreSQL 16 o más nuevo**: https://www.postgresql.org/download/windows/ (anotá la contraseña que te pide)
+
+Después, en una ventana de cmd:
+
+```bash
+cd /d C:\dev
+git clone -b staging https://github.com/andreamperezp/hive-inmo.git
+cd hive-inmo
+node scripts/setup-local.mjs
+```
+
+El script instala las dependencias, crea los archivos de configuración local
+(`.env` / `.env.local`, que no se suben al repo) y la base de datos.
+
+Luego, una ventana por servicio, cada una con `npm run dev`:
+`services\api` (primero) · `services\chat-notifications` · `apps\front` · `apps\dashboard`.
+
+Con todo abierto, una sola vez en `services\api`: `npm run seed:local`.
+
+- Web: http://localhost:3000 — `martina@hive.test` / `Hive2026!` (también `lucas@hive.test`)
+- Panel: http://localhost:5173 — `admin@hive.test` / `Password123!`

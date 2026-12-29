@@ -178,12 +178,12 @@ if (process.env.NODE_ENV !== 'test') {
             console.error(`${red}❌ Error synchronizing models:${reset}`, error.message);
         });
     } else if (process.env.NODE_ENV === 'development') {
+        // force: false para no borrar las conversaciones cada vez que se reinicia el chat.
         sequelize.sync({
-            force: true,
-            logging: console.log
+            force: false,
+            logging: false
         }).then(() => {
-            console.log(`${green}🔄 Models synchronized (force: true)${reset}`);
-            console.log(`${yellow}🔧 Logging enabled (development)${reset}`);
+            console.log(`${green}🔄 Models synchronized (force: false)${reset}`);
             httpServer.listen(port, async () => {
                 const dbConnected = await testConnection();
                 const dbStatus = dbConnected ? `${green}✅ Connected${reset}` : `${red}❌ Disconnected${reset}`;

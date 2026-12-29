@@ -5,6 +5,9 @@ const path = require('path');
 const fs = require('fs');
 require('dotenv').config({ path: path.join(__dirname, '../../.env') });
 
+// Sin NODE_ENV se asume desarrollo (local).
+if (!process.env.NODE_ENV) process.env.NODE_ENV = 'development';
+
 if (process.env.NODE_ENV !== 'production') {
   // Reusa los datos de conexión de la API (services/api/.env) si el chat no tiene los suyos.
   const apiEnv = path.join(__dirname, '../../../api/.env');

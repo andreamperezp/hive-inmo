@@ -26,6 +26,10 @@ const seedAdmin = async () => {
             console.log('🌱 Seeding admin...');
             const adminSeeder = await import('../src/database/seeders/20250814100002-demo-admin.cjs');
             await adminSeeder.default.up(queryInterface, sequelize.Sequelize);
+            const [[check]] = await sequelize.query("SELECT COUNT(*) as count FROM users WHERE email = 'admin@hive.test'");
+            if (parseInt(check.count) === 0) {
+                throw new Error('No se creó el admin: faltan los roles o los planes. Corré npm run seed:local');
+            }
             console.log('✅ Admin seeded successfully');
         } else if (RESET) {
             const hash = await bcrypt.hash('Password123!', 12);

@@ -1,3 +1,4 @@
+import { PAYMENTS_ENABLED } from './features.js';
 import { MercadoPagoConfig, Preference, Payment, MerchantOrder, PreApproval } from 'mercadopago';
 
 // Configurar cliente MercadoPago
@@ -73,7 +74,8 @@ export const getPreapprovalStartDate = () => {
 };
 
 // Validaciones de configuración
-if (!process.env.MP_ACCESS_TOKEN) {
+// Solo es obligatorio con los pagos encendidos (PAYMENTS_ENABLED=true).
+if (PAYMENTS_ENABLED && !process.env.MP_ACCESS_TOKEN) {
     throw new Error('MP_ACCESS_TOKEN is required');
 }
 
