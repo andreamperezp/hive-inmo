@@ -34,7 +34,7 @@ const lines = rl[Symbol.asyncIterator]();
 const ask = async (q) => { process.stdout.write(q); const { value } = await lines.next(); return (value || '').trim(); };
 console.log('Instalación local de hive\n');
 const dbUser = (await ask('Usuario de PostgreSQL [postgres]: ')) || 'postgres';
-const dbPassword = await ask('Contraseña de PostgreSQL (la que pusiste al instalarlo): ');
+const dbPassword = await ask('Contraseña de PostgreSQL (Enter si no tiene, como en Postgres.app): ');
 rl.close();
 
 // 1. Dependencias
@@ -116,11 +116,11 @@ try {
 
 console.log(`
 🎉 Instalación lista. Siguientes pasos (ver README, sección "Correr en local"):
-  1. services\\api                 → npm run dev   (la primera vez crea las tablas)
-  2. services\\chat-notifications  → npm run dev
-  3. apps\\front                   → npm run dev
-  4. apps\\dashboard               → npm run dev
-  5. Con todo abierto, en otra ventana en services\\api:
+  1. services/api                 → npm run dev   (la primera vez crea las tablas)
+  2. services/chat-notifications  → npm run dev
+  3. apps/front                   → npm run dev
+  4. apps/dashboard               → npm run dev
+  5. Con todo abierto, en otra ventana en services/api:
        npm run seed:local
      (crea el admin del panel y las cuentas de prueba con una conversación)
 

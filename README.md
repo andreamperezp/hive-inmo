@@ -27,7 +27,9 @@ La rama `main` parte del código **tal como fue entregado** (commit base).
 Se necesita instalar una sola vez:
 - **Git**: https://git-scm.com/download/win
 - **Node.js 22 LTS**: https://nodejs.org
-- **PostgreSQL 16 o más nuevo**: https://www.postgresql.org/download/windows/ (anotá la contraseña que te pide)
+- **PostgreSQL 16 o más nuevo**: en Windows https://www.postgresql.org/download/windows/ (anotá la contraseña);
+  en Mac https://postgresapp.com (usuario `postgres`, sin contraseña)
+- En Mac, Git viene con `xcode-select --install`
 
 Después, en una ventana de cmd:
 
