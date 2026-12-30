@@ -318,7 +318,7 @@
               &.tab-close-chat-button {
                 svg {
                   path {
-                    stroke: $red;
+                    stroke: $hive-carbon-900;
                   }
                 }
               }
@@ -383,7 +383,7 @@
 
             svg {
               path {
-                stroke: $red;
+                stroke: $hive-carbon-900;
               }
             }
           }
@@ -502,7 +502,7 @@
 
                 svg {
                   path {
-                    fill: $blue-600;
+                    stroke: $blue-600;
                   }
                 }
               }
@@ -512,7 +512,7 @@
 
                 svg {
                   path {
-                    fill: $white-600;
+                    stroke: $white-600;
                   }
                 }
               }
@@ -608,7 +608,7 @@
 
               svg {
                 path {
-                  stroke: $red;
+                  stroke: $hive-carbon-900;
                 }
               }
             }
@@ -668,7 +668,7 @@
 
               svg {
                 path {
-                  stroke: $red;
+                  stroke: $hive-carbon-900;
                 }
               }
             }
@@ -937,7 +937,7 @@
       }
 
       button svg path {
-        fill: $hive-crema;
+        fill: none;
         stroke: $hive-crema;
       }
     }
@@ -984,7 +984,7 @@
             right: 12px;
 
             svg path {
-              fill: $hive-acero;
+              stroke: $hive-acero;
             }
           }
 

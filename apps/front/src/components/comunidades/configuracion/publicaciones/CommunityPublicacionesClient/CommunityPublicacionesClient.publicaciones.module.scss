@@ -137,3 +137,7 @@
   color: #111;
 }
 
+/* Manual de Marca 2026: tipografía */
+.date {
+  @include tipo-datos;
+}

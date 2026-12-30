@@ -489,7 +489,7 @@
 
                   svg {
                     path {
-                      fill: $blue-600;
+                      stroke: $blue-600;
                     }
                   }
                 }
@@ -499,7 +499,7 @@
 
                   svg {
                     path {
-                      fill: $white-600;
+                      stroke: $white-600;
                     }
                   }
                 }
@@ -598,7 +598,7 @@
 
                 svg {
                   path {
-                    stroke: $red;
+                    stroke: $hive-carbon-900;
                   }
                 }
               }
@@ -658,7 +658,7 @@
 
                 svg {
                   path {
-                    stroke: $red;
+                    stroke: $hive-carbon-900;
                   }
                 }
               }
@@ -1164,7 +1164,7 @@
           }
 
           svg path {
-            fill: $hive-crema;
+            stroke: $hive-crema;
           }
         }
 
@@ -1206,7 +1206,7 @@
               background: transparent;
 
               svg path {
-                fill: $hive-acero;
+                stroke: $hive-acero;
               }
             }
           }

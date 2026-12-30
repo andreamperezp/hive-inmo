@@ -217,3 +217,9 @@
     display: flex;
   }
 }
+
+/* Manual de Marca 2026: tipografía */
+.count,
+.countBadge {
+  @include tipo-datos;
+}

@@ -197,3 +197,8 @@
   gap: 12px;
   margin-bottom: 8px;
 }
+
+/* Manual de Marca 2026: tipografía */
+.timestamp {
+  @include tipo-datos;
+}

@@ -501,7 +501,8 @@ const InformacionPerfil = ({ profile }) => {
 
         <div className={styles.contactRow} style={{ marginTop: "8px" }}>
           <span className={styles.contactsCount}>
-            {profile.contactsCount || 0} Contactos
+            <span className="dato">{profile.contactsCount || 0}</span>{" "}
+            {(profile.contactsCount || 0) === 1 ? "contacto" : "contactos"}
           </span>
         </div>
       </div>

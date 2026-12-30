@@ -37,7 +37,7 @@
             margin-top: 5px;
 
             h6 {
-                font-family: $font-roboto;
+                font-family: $font-datos; letter-spacing: 0.04em;
                 font-size: 13px;
                 font-weight: 400;
                 color: $blue-300;
@@ -47,7 +47,7 @@
             .message-chat-read-indicator {
                 svg {
                     path {
-                        fill: $blue-700;
+                        stroke: $blue-700;
                     }
                 }
             }
@@ -85,7 +85,7 @@
 
                 h6 {
                     width: fit-content;
-                    font-family: $font-roboto;
+                    font-family: $font-datos; letter-spacing: 0.04em;
                     font-size: 12px;
                     font-weight: 400;
                     color: #66666666;
@@ -156,7 +156,7 @@
                 }
 
                 path {
-                    fill: $white-50;
+                    stroke: $white-50;
                 }
             }
         }
@@ -181,7 +181,7 @@
                 .message-chat-read-indicator {
                     svg {
                         path {
-                            fill: $blue-600;
+                            stroke: $blue-600;
                         }
                     }
                 }
@@ -240,7 +240,7 @@
             gap: 6px;
 
             h6 {
-                font-family: $font-texto;
+                font-family: $font-datos; letter-spacing: 0.04em;
                 font-size: 11px;
                 color: $hive-acero;
             }
@@ -264,7 +264,7 @@
                 }
 
                 .message-chat-read-indicator svg path {
-                    fill: $hive-ambar;
+                    stroke: $hive-ambar;
                 }
             }
         }
@@ -280,7 +280,7 @@
     }
 
     svg path {
-        fill: $hive-carbon !important;
+        stroke: $hive-carbon !important;
     }
 }
 

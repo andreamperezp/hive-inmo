@@ -134,4 +134,7 @@
   transition: width 50ms linear;
 }
 
-
+/* Manual de Marca 2026: tipografía */
+.time {
+  @include tipo-datos;
+}

@@ -74,9 +74,17 @@ body {
   line-height: 1.5;
 }
 
-h1, h2, h3 {
-  font-family: $font-titulos;
-  letter-spacing: -0.02em;
+h1 {
+  @include tipo-titular;
+}
+
+h2, h3 {
+  @include tipo-subtitulo;
+}
+
+// Clase utilitaria para datos sueltos (fechas, precios, contadores)
+.dato {
+  @include tipo-datos;
 }
 
 ::selection {

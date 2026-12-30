@@ -130,7 +130,8 @@ const InformacionPerfilSimple = ({
           </>
           <div className={styles.contactValue} style={{ marginTop: "8px" }}>
           <span className={styles.contactsCount}>
-            {profile.contactsCount || 0} Contactos
+            <span className="dato">{profile.contactsCount || 0}</span>{" "}
+            {(profile.contactsCount || 0) === 1 ? "contacto" : "contactos"}
           </span>
           {contactStatus && planKey !== "free" && (
             <div

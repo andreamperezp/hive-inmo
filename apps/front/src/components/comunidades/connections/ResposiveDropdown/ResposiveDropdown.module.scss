@@ -74,3 +74,8 @@
   color: $black-300;
   font-style: italic;
 }
+
+/* Manual de Marca 2026: tipografía */
+.count {
+  @include tipo-datos;
+}

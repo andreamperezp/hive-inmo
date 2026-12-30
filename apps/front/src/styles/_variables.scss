@@ -23,6 +23,13 @@ $font-datos: var(--font-mono), "JetBrains Mono", monospace;
 $radius-card: 14px;
 $ease-hive: cubic-bezier(0.22, 1, 0.36, 1);
 
+// Jerarquía tipográfica (Manual de Marca 2026, pág. 22)
+@mixin tipo-titular { font-family: $font-titulos; font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; }
+@mixin tipo-subtitulo { font-family: $font-titulos; font-weight: 600; line-height: 1.25; letter-spacing: -0.01em; }
+@mixin tipo-ui { font-family: $font-texto; font-weight: 500; line-height: 1.2; letter-spacing: 0.02em; }
+// Datos y métricas: fechas, horas, precios, metros y contadores
+@mixin tipo-datos { font-family: $font-datos; font-weight: 500; font-size: 12px; line-height: 1.3; letter-spacing: 0.04em; }
+
 // ═══════════════ ALIAS HEREDADOS (nombres de variables anteriores) ═══════════════
 // Los componentes todavía usan estos nombres. Apuntan a los tokens Hive
 // para que el cambio de marca se propague sin tocar cada archivo.

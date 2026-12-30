@@ -535,3 +535,9 @@
     transform: translateY(0);
   }
 }
+
+/* Manual de Marca 2026: tipografía */
+.count,
+.subCount {
+  @include tipo-datos;
+}

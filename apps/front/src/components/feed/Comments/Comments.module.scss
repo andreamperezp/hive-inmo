@@ -654,3 +654,13 @@
     font-size: 11px;
   }
 }
+
+/* Manual de Marca 2026: tipografía */
+.commentAuthor {
+  @include tipo-subtitulo;
+}
+
+.commentTimestamp,
+.commentDate {
+  @include tipo-datos;
+}

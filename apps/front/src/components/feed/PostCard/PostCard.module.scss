@@ -433,3 +433,18 @@
   color: #6e747a;
   text-align: center;
 }
+
+/* Manual de Marca 2026: tipografía */
+.orgName,
+.originalAuthorName {
+  @include tipo-subtitulo;
+}
+
+.timestamp {
+  @include tipo-datos;
+}
+
+.actionBtn {
+  @include tipo-ui;
+  font-size: 14px;
+}
