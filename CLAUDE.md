@@ -14,20 +14,52 @@ ni nombre, ni logo, ni colores, ni textos. Todo el trabajo y la comunicación so
 - `services/api`, `services/ads`, `services/chat-notifications`, `services/backup` — backends Express + Sequelize + PostgreSQL
 - `services/ia` — vacío
 
-## Identidad Hive (Manual v2.2) — ya aplicada en el front
+## Identidad Hive (Manual de Marca, edición 2026)
+Fuente oficial: `docs/marca/manual-de-marca-hive-2026.pdf`. Ante cualquier duda de marca, manda el manual.
+
+### Colores
 - Tokens en `apps/front/src/styles/_variables.scss`:
-  Crema `#FAF7F2` (fondos) · Carbón `#22262A` (texto, botón primario) · Ámbar `#F5A623` (CTA, texto siempre Carbón encima)
-  · Oro `#C47B10` (acentos, subtítulos) · Acero `#6E747A` (solo metadatos).
+  Crema Algodón `#FAF7F2` (fondos) · Carbón Pizarra `#22262A` (texto, botón primario) · Ámbar Miel `#F5A623` (CTA, texto siempre Carbón encima)
+  · Oro Profundo `#C47B10` (acentos) · Gris Acero `#6E747A` (metadatos).
+- Proporción: 60% Crema, 25% Carbón, 10% Ámbar, 3% Oro, 2% Acero.
+- Contraste: Carbón/Crema 14.2:1 · Carbón sobre Ámbar 7.5:1 · Acero sobre Crema 4.4:1 (solo AA texto grande) · Ámbar como texto sobre fondo claro: **prohibido**.
 - Los nombres viejos (`$blue-*`, `$white-*`, `$dark-blue`, `$font-roboto`…) son **alias** que apuntan a los tokens Hive.
   Al tocar un componente, migrar a `$hive-*`.
-- Prohibido: texto ámbar sobre blanco, azules/verdes/marrones ajenos, hexágonos o abejas literales.
-  - Insignia de cuenta verificada: sello ámbar con tilde carbón (`components/ui/VerifiedBadge`). Usar siempre ese componente.
-- Tipografías (app/layout.js): Plus Jakarta Sans (títulos, `$font-titulos`), Inter (texto/UI, `$font-texto`), JetBrains Mono (datos, `$font-datos`).
-- Radio de tarjetas/botones/inputs: 14px. Easing: `$ease-hive`.
-- Logos en `apps/front/public/images/brand/` (horizontal, isotipo, versiones negativas para fondo oscuro, PNG para PDFs).
-- Botones: `variant="accent"` (ámbar, CTA principal), `default` (carbón), `outline-light` (secundario sobre fondo carbón).
-- Tono de voz: directo y sin humo, sobrio, entre pares. Voseo ("Ingresá"). Títulos con mayúscula inicial y el resto en minúscula ("Nuevo anuncio"), nada de MAYÚSCULAS gritadas.
+- Prohibido: azules, verdes musgo, marrones o colores ajenos; hexágonos literales; siluetas de abejas.
+
+### Logo
+- Imagotipo vertical (portadas, splash), horizontal (headers web, firmas) e isotipo (favicon, avatar).
+- Isotipo: 4 bandas redondeadas, 2 Ámbar arriba y 2 Carbón abajo. La base es cerrada: nunca puerta, arco ni apertura. No alterar el orden de las capas.
+- Margen de seguridad: 2X en imagotipos, 1X en el isotipo (X = alto de una banda).
+- Tamaño mínimo digital: vertical 96 px · horizontal 120 px · isotipo 24 × 24 px.
+- Prohibido: cambiar la tipografía del lettering, escribirlo en mayúsculas, deformar, contornos, sombras o biseles.
+- Archivos en `apps/front/public/images/brand/` (horizontal, isotipo, negativos para fondo oscuro, PNG para PDFs).
+
+### Tipografía
+| Uso | Familia | Peso | Web | Interlineado | Tracking |
+|---|---|---|---|---|---|
+| Titulares H1 | Plus Jakarta Sans (`$font-titulos`) | 700 | 36–48 px | 115% | -0.02em |
+| Subtítulos H2/H3 | Plus Jakarta Sans | 600 | 20–28 px | 125% | -0.01em |
+| Cuerpo | Inter (`$font-texto`) | 400 | 15–16 px | 150% | 0 |
+| UI, botones, tags | Inter | 500 | 13–14 px | 120% | +0.02em |
+| Datos, métricas | JetBrains Mono (`$font-datos`) | 500 | 12–13 px | 130% | +0.04em |
+
+### Interfaz
+- Tarjetas: fondo Crema, radio 14 px, título en Plus Jakarta Sans Bold; isotipo arriba a la derecha desde 24 px cuando aplique.
+- Botones: primario Crema sobre Carbón (`default`), destacado Carbón sobre Ámbar (`variant="accent"`), `outline-light` como secundario sobre fondo carbón. Texto Inter Medium 13–14 px.
+- Radio de tarjetas, botones e inputs: 14 px.
+- Íconos: lineales (outline), sin rellenos; grilla 24 × 24, trazo 1.75 px, extremos redondeados; Carbón (Crema en modo oscuro).
+- Movimiento: `$ease-hive` = cubic-bezier(0.22, 1, 0.36, 1). Splash del isotipo: 1150 ms, una vez; carga en loop: 1400 ms.
+- Insignia de cuenta verificada: sello ámbar con tilde carbón (`components/ui/VerifiedBadge`). Usar siempre ese componente.
+- Gráficos de marca: bandas redondeadas (estiradas al corte, en baja saturación como fondo, o como máscara de fotos).
 - Tarjetas con números o resúmenes (widgets): siempre son un acceso directo clicable a la lista filtrada u ordenada que resumen.
+
+### Tono de voz
+- Directo y sin humo, arquitectónico y sobrio, cercano entre pares. Voseo ("Ingresá").
+- Así sí: "Recibido. Ya revisamos tu cuenta y quedó habilitada; cualquier ajuste, avisanos."
+- Así no: signos de exclamación vendedores, promesas vacías, "¡Estimado usuario!".
+- Títulos con mayúscula inicial y el resto en minúscula ("Nuevo anuncio"), nada de MAYÚSCULAS gritadas.
+- Frase de marca: "La red donde el sector inmobiliario trabaja en serio."
 
 ## Correr la web contra un entorno de prueba
 - Copiar `apps/front/.env.test.example` como `apps/front/.env.local` y reiniciar `npm run dev`.

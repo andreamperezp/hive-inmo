@@ -4,7 +4,7 @@ import { ToastProvider } from "@/contexts/ToastContext";
 import { AdFormProvider, CommunityMembershipProvider } from "@/contexts";
 import { AuthProvider } from "@/components";
 
-// Tipografías Hive (Manual de Identidad v2.2)
+// Tipografías Hive (Manual de Marca, edición 2026)
 const jakarta = Plus_Jakarta_Sans({
   variable: "--font-jakarta",
   subsets: ["latin"],
