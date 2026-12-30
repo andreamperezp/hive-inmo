@@ -18,7 +18,7 @@
   line-height: 120%;
   letter-spacing: 0%;
   vertical-align: middle;
-  color: #1a1a1a;
+  color: $hive-carbon;
 }
 
 .feed {
@@ -33,7 +33,7 @@
 
 .staticSkeleton {
   animation: none !important;
-  background: #ebebeb !important;
+  background: $hive-crema-300 !important;
   background-size: auto !important;
 }
 

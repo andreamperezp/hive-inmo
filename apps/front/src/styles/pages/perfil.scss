@@ -96,7 +96,7 @@
       margin: 0;
       font-size: 28px;
       font-weight: 600;
-      color: #1a1a1a;
+      color: $hive-carbon;
     }
 
     .verified-badge {
@@ -112,7 +112,7 @@
 
   .perfil-description {
     font-size: 16px;
-    color: #666;
+    color: $hive-acero-texto;
     margin-bottom: 5px;
   }
 
@@ -126,7 +126,7 @@
     p {
       margin: 8px 0;
       font-size: 14px;
-      color: #666;
+      color: $hive-acero-texto;
 
       span,
       a {
@@ -161,7 +161,7 @@
     h2 {
       font-size: 20px;
       font-weight: 600;
-      color: #1a1a1a;
+      color: $hive-carbon;
       margin: 0;
     }
   }
@@ -169,7 +169,7 @@
   p {
     font-size: 14px;
     line-height: 1.6;
-    color: #666;
+    color: $hive-acero-texto;
   }
 }
 
@@ -197,13 +197,13 @@
     h3 {
       font-size: 16px;
       font-weight: 600;
-      color: #1a1a1a;
+      color: $hive-carbon;
       margin: 0 0 8px;
     }
 
     p {
       font-size: 14px;
-      color: #666;
+      color: $hive-acero-texto;
       margin: 0;
       line-height: 1.4;
     }
@@ -215,7 +215,7 @@
   border: none;
   padding: 8px;
   cursor: pointer;
-  color: #666;
+  color: $hive-acero-texto;
 
   &:hover {
     color: #C47B10;

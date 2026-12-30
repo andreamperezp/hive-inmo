@@ -506,9 +506,9 @@ export default function CommunityRequestsClient({ communityId, initialData }) {
             confirmState.action === "approve"
               ? {}
               : {
-                  backgroundColor: "#E6E6E6",
+                  backgroundColor: "#E6DFD3",
                   color: "#FF383C",
-                  borderColor: "#E6E6E6",
+                  borderColor: "#E6DFD3",
                 }
           }
         />

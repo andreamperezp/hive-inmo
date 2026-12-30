@@ -10,7 +10,7 @@
   line-height: 21px;
   font-size: 14px;
   font-weight: 700;
-  color: #111;
+  color: $hive-carbon;
   user-select: none;
 }
 
@@ -23,25 +23,25 @@
 
 .statusPillActive {
   background: rgba(52, 199, 89, 0.5); // #34C75980
-  color: #111;
+  color: $hive-carbon;
 }
 
 .statusPillPending {
   background: rgba(255, 149, 0, 0.5); // #FF950080
-  color: #111;
+  color: $hive-carbon;
 }
 
 .statusPillPaused {
   background: rgba(255, 149, 0, 0.5); // #FF950080
-  color: #111;
+  color: $hive-carbon;
 }
 
 .statusPillInactive {
   background: rgba(142, 142, 147, 0.5); // #8E8E9380
-  color: #111;
+  color: $hive-carbon;
 }
 
 .statusPillCancelled {
   background: rgba(255, 59, 48, 0.5); // #FF3B3080
-  color: #111;
+  color: $hive-carbon;
 }

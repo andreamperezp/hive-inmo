@@ -383,8 +383,8 @@ export default function CommunityConfiguracion({ community, isOwner = false }) {
               onClick={handleCancel}
               disabled={isLoading || !hasChanges}
               style={{
-                backgroundColor: "#E6E6E6",
-                borderColor: "#E6E6E6",
+                backgroundColor: "#E6DFD3",
+                borderColor: "#E6DFD3",
                 minWidth: "200px",
               }}
             >
@@ -460,9 +460,9 @@ export default function CommunityConfiguracion({ community, isOwner = false }) {
           iconSize={40}
           iconStyle={{ color: "#E53E3E", width: 64, height: 64 }}
           confirmButtonStyle={{
-            backgroundColor: "#E6E6E6",
+            backgroundColor: "#E6DFD3",
             color: "#FF383C",
-            borderColor: "#E6E6E6",
+            borderColor: "#E6DFD3",
           }}
         />
       )}

@@ -23,7 +23,7 @@
 .id {
   font-weight: 600;
   font-size: 18px;
-  color: #1A1A1A;
+  color: $hive-carbon;
   margin: 0;
   margin-bottom: 12px;
 }
@@ -48,7 +48,7 @@
   font-family: 'Roboto', sans-serif;
   font-weight: 400;
   font-size: 16px;
-  color: #1A1A1A;
+  color: $hive-carbon;
   margin-bottom: 4px;
   word-break: break-word;
   overflow-wrap: anywhere;
@@ -58,7 +58,7 @@
   font-family: 'Roboto', sans-serif;
   font-weight: 600;
   font-size: 16px;
-  color: #1A1A1A;
+  color: $hive-carbon;
   word-break: break-word;
   overflow-wrap: anywhere;
 }

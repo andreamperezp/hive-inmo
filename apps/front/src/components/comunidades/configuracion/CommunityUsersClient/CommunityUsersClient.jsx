@@ -675,16 +675,16 @@ export default function CommunityUsersClient({ communityId, initialData }) {
           iconSize={confirmState.type === "changeRole" ? 58 : 40}
           iconStyle={
             confirmState.type === "changeRole"
-              ? { color: "#616161", width: 64, height: 58 }
+              ? { color: "#62676D", width: 64, height: 58 }
               : { color: "#FF383C" }
           }
           confirmButtonStyle={
             confirmState.type === "changeRole"
               ? {}
               : {
-                backgroundColor: "#E6E6E6",
+                backgroundColor: "#E6DFD3",
                 color: "#FF383C",
-                borderColor: "#E6E6E6",
+                borderColor: "#E6DFD3",
               }
           }
         />

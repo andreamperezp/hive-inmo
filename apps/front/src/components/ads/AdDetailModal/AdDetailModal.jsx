@@ -452,14 +452,14 @@ export default function AdDetailModal({
         showCloseButton={true}
         closeOnOverlayClick={!isPausing}
         iconSize={60}
-        iconStyle={{ color: "#616161" }}
+        iconStyle={{ color: "#62676D" }}
       >
         <div style={{ textAlign: "center", padding: "8px 0 24px" }}>
           <p
             style={{
               fontSize: "22px",
               lineHeight: "1.2",
-              color: "#616161",
+              color: "#62676D",
               margin: 0,
             }}
           >

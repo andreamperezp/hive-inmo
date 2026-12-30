@@ -168,7 +168,7 @@
   background: $white-100;
   border-radius: 8px;
   padding: 20px;
-  color: #1a1a1a;
+  color: $hive-carbon;
 }
 
 .infoTitle {
@@ -200,7 +200,7 @@
   font-size: 16px;
   line-height: 120%;
   letter-spacing: 0%;
-  color: #1a1a1a;
+  color: $hive-carbon;
 }
 
 .fieldValue {
@@ -210,7 +210,7 @@
   font-size: 16px;
   line-height: 120%;
   letter-spacing: 0%;
-  color: #1a1a1a;
+  color: $hive-carbon;
 }
 
 .receiptCard {
@@ -218,7 +218,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  background-color: #f2f2f2;
+  background-color: $hive-crema-200;
   border: 1px solid $white-500;
   border-radius: 8px;
   padding: 13px 16px;

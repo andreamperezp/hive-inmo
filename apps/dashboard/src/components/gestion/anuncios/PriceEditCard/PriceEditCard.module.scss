@@ -1,6 +1,6 @@
 .container {
   background: #ffffff;
-  border: 1px solid #ebebeb;
+  border: 1px solid $hive-crema-300;
   border-radius: 8px;
   padding: 24px;
   margin-bottom: 24px;
@@ -29,7 +29,7 @@
   justify-content: center;
   align-items: center;
   padding: 24px;
-  color: #7f7f7f;
+  color: $hive-acero-texto;
 }
 
 .error {
@@ -49,7 +49,7 @@
   font-size: 22px;
   line-height: 120%;
   letter-spacing: 0;
-  color: #1a1a1a;
+  color: $hive-carbon;
 }
 
 .mobileCard {
@@ -111,7 +111,7 @@
     .input {
       height: 58px;
       padding: 8px 16px;
-      border: 1px solid #ebebeb;
+      border: 1px solid $hive-crema-300;
       border-radius: 5px;
       font-size: 16px;
       font-weight: 400;
@@ -129,9 +129,9 @@
   :global(input[disabled]),
   :global(input.input:disabled),
   :global(.input:disabled) {
-    background-color: #f2f2f2 !important;
+    background-color: $hive-crema-200 !important;
     opacity: 1 !important;
-    color: #616161 !important;
+    color: $hive-acero-texto !important;
     font-family: $font-epilogue;
     font-weight: 800;
     font-style: ExtraBold;
@@ -158,7 +158,7 @@
 .inputReadOnly {
   :global {
     .input {
-      background-color: #eeeeee;
+      background-color: $hive-crema-200;
       color: #22262A;
       cursor: default;
       padding-right: 40px;
@@ -187,7 +187,7 @@
   width: 30px;
   height: 30px;
   background: #ffffff;
-  border: 1px solid #ebebeb;
+  border: 1px solid $hive-crema-300;
   padding: 4px;
   border-radius: 4px;
   cursor: pointer;
@@ -197,8 +197,8 @@
   z-index: 1;
   padding: 5px;
   &:hover {
-    background: #f4f4f4;
-    border-color: #d1d1d1;
+    background: $hive-crema-200;
+    border-color: $hive-crema-300;
   }
 
   &:active {

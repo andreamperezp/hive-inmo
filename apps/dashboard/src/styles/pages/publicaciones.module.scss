@@ -18,10 +18,10 @@
 .dateInput {
   height: 39px !important;
   padding: 8px 20px !important;
-  border: 1px solid #7f7f7f !important;
+  border: 1px solid $hive-acero-texto !important;
   border-radius: 5px !important;
   background-color: $white-100 !important;
-  color: $gray-light !important;
+  color: $hive-acero-texto !important;
   font-size: 16px !important;
   font-weight: 400 !important;
   line-height: 1.2 !important;
@@ -45,7 +45,7 @@
   }
 
   &::placeholder {
-    color: $gray-light !important;
+    color: $hive-acero-texto !important;
     font-weight: 400 !important;
   }
 }
@@ -60,7 +60,7 @@
 .dateInputMobile {
   height: 39px !important;
   padding: 8px 30px 8px 20px !important;
-  border: 1px solid #dddddd !important;
+  border: 1px solid $hive-crema-300 !important;
   border-radius: 6px !important;
   background-color: $white-50 !important;
   flex: 1;
@@ -109,7 +109,7 @@
   font-family: "Roboto", sans-serif;
   font-weight: 400;
   font-size: 16px;
-  color: $gray-light;
+  color: $hive-acero-texto;
   text-align: center;
   @media (min-width: 770px) {
     text-align: left;

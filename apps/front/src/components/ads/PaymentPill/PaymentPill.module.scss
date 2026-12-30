@@ -10,7 +10,7 @@
   line-height: 21px;
   font-size: 14px;
   font-weight: 700;
-  color: #111;
+  color: $hive-carbon;
   user-select: none;
   @media (max-width: 768px) {
     padding-right: 15px;
@@ -27,12 +27,12 @@
 
 .paymentPillPaid {
   background: rgba(52, 199, 89, 0.5); // #34C75980
-  color: #111;
+  color: $hive-carbon;
 }
 
 .paymentPillPending {
   background: rgba(255, 149, 0, 0.5); // #FF950080
-  color: #111;
+  color: $hive-carbon;
 }
 
 

@@ -123,7 +123,7 @@ export default function LoadMoreNotifications({
           variant="outline"
           iconPosition="right"
           icon={<DeleteIcon width={20} height={20} />}
-          style={{ color: "#A3A3A3", borderColor: "#A3A3A3" }}
+          style={{ color: "#6E747A", borderColor: "#6E747A" }}
           onClick={handleDeleteAll}
           disabled={deletingAll || items.length === 0}
         >

@@ -21,7 +21,7 @@ export default function EmailTab({ formData, errors, onInputChange, onBlur }) {
         value={formData.email}
         disabled
         rounded="none"
-        style={{ color: "#969696" }}
+        style={{ color: "#6E747A" }}
       />
       <Input
         label="Nuevo correo electrónico"

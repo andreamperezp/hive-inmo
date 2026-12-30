@@ -45,12 +45,12 @@ const styles = StyleSheet.create({
   receiptId: {
     fontFamily: "Helvetica",
     fontSize: 14,
-    color: "#666",
+    color: "#62676D",
     textAlign: "center",
   },
   section: {
     marginBottom: 20,
-    backgroundColor: "#f5f5f5",
+    backgroundColor: "#F1ECE3",
     padding: 20,
     borderRadius: 8,
     marginHorizontal: 40,
@@ -59,7 +59,7 @@ const styles = StyleSheet.create({
     fontSize: 16,
     fontWeight: "bold",
     marginBottom: 15,
-    color: "#1a1a1a",
+    color: "#22262A",
   },
   row: {
     flexDirection: "row",
@@ -72,12 +72,12 @@ const styles = StyleSheet.create({
   },
   label: {
     fontSize: 12,
-    color: "#666",
+    color: "#62676D",
     marginBottom: 4,
   },
   value: {
     fontSize: 14,
-    color: "#1a1a1a",
+    color: "#22262A",
     fontWeight: "normal",
   },
 });

@@ -31,7 +31,7 @@
 .contactInfo {
   p {
     margin: 0.25rem 0;
-    color: #999;
+    color: $hive-acero;
   }
 }
 
@@ -149,7 +149,7 @@
   display: inline-block;
   max-height: 38px;
   path {
-    fill: #000;
+    fill: $hive-carbon;
   }
 }
 

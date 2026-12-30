@@ -66,7 +66,7 @@
   font-family: var(--font-inter), sans-serif;
   font-weight: 400;
   font-size: 16px;
-  color: #7f7f7f;
+  color: $hive-acero-texto;
   text-align: center;
   text-transform: uppercase;
   margin: 0;
@@ -187,10 +187,10 @@
 .dateInput {
   height: 39px !important;
   padding: 8px 30px 8px 20px !important;
-  border: 1px solid #7f7f7f !important;
+  border: 1px solid $hive-acero-texto !important;
   border-radius: 5px !important;
-  background-color: #eee !important;
-  color: #7f7f7f !important;
+  background-color: $hive-crema-200 !important;
+  color: $hive-acero-texto !important;
   font-size: 16px !important;
   font-weight: 400 !important;
   line-height: 1.2 !important;
@@ -203,7 +203,7 @@
   width: 100% !important;
 
   &:hover {
-    background-color: #e0e0e0 !important;
+    background-color: $hive-crema-300 !important;
     border-radius: 5px !important;
   }
 
@@ -214,7 +214,7 @@
   }
 
   &::placeholder {
-    color: #7f7f7f !important;
+    color: $hive-acero-texto !important;
     font-weight: 400 !important;
   }
 }

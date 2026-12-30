@@ -104,7 +104,7 @@
 
 .button--outline:disabled {
   background-color: transparent;
-  color: $white-800;
+  color: $hive-acero-texto;
   border-color: $white-800;
 }
 
@@ -130,7 +130,7 @@
 
 .button--ghost:disabled {
   background-color: transparent;
-  color: $white-800;
+  color: $hive-acero-texto;
   border-color: transparent;
 }
 
@@ -160,7 +160,7 @@
 
 .button--link:disabled {
   background-color: transparent;
-  color: $white-800;
+  color: $hive-acero-texto;
   border-color: transparent;
   text-decoration: underline;
   text-underline-offset: 2px;

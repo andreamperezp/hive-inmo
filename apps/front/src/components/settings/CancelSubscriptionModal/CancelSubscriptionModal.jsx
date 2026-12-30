@@ -16,7 +16,7 @@ const CancelSubscriptionModal = ({
       icon={AlertIcon}
       size="large"
       iconSize={65}
-      iconStyle={{ color: "#616161" }}
+      iconStyle={{ color: "#62676D" }}
       showCloseButton
       titleStyle={{
         fontFamily: "var(--font-inter), sans-serif",

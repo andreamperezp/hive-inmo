@@ -1,5 +1,5 @@
 .footer {
-  color: #666;
+  color: $hive-acero-texto;
   padding: 2rem 1.5rem;
   border-radius: 8px;
   margin-top: 1rem;
@@ -32,7 +32,7 @@
 .contactInfo {
   p {
     margin: 0.25rem 0;
-    color: #999;
+    color: $hive-acero;
   }
 }
 
@@ -71,7 +71,7 @@
 
   p {
     margin: 0.25rem 0;
-    color: #999;
+    color: $hive-acero;
     font-size: 0.75rem;
   }
 }
@@ -82,7 +82,7 @@
   justify-content: center;
   gap: 0.5rem;
   margin-bottom: 1.5rem;
-  color: #999;
+  color: $hive-acero;
   font-size: 0.75rem;
 }
 
@@ -117,7 +117,7 @@
   display: block;
   font-size: 1.5rem;
   font-weight: 700;
-  color: #999;
+  color: $hive-acero;
   text-transform: uppercase;
   letter-spacing: 0.1em;
   margin-bottom: 0.5rem;
@@ -142,7 +142,7 @@
   display: inline-block;
   max-height: 38px;
   path {
-    fill: #000;
+    fill: $hive-carbon;
   }
 }
 

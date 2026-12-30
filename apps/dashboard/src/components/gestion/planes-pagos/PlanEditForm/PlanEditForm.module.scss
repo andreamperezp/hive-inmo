@@ -1,5 +1,5 @@
 .container {
-  border: 1px solid #e6e6e6;
+  border: 1px solid $hive-crema-300;
   border-radius: 8px;
   padding: 24px;
   display: flex;
@@ -52,7 +52,7 @@
 
 .input {
   flex: 1;
-  background: #e6e6e6;
+  background: $hive-crema-300;
   height: 58px;
   font-family: $font-epilogue;
   font-weight: 400;

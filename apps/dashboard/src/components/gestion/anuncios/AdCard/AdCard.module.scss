@@ -6,7 +6,7 @@
   transition: box-shadow 0.2s ease;
   position: relative;
   max-width: 100%;
-  border: 1px solid #e0e0e0;
+  border: 1px solid $hive-crema-300;
   height: fit-content;
   &:hover {
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
@@ -22,7 +22,7 @@
 .id {
   font-weight: 600;
   font-size: 18px;
-  color: #1A1A1A;
+  color: $hive-carbon;
   margin: 0;
   margin-bottom: 12px;
 }
@@ -48,7 +48,7 @@
   font-family: 'Roboto', sans-serif;
   font-weight: 400;
   font-size: 16px;
-  color: #1A1A1A;
+  color: $hive-carbon;
   margin-bottom: 4px;
   word-break: break-word;
   overflow-wrap: anywhere;
@@ -58,7 +58,7 @@
   font-family: 'Roboto', sans-serif;
   font-weight: 600;
   font-size: 16px;
-  color: #1A1A1A;
+  color: $hive-carbon;
   word-break: break-word;
   overflow-wrap: anywhere;
 }
@@ -71,7 +71,7 @@
   font-family: 'Roboto', sans-serif;
   font-weight: 700;
   font-size: 14px;
-  color: #111;
+  color: $hive-carbon;
   background: none;
   border: none;
   cursor: pointer;

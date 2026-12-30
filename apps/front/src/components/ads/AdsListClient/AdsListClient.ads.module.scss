@@ -49,7 +49,7 @@
 .dateInputMobile {
   height: 39px !important;
   padding: 8px 30px 8px 20px !important;
-  border: 1px solid #dddddd !important;
+  border: 1px solid $hive-crema-300 !important;
   border-radius: 6px !important;
   background-color: #ffffff !important;
   flex: 1;
@@ -81,10 +81,10 @@
 
 .clearFiltersBtn {
   padding: 8px 16px;
-  border: 1px solid #7f7f7f;
+  border: 1px solid $hive-acero-texto;
   border-radius: 5px;
-  background-color: #eee;
-  color: #7f7f7f;
+  background-color: $hive-crema-200;
+  color: $hive-acero-texto;
   font-size: 14px;
   font-weight: 500;
   cursor: pointer;
@@ -97,7 +97,7 @@
   width: 100%;
 
   &:hover:not(:disabled) {
-    background-color: #e0e0e0;
+    background-color: $hive-crema-300;
     border-color: $blue-500;
     color: $blue-500;
   }
@@ -105,7 +105,7 @@
   &:disabled {
     opacity: 0.5;
     cursor: not-allowed;
-    background-color: #f5f5f5;
+    background-color: $hive-crema-200;
   }
 }
 
@@ -130,7 +130,7 @@
   font-family: var(--font-inter), sans-serif;
   font-weight: 400;
   font-size: 16px;
-  color: #7f7f7f;
+  color: $hive-acero-texto;
   text-align: center;
   padding: 24px;
   grid-column: 1 / -1;

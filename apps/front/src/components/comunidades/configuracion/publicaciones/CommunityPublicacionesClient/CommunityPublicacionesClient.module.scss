@@ -48,31 +48,31 @@
 .id {
   font-weight: 600;
   font-size: 14px;
-  color: #1a1a1a;
+  color: $hive-carbon;
 }
 
 .name {
   font-weight: 500;
   font-size: 14px;
-  color: #1a1a1a;
+  color: $hive-carbon;
 }
 
 .email {
   font-weight: 400;
   font-size: 14px;
-  color: #1a1a1a;
+  color: $hive-carbon;
 }
 
 .contact {
   font-weight: 400;
   font-size: 14px;
-  color: #1a1a1a;
+  color: $hive-carbon;
 }
 
 .sector {
   font-weight: 400;
   font-size: 14px;
-  color: #1a1a1a;
+  color: $hive-carbon;
 }
 
 // Pagination container to center it
@@ -96,11 +96,11 @@
 }
 
 .searchInput {
-  background-color: #eee !important;
-  color: #333 !important;
+  background-color: $hive-crema-200 !important;
+  color: $hive-carbon !important;
 
   &:focus {
-    background-color: #eee !important;
+    background-color: $hive-crema-200 !important;
   }
 
   @media (max-width: 1199px) {

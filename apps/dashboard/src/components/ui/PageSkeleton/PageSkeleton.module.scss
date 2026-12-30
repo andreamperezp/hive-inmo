@@ -204,7 +204,7 @@
 .hiveChatRoomsMessagesSection {
   max-width: 1710px;
   min-height: inherit;
-  background-color: #fafafa;
+  background-color: $hive-crema;
   border-radius: 10px 10px 0 0;
   padding: 54px 48px;
   margin: 37px auto 0;
@@ -262,8 +262,8 @@
   align-items: center;
   justify-content: space-between;
   gap: 13px;
-  background-color: #f2f2f2;
-  border: 1px solid #e0e0e0;
+  background-color: $hive-crema-200;
+  border: 1px solid $hive-crema-300;
   padding: 7px 10px;
   margin-bottom: 20px;
 
@@ -332,7 +332,7 @@
     left: 100%;
     max-width: none;
     height: 96%;
-    background-color: #f5f5f5;
+    background-color: $hive-crema-200;
     z-index: 102;
     overflow: hidden auto;
     transition: left 0.5s ease-in-out;
@@ -357,7 +357,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  background-color: #e0e0e0;
+  background-color: $hive-crema-300;
   border-radius: 10px 10px 0 0;
   padding: 12px 30px;
 
@@ -415,7 +415,7 @@
 
   @media (max-width: 1200px) {
     position: relative;
-    background-color: #e5e5e5;
+    background-color: $hive-crema-300;
     border-radius: 8px;
   }
 }
@@ -448,7 +448,7 @@
     left: 100%;
     max-width: none;
     height: 92.5%;
-    background-color: #f5f5f5;
+    background-color: $hive-crema-200;
     z-index: 102;
     overflow: hidden auto;
     transition: left 0.5s ease-in-out;
@@ -477,9 +477,9 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  background-color: #f2f2f2;
-  border-top: 1px solid #e0e0e0;
-  border-bottom: 1px solid #e0e0e0;
+  background-color: $hive-crema-200;
+  border-top: 1px solid $hive-crema-300;
+  border-bottom: 1px solid $hive-crema-300;
   padding: 13px 24px;
 }
 

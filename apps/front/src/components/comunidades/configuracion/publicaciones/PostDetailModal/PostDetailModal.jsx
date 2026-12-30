@@ -340,9 +340,9 @@ const PostDetailModal = ({ isOpen, onClose, post, onApprove, onBlock }) => {
         loading={loading}
         loadingText="Procesando"
         confirmButtonStyle={{
-          backgroundColor: "#E6E6E6",
+          backgroundColor: "#E6DFD3",
           color: "#FF383C",
-          borderColor: "#E6E6E6",
+          borderColor: "#E6DFD3",
         }}
         closeButtonPublications={true}
         iconSize={64}

@@ -52,7 +52,7 @@
 }
 
 .select {
-  color: #000;
+  color: $hive-carbon;
 }
 .messageHeader {
   font-family: $font-roboto;
@@ -146,7 +146,7 @@
 }
 
 .uploadText {
-  color: $gray-light;
+  color: $hive-acero-texto;
   font-size: 14px;
   font-weight: 500;
 }

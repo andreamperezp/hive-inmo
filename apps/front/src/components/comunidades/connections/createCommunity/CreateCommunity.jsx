@@ -188,7 +188,7 @@ export const CreateCommunity = ({ onClose, isOpen = true }) => {
       size="large"
       closeOnOverlayClick={true}
       showCloseButton={true}
-      titleStyle={{ color: "#1A1A1A", fontSize: "22px", fontWeight: "700", fontFamily: "var(--font-jakarta), sans-serif" }}
+      titleStyle={{ color: "#22262A", fontSize: "22px", fontWeight: "700", fontFamily: "var(--font-jakarta), sans-serif" }}
     >
       <form onSubmit={handleSubmit} className={styles.form}>
         <div className={styles.formGroup}>

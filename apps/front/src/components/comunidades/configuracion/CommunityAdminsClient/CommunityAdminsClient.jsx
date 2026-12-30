@@ -375,7 +375,7 @@ export default function CommunityAdminsClient({ communityId, initialData }) {
           cancelText="No"
           confirmVariant="primary"
           iconSize={58}
-          iconStyle={{ color: "#616161", width: 64, height: 58 }}
+          iconStyle={{ color: "#62676D", width: 64, height: 58 }}
           confirmButtonStyle={{}}
         />
       )}

@@ -61,7 +61,7 @@
   justify-content: center;
   align-items: center;
   padding: 24px;
-  color: $white-800;
+  color: $hive-acero-texto;
 }
 
 .error {
@@ -121,14 +121,14 @@
       font-size: 16px;
       font-weight: 400;
       color: $title-dark;
-      background-color: #f2f2f2;
+      background-color: $hive-crema-200;
       cursor: pointer;
     }
 
     input[readonly],
     input.input[readonly],
     .input[readonly] {
-      background-color: #f2f2f2 !important;
+      background-color: $hive-crema-200 !important;
       cursor: pointer !important;
       font-family: $font-epilogue;
       font-weight: 800;

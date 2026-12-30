@@ -23,7 +23,7 @@
   align-items: center;
   justify-content: space-between;
   padding: 12px 16px;
-  border-bottom: 1px solid #eee;
+  border-bottom: 1px solid $hive-crema-200;
 }
 
 .title {
@@ -50,7 +50,7 @@
   font-size: 14px;
   padding: 12px;
   border-radius: 8px;
-  border: 1px solid #ddd;
+  border: 1px solid $hive-crema-300;
   resize: none;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
   
@@ -71,7 +71,7 @@
   gap: 8px;
   justify-content: flex-end;
   padding: 16px;
-  border-top: 1px solid #eee;
+  border-top: 1px solid $hive-crema-200;
 }
 
 

@@ -14,7 +14,7 @@
 }
 
 .id {
-  color: #1a1a1a;
+  color: $hive-carbon;
   font-weight: 700;
   font-size: 18px;
 }
@@ -26,12 +26,12 @@
 }
 
 .label {
-  color: #1a1a1a;
+  color: $hive-carbon;
   font-weight: 400;
 }
 
 .value {
-  color: #1a1a1a;
+  color: $hive-carbon;
   font-weight: 700;
 }
 

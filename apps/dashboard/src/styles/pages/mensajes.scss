@@ -150,7 +150,7 @@
           align-items: center;
           justify-content: space-evenly;
           gap: 13px;
-          background-color: #f2f2f2;
+          background-color: $hive-crema-200;
           border: 1px solid $white-500;
           padding: 7px 10px;
 
@@ -424,7 +424,7 @@
                 }
 
                 &::placeholder {
-                  color: #666666;
+                  color: $hive-acero-texto;
                 }
               }
 
@@ -499,8 +499,8 @@
                 aspect-ratio: 1;
                 border-radius: 50%;
                 background: $white-50;
-                --_m: conic-gradient(#0000 10%, #000),
-                  linear-gradient(#000 0 0) content-box;
+                --_m: conic-gradient(#0000 10%, $hive-carbon),
+                  linear-gradient($hive-carbon 0 0) content-box;
                 -webkit-mask: var(--_m);
                 mask: var(--_m);
                 -webkit-mask-composite: source-out;
@@ -677,7 +677,7 @@
             align-items: center;
             justify-content: space-between;
             gap: 12px;
-            background-color: #f2f2f2;
+            background-color: $hive-crema-200;
             border-top: 1px solid $white-500;
             border-bottom: 1px solid $white-500;
             padding: 13px 24px;

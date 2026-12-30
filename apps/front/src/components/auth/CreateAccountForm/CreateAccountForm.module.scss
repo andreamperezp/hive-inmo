@@ -27,7 +27,7 @@
   align-items: center;
   justify-content: center;
   background-color: transparent;
-  border: 2px solid #000;
+  border: 2px solid $hive-carbon;
   border-radius: 50px;
 
   img {
@@ -48,7 +48,7 @@
 .subtitle {
   font-family: $font-roboto;
   font-size: 18px;
-  color: $gray-light;
+  color: $hive-acero-texto;
   text-align: center;
   margin: 0 0 12px 0;
   line-height: 1.5;

@@ -72,7 +72,7 @@
 .bannerSkeleton {
   width: 100%;
   height: 100%;
-  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background: linear-gradient(90deg, $hive-crema-200 25%, $hive-crema-300 50%, $hive-crema-200 75%);
   background-size: 200% 100%;
   animation: shimmer 1.5s infinite;
 }
@@ -107,7 +107,7 @@
   border-radius: 50%;
   width: 100%;
   height: 100%;
-  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background: linear-gradient(90deg, $hive-crema-200 25%, $hive-crema-300 50%, $hive-crema-200 75%);
   background-size: 200% 100%;
   animation: shimmer 1.5s infinite;
 }
@@ -135,7 +135,7 @@
 .nameSkeleton {
   height: 28px;
   width: 200px;
-  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background: linear-gradient(90deg, $hive-crema-200 25%, $hive-crema-300 50%, $hive-crema-200 75%);
   background-size: 200% 100%;
   animation: shimmer 1.5s infinite;
   border-radius: 4px;
@@ -184,7 +184,7 @@
 .contactLabelSkeleton {
   height: 14px;
   width: 80px;
-  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background: linear-gradient(90deg, $hive-crema-200 25%, $hive-crema-300 50%, $hive-crema-200 75%);
   background-size: 200% 100%;
   animation: shimmer 1.5s infinite;
   border-radius: 2px;
@@ -198,7 +198,7 @@
 .contactValueSkeleton {
   height: 14px;
   width: 150px;
-  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background: linear-gradient(90deg, $hive-crema-200 25%, $hive-crema-300 50%, $hive-crema-200 75%);
   background-size: 200% 100%;
   animation: shimmer 1.5s infinite;
   border-radius: 2px;
@@ -217,7 +217,7 @@
 .sectionTitleSkeleton {
   height: 20px;
   width: 120px;
-  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background: linear-gradient(90deg, $hive-crema-200 25%, $hive-crema-300 50%, $hive-crema-200 75%);
   background-size: 200% 100%;
   animation: shimmer 1.5s infinite;
   border-radius: 4px;
@@ -233,7 +233,7 @@
 .summaryLine {
   height: 16px;
   width: 100%;
-  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background: linear-gradient(90deg, $hive-crema-200 25%, $hive-crema-300 50%, $hive-crema-200 75%);
   background-size: 200% 100%;
   animation: shimmer 1.5s infinite;
   border-radius: 2px;
@@ -242,7 +242,7 @@
 .summaryLineShort {
   height: 16px;
   width: 60%;
-  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background: linear-gradient(90deg, $hive-crema-200 25%, $hive-crema-300 50%, $hive-crema-200 75%);
   background-size: 200% 100%;
   animation: shimmer 1.5s infinite;
   border-radius: 2px;
@@ -265,7 +265,7 @@
 .postImageSkeleton {
   width: 100%;
   height: 160px;
-  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background: linear-gradient(90deg, $hive-crema-200 25%, $hive-crema-300 50%, $hive-crema-200 75%);
   background-size: 200% 100%;
   animation: shimmer 1.5s infinite;
 }
@@ -277,7 +277,7 @@
 .postTitleSkeleton {
   height: 18px;
   width: 80%;
-  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background: linear-gradient(90deg, $hive-crema-200 25%, $hive-crema-300 50%, $hive-crema-200 75%);
   background-size: 200% 100%;
   animation: shimmer 1.5s infinite;
   border-radius: 2px;
@@ -287,7 +287,7 @@
 .postTextSkeleton {
   height: 14px;
   width: 100%;
-  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background: linear-gradient(90deg, $hive-crema-200 25%, $hive-crema-300 50%, $hive-crema-200 75%);
   background-size: 200% 100%;
   animation: shimmer 1.5s infinite;
   border-radius: 2px;
@@ -302,7 +302,7 @@
 .backButtonSkeleton {
   height: 40px;
   width: 100px;
-  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background: linear-gradient(90deg, $hive-crema-200 25%, $hive-crema-300 50%, $hive-crema-200 75%);
   background-size: 200% 100%;
   animation: shimmer 1.5s infinite;
   border-radius: 6px;

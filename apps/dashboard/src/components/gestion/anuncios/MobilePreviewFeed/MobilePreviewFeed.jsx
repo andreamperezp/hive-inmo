@@ -115,7 +115,7 @@ export default function MobilePreviewFeed({ imageSrc, format }) {
             width="90%"
             height="12px"
             className={styles.staticSkeleton}
-            style={{ background: "#ebebeb" }}
+            style={{ background: "#E6DFD3" }}
           />
           <Skeleton
             width="100%"

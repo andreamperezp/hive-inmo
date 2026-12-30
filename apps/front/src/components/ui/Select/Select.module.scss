@@ -28,7 +28,7 @@
   border: 2px solid transparent;
   border-radius: 6px;
   background-color: $white-100;
-  color: $gray-light;
+  color: $hive-acero-texto;
   font-size: 16px;
   font-weight: 400;
   line-height: 1.2;
@@ -78,9 +78,9 @@
 
   /* neutral/outline variant */
   &--neutral {
-    background-color: #eeeeee !important;
+    background-color: $hive-crema-200 !important;
     color: $black-200;
-    border: 1px solid #7f7f7f;
+    border: 1px solid $hive-acero-texto;
     height: 30px;
     font-weight: 500;
 
@@ -97,7 +97,7 @@
       color: $black-200;
 
       &.placeholder {
-        color: $gray-light;
+        color: $hive-acero-texto;
       }
 
       &.selected {
@@ -126,7 +126,7 @@
 }
 
 .selectedCustom {
-  color: #222222 !important;
+  color: $hive-carbon !important;
   font-weight: 400 !important;
 }
 
@@ -151,7 +151,7 @@
 }
 
 .placeholder {
-  color: $gray-light;
+  color: $hive-acero-texto;
   font-weight: 400;
 }
 
@@ -191,7 +191,7 @@
   padding: 8px 20px;
   font-family: $font-roboto;
   font-size: 16px;
-  color: $gray-light;
+  color: $hive-acero-texto;
   cursor: pointer;
   transition: background-color 0.2s ease;
   border-bottom: 1px solid $white-300;

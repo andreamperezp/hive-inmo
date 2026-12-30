@@ -181,9 +181,9 @@ const AdminActions = ({ user, onAfterAction }) => {
           iconSize={40}
           iconStyle={{ color: "#FF383C" }}
           confirmButtonStyle={{
-            backgroundColor: "#E6E6E6",
+            backgroundColor: "#E6DFD3",
             color: "#FF383C",
-            borderColor: "#E6E6E6",
+            borderColor: "#E6DFD3",
           }}
         />
       )}

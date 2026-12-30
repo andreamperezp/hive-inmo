@@ -84,7 +84,7 @@
   span {
     font-family: $font-roboto;
     font-size: 14px;
-    color: #a3a3a3;
+    color: $hive-acero;
     font-weight: 400;
   }
 }
@@ -98,7 +98,7 @@
   span {
     font-family: $font-roboto;
     font-size: 14px;
-    color: #a3a3a3;
+    color: $hive-acero;
     font-weight: 400;
   }
 }
@@ -154,7 +154,7 @@
 
 .joinSubtitle {
   margin: 0;
-  color: $white-700;
+  color: $hive-acero-texto;
 }
 
 @media (max-width: 680px) {
