@@ -1,5 +1,31 @@
 //↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓ SCSS VARIABLES ↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓
 
+// ═══════════════ HIVE · TOKENS DE MARCA (Manual de Marca 2026) ═══════════════
+$hive-crema: #FAF7F2;
+$hive-crema-200: #F1ECE3;
+$hive-crema-300: #E6DFD3;
+$hive-carbon: #22262A;
+$hive-carbon-700: #2F343A;
+$hive-carbon-900: #15181B;
+$hive-ambar: #F5A623;
+$hive-ambar-100: #FDF1DA;
+$hive-ambar-200: #FBE2B3;
+$hive-oro: #C47B10;
+$hive-acero: #6E747A;
+
+$font-titulos: "Plus Jakarta Sans", sans-serif;
+$font-texto: "Inter", sans-serif;
+$font-datos: "JetBrains Mono", monospace;
+$radius-card: 14px;
+$ease-hive: cubic-bezier(0.22, 1, 0.36, 1);
+
+// Jerarquía tipográfica (Manual de Marca 2026, pág. 22)
+@mixin tipo-titular { font-family: $font-titulos; font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; }
+@mixin tipo-subtitulo { font-family: $font-titulos; font-weight: 600; line-height: 1.25; letter-spacing: -0.01em; }
+@mixin tipo-ui { font-family: $font-texto; font-weight: 500; line-height: 1.2; letter-spacing: 0.02em; }
+// Datos y métricas: fechas, horas, precios, metros y contadores
+@mixin tipo-datos { font-family: $font-datos; font-weight: 500; font-size: 12px; line-height: 1.3; letter-spacing: 0.04em; }
+
 // White/Gray Palette
 $white-50: #FFFFFF;
 $white-100: #F7F7F7;

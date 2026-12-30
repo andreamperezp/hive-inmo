@@ -130,3 +130,9 @@
     }
   }
 }
+
+/* Manual de Marca 2026: tipografía */
+.date,
+.price {
+  @include tipo-datos;
+}

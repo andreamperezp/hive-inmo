@@ -12,7 +12,8 @@ body {
   max-width: 100vw;
   overflow-x: hidden;
   background-color: $white-100;
-  font-family: 'Roboto';
+  font-family: $font-texto;
+  color: $hive-carbon;
 }
 
 a {
@@ -37,4 +38,18 @@ button {
   display: block;
   max-width: 1582px;
   width: 90%;
+}
+
+/* ── Hive: jerarquía tipográfica base (Manual de Marca 2026) ── */
+h1 {
+  @include tipo-titular;
+}
+
+h2, h3 {
+  @include tipo-subtitulo;
+}
+
+// Clase utilitaria para datos sueltos (fechas, precios, contadores)
+.dato {
+  @include tipo-datos;
 }

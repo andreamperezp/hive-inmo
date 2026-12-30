@@ -137,3 +137,8 @@
 .date {
   color: $title-dark;
 }
+
+/* Manual de Marca 2026: tipografía */
+.date {
+  @include tipo-datos;
+}
