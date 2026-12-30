@@ -35,7 +35,8 @@ Fuente oficial: `docs/marca/manual-de-marca-hive-2026.pdf`. Ante cualquier duda 
 - Margen de seguridad: 2X en imagotipos, 1X en el isotipo (X = alto de una banda).
 - Tamaño mínimo digital: vertical 96 px · horizontal 120 px · isotipo 24 × 24 px.
 - Prohibido: cambiar la tipografía del lettering, escribirlo en mayúsculas, deformar, contornos, sombras o biseles.
-- Archivos en `apps/front/public/images/brand/` (horizontal, isotipo, negativos para fondo oscuro, PNG para PDFs).
+- Archivos en `apps/front/public/images/brand/`: `hive-vertical`, `hive-horiz` e `hive-iso`, cada uno a color (`.svg`), negativo para fondo carbón (`-negativo`),
+  monocromático carbón (`-mono`) y monocromático crema (`-mono-negativo`). PNG del vertical y del horizontal para PDFs.
 
 ### Tipografía
 | Uso | Familia | Peso | Web | Interlineado | Tracking |
