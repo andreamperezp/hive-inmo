@@ -172,7 +172,7 @@ $titulos: var(--font-jakarta, "Plus Jakarta Sans"), sans-serif;
 }
 
 .formSubtitle {
-  color: $acero;
+  color: $hive-acero-texto;
   font-size: 14px;
   margin: 0 0 24px;
 }
@@ -238,7 +238,7 @@ $titulos: var(--font-jakarta, "Plus Jakarta Sans"), sans-serif;
   height: 40px;
   border: 0;
   background: none;
-  color: $acero;
+  color: $hive-acero-texto;
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -298,7 +298,7 @@ $titulos: var(--font-jakarta, "Plus Jakarta Sans"), sans-serif;
   padding-top: 18px;
   border-top: 1px solid #f1ece3;
   font-size: 13px;
-  color: $acero;
+  color: $hive-acero-texto;
   text-align: center;
 
   a {

@@ -28,7 +28,7 @@
   color: $black-100;
   
   &::placeholder {
-    color: $gray-500;
+    color: $hive-acero-texto;
   }
   
   &:focus {
@@ -43,7 +43,7 @@
   right: 16px;
   top: 50%;
   transform: translateY(-50%);
-  color: $gray-500;
+  color: $hive-acero-texto;
   pointer-events: none;
 }
 
@@ -95,7 +95,7 @@
   grid-column: 1 / -1;
   
   p {
-    color: $gray-500;
+    color: $hive-acero-texto;
     font-size: 16px;
     margin: 0;
   }

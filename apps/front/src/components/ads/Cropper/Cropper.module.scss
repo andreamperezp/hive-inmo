@@ -24,7 +24,7 @@
   margin: 4px 0 0 0;
   font-family: $font-roboto;
   font-size: 14px;
-  color: $white-800;
+  color: $hive-acero-texto;
 }
 
 .badge {
@@ -110,7 +110,7 @@
 .zoomLabel {
   font-family: $font-roboto;
   font-size: 14px;
-  color: $white-800;
+  color: $hive-acero-texto;
   @media (max-width: 720px) {
     display: none;
   }

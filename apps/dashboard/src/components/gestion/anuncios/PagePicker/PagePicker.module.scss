@@ -193,7 +193,7 @@
     font-size: 9.5px;
   }
   small {
-    color: #6e747a;
+    color: $hive-acero-texto;
     font-size: 8px;
   }
 }
@@ -219,7 +219,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #6e747a;
+  color: $hive-acero-texto;
   font-size: 10px;
 
   img {
@@ -263,7 +263,7 @@
   small {
     display: block;
     font-size: 8px;
-    color: #6e747a;
+    color: $hive-acero-texto;
     padding: 4px 6px;
   }
 }
@@ -280,7 +280,7 @@
 
 .foot {
   font-size: 8px;
-  color: #6e747a;
+  color: $hive-acero-texto;
   text-align: center;
   margin-top: 8px;
 }
@@ -291,7 +291,7 @@
   flex-wrap: wrap;
   margin-top: 10px;
   font-size: 12px;
-  color: #6e747a;
+  color: $hive-acero-texto;
 
   span::before {
     content: "";

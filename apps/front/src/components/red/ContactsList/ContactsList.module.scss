@@ -27,7 +27,7 @@
   color: $gray-900;
   
   &::placeholder {
-    color: $gray-500;
+    color: $hive-acero-texto;
   }
   
   &:focus {
@@ -42,7 +42,7 @@
   right: 16px;
   top: 50%;
   transform: translateY(-50%);
-  color: $gray-500;
+  color: $hive-acero-texto;
   pointer-events: none;
 }
 
@@ -89,7 +89,7 @@
   text-align: center;
   
   p {
-    color: $gray-500;
+    color: $hive-acero-texto;
     font-size: 16px;
     margin: 0;
   }

@@ -20,7 +20,9 @@ Fuente oficial: `docs/marca/manual-de-marca-hive-2026.pdf`. Ante cualquier duda 
 ### Colores
 - Tokens en `apps/front/src/styles/_variables.scss`:
   Crema Algodón `#FAF7F2` (fondos) · Carbón Pizarra `#22262A` (texto, botón primario) · Ámbar Miel `#F5A623` (CTA, texto siempre Carbón encima)
-  · Oro Profundo `#C47B10` (acentos) · Gris Acero `#6E747A` (metadatos).
+  · Oro Profundo `#C47B10` (acentos) · Gris Acero `#6E747A` (íconos, bordes y texto desde 24 px).
+- Texto secundario chico (fechas, cargos, metadatos de menos de 24 px): `$hive-acero-texto` `#62676D` (5.3:1 sobre crema, AA en todos los fondos).
+  No es un color de marca nuevo: es la variante del Acero para texto chico. Nunca usar `#6E747A` como color de texto chico.
 - Proporción: 60% Crema, 25% Carbón, 10% Ámbar, 3% Oro, 2% Acero.
 - Contraste: Carbón/Crema 14.2:1 · Carbón sobre Ámbar 7.5:1 · Acero sobre Crema 4.4:1 (solo AA texto grande) · Ámbar como texto sobre fondo claro: **prohibido**.
 - Los nombres viejos (`$blue-*`, `$white-*`, `$dark-blue`, `$font-roboto`…) son **alias** que apuntan a los tokens Hive.

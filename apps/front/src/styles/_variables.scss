@@ -12,7 +12,8 @@ $hive-ambar: #F5A623;        // Primario cálido · CTA (texto SIEMPRE carbón e
 $hive-ambar-100: #FDF1DA;    // Tinte ámbar para fondos informativos
 $hive-ambar-200: #FBE2B3;
 $hive-oro: #C47B10;          // Acento / hover de ámbar / links sobre crema
-$hive-acero: #6E747A;        // Neutro medio · solo metadatos (AA 4.52:1)
+$hive-acero: #6E747A;        // Neutro medio · íconos, bordes y texto desde 24 px (4.4:1 sobre crema)
+$hive-acero-texto: #62676D;  // Acero para texto chico (<24 px): 5.3:1 sobre crema, AA en todos los fondos
 // Regla: nunca ámbar sobre blanco para texto (1.9:1 prohibido)
 
 // Tipografías (Google Fonts, cargadas en app/layout.js)

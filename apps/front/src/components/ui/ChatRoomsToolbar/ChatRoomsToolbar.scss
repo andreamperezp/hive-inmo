@@ -14,7 +14,7 @@
     background-color: $hive-crema-200;
     border-radius: 10px;
     padding: 0 12px;
-    color: $hive-acero;
+    color: $hive-acero-texto;
 
     input {
       flex: 1;
@@ -28,7 +28,7 @@
       color: $hive-carbon;
 
       &::placeholder {
-        color: $hive-acero;
+        color: $hive-acero-texto;
       }
     }
 
@@ -71,7 +71,7 @@
   text-align: center;
   font-family: $font-texto;
   font-size: 14px;
-  color: $hive-acero;
+  color: $hive-acero-texto;
 }
 
 .chat-rooms-free-note {

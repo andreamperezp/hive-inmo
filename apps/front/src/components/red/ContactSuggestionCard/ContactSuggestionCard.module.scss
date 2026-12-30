@@ -114,7 +114,7 @@
 .role {
   margin: 0;
   font-size: 14px;
-  color: $white-900;
+  color: $hive-acero-texto;
   line-height: 1.2;
 }
 
@@ -236,7 +236,7 @@
   font-family: inherit;
 
   &::placeholder {
-    color: $gray-500;
+    color: $hive-acero-texto;
   }
 
   &:focus {

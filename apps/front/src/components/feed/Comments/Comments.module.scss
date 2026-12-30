@@ -28,7 +28,7 @@
 .replyingToText {
   font-family: $font-roboto;
   font-size: 13px;
-  color: $white-800;
+  color: $hive-acero-texto;
   font-weight: 500;
 }
 
@@ -76,7 +76,7 @@
   }
 
   &::placeholder {
-    color: $white-800;
+    color: $hive-acero-texto;
   }
 }
 
@@ -185,13 +185,13 @@
 .commentTimestamp {
   font-family: $font-roboto;
   font-size: 12px;
-  color: $white-800;
+  color: $hive-acero-texto;
 }
 
 .commentDate {
   font-family: $font-roboto;
   font-size: 12px;
-  color: $white-800;
+  color: $hive-acero-texto;
 }
 
 .commentContent {
@@ -286,7 +286,7 @@
 .loadingText {
   font-family: $font-roboto;
   font-size: 14px;
-  color: $white-800;
+  color: $hive-acero-texto;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -327,7 +327,7 @@
 .noCommentsText {
   font-family: $font-roboto;
   font-size: 14px;
-  color: $white-800;
+  color: $hive-acero-texto;
   text-align: center;
 }
 
@@ -406,7 +406,7 @@
 .replyDate {
   font-family: $font-roboto;
   font-size: 12px;
-  color: $white-800;
+  color: $hive-acero-texto;
 }
 
 .replyContent {

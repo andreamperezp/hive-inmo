@@ -90,7 +90,7 @@
 .userOrganization {
   margin: 2px 0 0;
   font-size: 13px;
-  color: #6e747a;
+  color: $hive-acero-texto;
 }
 
 .profileCta {
@@ -135,7 +135,7 @@
 
 .menuItemDisabled {
   cursor: default;
-  color: #6e747a;
+  color: $hive-acero-texto;
 
   &:hover {
     background: none;
@@ -144,7 +144,7 @@
 
 .soon {
   font-size: 11px;
-  color: #6e747a;
+  color: $hive-acero-texto;
   background: #f1ece3;
   border-radius: 8px;
   padding: 1px 8px;

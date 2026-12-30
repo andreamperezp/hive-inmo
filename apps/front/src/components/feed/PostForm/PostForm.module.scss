@@ -62,7 +62,7 @@
 .userSubtitle {
   font-family: $font-roboto;
   font-size: 14px;
-  color: $white-800;
+  color: $hive-acero-texto;
   margin: 2px 0 0 0;
 }
 
@@ -70,7 +70,7 @@
   background: none;
   border: none;
   font-size: 20px;
-  color: $white-800;
+  color: $hive-acero-texto;
   cursor: pointer;
   padding: 4px;
   border-radius: 50%;
@@ -158,7 +158,7 @@
   background: $white-200;
   border-radius: 8px;
   text-align: center;
-  color: $white-900;
+  color: $hive-acero-texto;
   font-size: 14px;
   font-family: $font-roboto;
 }
@@ -183,7 +183,7 @@
 .loadingText {
   font-family: $font-roboto;
   font-size: 14px;
-  color: $white-900;
+  color: $hive-acero-texto;
   font-weight: 400;
 }
 
@@ -305,7 +305,7 @@
   margin: 0 0 18px;
   font-size: 14px;
   line-height: 1.45;
-  color: #6e747a;
+  color: $hive-acero-texto;
 }
 
 .pendingButton {

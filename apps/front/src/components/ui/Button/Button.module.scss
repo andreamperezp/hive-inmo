@@ -139,7 +139,7 @@
 
 .button--outline:disabled {
   background-color: transparent;
-  color: $white-800;
+  color: $hive-acero-texto;
   border-color: $white-800;
 }
 
@@ -187,7 +187,7 @@
 
 .button--ghost:disabled {
   background-color: transparent;
-  color: $white-800;
+  color: $hive-acero-texto;
   border-color: transparent;
 }
 
@@ -195,7 +195,7 @@
   background: none;
   border: none;
   font-size: 20px;
-  color: $white-800;
+  color: $hive-acero-texto;
   cursor: pointer;
   padding: 4px;
   border-radius: 50%;

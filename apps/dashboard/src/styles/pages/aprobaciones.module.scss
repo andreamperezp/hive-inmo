@@ -13,7 +13,7 @@
 .subtitle {
   margin: 0;
   font-size: 14px;
-  color: #6e747a;
+  color: $hive-acero-texto;
 }
 
 .chips {
@@ -67,7 +67,7 @@
   margin: 0;
   font-size: 13px;
   line-height: 1.6;
-  color: #6e747a;
+  color: $hive-acero-texto;
   overflow-wrap: anywhere;
 
   b {
@@ -106,14 +106,14 @@
 .reject {
   border: 1.5px solid #e2dcd2;
   background: #fff;
-  color: #6e747a;
+  color: $hive-acero-texto;
 }
 
 .empty {
   padding: 28px;
   border-radius: 14px;
   background: #fff;
-  color: #6e747a;
+  color: $hive-acero-texto;
   text-align: center;
 }
 

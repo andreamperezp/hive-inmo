@@ -56,7 +56,7 @@
         font-family: $font-roboto;
         font-size: 22px;
         font-weight: 400;
-        color: $white-900;
+        color: $hive-acero-texto;
         text-align: center;
       }
 
@@ -65,7 +65,7 @@
         font-family: $font-roboto;
         font-size: 16px;
         font-weight: 400;
-        color: $white-900;
+        color: $hive-acero-texto;
         text-align: center;
         margin: 0 auto;
       }
@@ -269,7 +269,7 @@
               p {
                 font-size: 12px;
                 font-weight: 400;
-                color: #6E747A;
+                color: $hive-acero-texto;
                 text-transform: capitalize;
               }
 
@@ -331,7 +331,7 @@
             font-family: $font-roboto;
             font-size: 22px;
             font-weight: 400;
-            color: $white-900;
+            color: $hive-acero-texto;
             text-align: center;
           }
         }
@@ -1077,7 +1077,7 @@
               p {
                 font-family: $font-texto;
                 font-size: 13px;
-                color: $hive-acero;
+                color: $hive-acero-texto;
               }
             }
           }
@@ -1090,7 +1090,7 @@
             p {
               font-family: $font-texto;
               font-size: 12px;
-              color: $hive-acero;
+              color: $hive-acero-texto;
               white-space: nowrap;
             }
 
@@ -1115,7 +1115,7 @@
       font-family: $font-texto;
       font-size: 11px;
       font-weight: 600;
-      color: $hive-acero;
+      color: $hive-acero-texto;
 
       &.room-role-support {
         background-color: $hive-ambar-100;
@@ -1133,7 +1133,7 @@
 
         h2 {
           font-family: $font-titulos;
-          color: $hive-acero;
+          color: $hive-acero-texto;
         }
       }
 
@@ -1194,7 +1194,7 @@
               color: $hive-carbon;
 
               &::placeholder {
-                color: $hive-acero;
+                color: $hive-acero-texto;
               }
             }
 
@@ -1224,7 +1224,7 @@
 
             &:disabled {
               background-color: $hive-crema-300;
-              color: $hive-acero;
+              color: $hive-acero-texto;
             }
           }
         }
@@ -1241,7 +1241,7 @@
 
       .chat-files-list p {
         font-family: $font-texto;
-        color: $hive-acero;
+        color: $hive-acero-texto;
       }
     }
   }

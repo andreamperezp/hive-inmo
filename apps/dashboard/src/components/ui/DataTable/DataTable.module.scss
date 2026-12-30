@@ -243,7 +243,7 @@
 
 .header {
   background: #fbf9f5;
-  color: #6e747a;
+  color: $hive-acero-texto;
   th {
     padding: 12px 14px;
     text-align: left;
@@ -339,7 +339,7 @@
 }
 
 .id {
-  color: #6e747a;
+  color: $hive-acero-texto;
   font-family: "JetBrains Mono", monospace;
   font-size: 12.5px;
 }
@@ -371,7 +371,7 @@
 
 .noData {
   text-align: center;
-  color: $gray-500;
+  color: $hive-acero-texto;
   font-style: italic;
   padding: 40px 16px;
 }

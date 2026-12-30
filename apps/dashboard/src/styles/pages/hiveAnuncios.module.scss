@@ -30,7 +30,7 @@ $mono: "JetBrains Mono", ui-monospace, monospace;
 .subtitle {
   margin: 0;
   font-size: 14px;
-  color: $acero;
+  color: $hive-acero-texto;
 }
 
 .primary,
@@ -97,7 +97,7 @@ $mono: "JetBrains Mono", ui-monospace, monospace;
   box-shadow: 0 1px 3px rgba(34, 38, 42, 0.06);
 
   small {
-    color: $acero;
+    color: $hive-acero-texto;
     font-size: 13px;
   }
 
@@ -138,7 +138,7 @@ $mono: "JetBrains Mono", ui-monospace, monospace;
   border-radius: 14px;
   padding: 32px;
   text-align: center;
-  color: $acero;
+  color: $hive-acero-texto;
 }
 
 .tableWrap {
@@ -157,7 +157,7 @@ $mono: "JetBrains Mono", ui-monospace, monospace;
   th {
     text-align: left;
     font-size: 12px;
-    color: $acero;
+    color: $hive-acero-texto;
     font-weight: 500;
     padding: 10px 14px;
     border-bottom: 1px solid $linea;
@@ -185,7 +185,7 @@ $mono: "JetBrains Mono", ui-monospace, monospace;
 }
 
 .muted {
-  color: $acero;
+  color: $hive-acero-texto;
   font-size: 13px;
 }
 
@@ -216,12 +216,12 @@ $mono: "JetBrains Mono", ui-monospace, monospace;
 .paused {
   background: #fff;
   border: 1px solid #ddd;
-  color: $acero;
+  color: $hive-acero-texto;
 }
 
 .finished {
   background: #eeeae4;
-  color: $acero;
+  color: $hive-acero-texto;
 }
 
 .actions {
@@ -301,7 +301,7 @@ $mono: "JetBrains Mono", ui-monospace, monospace;
 
 .hint {
   display: block;
-  color: $acero;
+  color: $hive-acero-texto;
   font-size: 12px;
   margin-top: 4px;
   text-align: right;
@@ -348,7 +348,7 @@ $mono: "JetBrains Mono", ui-monospace, monospace;
 
   small {
     display: block;
-    color: $acero;
+    color: $hive-acero-texto;
     margin-top: 2px;
     font-size: 12px;
   }
@@ -364,7 +364,7 @@ $mono: "JetBrains Mono", ui-monospace, monospace;
   border-radius: 12px;
   padding: 18px;
   text-align: center;
-  color: $acero;
+  color: $hive-acero-texto;
   font-size: 13px;
   cursor: pointer;
   background: #fff;
@@ -456,7 +456,7 @@ $mono: "JetBrains Mono", ui-monospace, monospace;
   align-items: center;
   gap: 5px;
   font-size: 12px;
-  color: $acero;
+  color: $hive-acero-texto;
 
   i {
     width: 6px;
@@ -496,7 +496,7 @@ $mono: "JetBrains Mono", ui-monospace, monospace;
   align-items: center;
   justify-content: center;
   background: $crema;
-  color: $acero;
+  color: $hive-acero-texto;
   font-size: 13px;
 }
 
@@ -516,7 +516,7 @@ $mono: "JetBrains Mono", ui-monospace, monospace;
 
   small {
     display: block;
-    color: $acero;
+    color: $hive-acero-texto;
     font-size: 12px;
   }
 
@@ -537,7 +537,7 @@ $mono: "JetBrains Mono", ui-monospace, monospace;
 
 .sbLabel {
   font-size: 11px;
-  color: $acero;
+  color: $hive-acero-texto;
   margin: 0 0 6px 2px;
 }
 
@@ -569,7 +569,7 @@ $mono: "JetBrains Mono", ui-monospace, monospace;
   }
 
   span {
-    color: $acero;
+    color: $hive-acero-texto;
     font-size: 12px;
   }
 }
@@ -601,7 +601,7 @@ $mono: "JetBrains Mono", ui-monospace, monospace;
 
   p {
     margin: 0 0 16px;
-    color: $acero;
+    color: $hive-acero-texto;
     font-size: 14px;
   }
 }
@@ -683,7 +683,7 @@ $mono: "JetBrains Mono", ui-monospace, monospace;
   gap: 8px;
 
   > small {
-    color: #6e747a;
+    color: $hive-acero-texto;
     font-size: 12px;
   }
   > b {
@@ -715,7 +715,7 @@ $mono: "JetBrains Mono", ui-monospace, monospace;
   padding-top: 8px;
   border-top: 1px solid #f3eee5;
   font-size: 12px;
-  color: #6e747a;
+  color: $hive-acero-texto;
 
   u {
     color: #22262a;
@@ -741,7 +741,7 @@ $mono: "JetBrains Mono", ui-monospace, monospace;
 
 .durHint {
   font-size: 12.5px;
-  color: #6e747a;
+  color: $hive-acero-texto;
   margin: 8px 0 0;
 }
 
@@ -784,7 +784,7 @@ $mono: "JetBrains Mono", ui-monospace, monospace;
   right: 14px;
   top: 14px;
   font-size: 12px;
-  color: $acero;
+  color: $hive-acero-texto;
 }
 
 // ----- Pestañas: de anunciantes / por defecto -----
@@ -802,14 +802,14 @@ $mono: "JetBrains Mono", ui-monospace, monospace;
   padding: 9px 18px;
   border-radius: 11px;
   font: 600 14px Inter, sans-serif;
-  color: $acero;
+  color: $hive-acero-texto;
   cursor: pointer;
 
   i {
     font: 500 12px $mono;
     font-style: normal;
     margin-left: 6px;
-    color: $acero;
+    color: $hive-acero-texto;
   }
 }
 
@@ -838,7 +838,7 @@ $mono: "JetBrains Mono", ui-monospace, monospace;
   ul {
     margin: 6px 0 0;
     padding-left: 18px;
-    color: $acero;
+    color: $hive-acero-texto;
     font-size: 13px;
   }
 }
@@ -928,7 +928,7 @@ $mono: "JetBrains Mono", ui-monospace, monospace;
   align-items: center;
   gap: 8px;
   font-size: 12px;
-  color: $acero;
+  color: $hive-acero-texto;
 }
 
 .defState {
@@ -957,14 +957,14 @@ $mono: "JetBrains Mono", ui-monospace, monospace;
 
 .defHidden {
   background: #f1ece3;
-  color: $acero;
+  color: $hive-acero-texto;
 }
 
 .defStats {
   display: flex;
   gap: 16px;
   font-size: 12px;
-  color: $acero;
+  color: $hive-acero-texto;
 
   b {
     display: block;

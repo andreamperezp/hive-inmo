@@ -209,7 +209,7 @@
             p {
               font-size: 12px;
               font-weight: 400;
-              color: #6E747A;
+              color: $hive-acero-texto;
               text-transform: capitalize;
             }
 
@@ -717,7 +717,7 @@
 
     p {
       margin: 0;
-      color: $white-900;
+      color: $hive-acero-texto;
       font-family: var(--font-inter), sans-serif;
       font-weight: 400;
       font-style: Regular;
@@ -854,7 +854,7 @@
               p {
                 font-family: $font-texto;
                 font-size: 13px;
-                color: $hive-acero;
+                color: $hive-acero-texto;
                 max-width: 190px;
               }
             }
@@ -869,7 +869,7 @@
             p {
               font-family: $font-texto;
               font-size: 12px;
-              color: $hive-acero;
+              color: $hive-acero-texto;
               white-space: nowrap;
             }
 
@@ -970,7 +970,7 @@
             color: $hive-carbon;
 
             &::placeholder {
-              color: $hive-acero;
+              color: $hive-acero-texto;
             }
 
             &:focus {
@@ -1004,7 +1004,7 @@
 
             &:disabled {
               background-color: $hive-crema-300;
-              color: $hive-acero;
+              color: $hive-acero-texto;
             }
 
             .loader {
@@ -1024,7 +1024,7 @@
     font-family: $font-texto;
     font-size: 11px;
     font-weight: 600;
-    color: $hive-acero;
+    color: $hive-acero-texto;
 
     &.room-role-support {
       background-color: $hive-ambar-100;
